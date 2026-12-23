@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>實車測試</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="實車測試"><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--tx:#16191d;--mut:#5b6470;--ln:#d5d9df;--ac:#0b62c4;--ok:#157347;--ng:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#101316;--card:#1b1f24;--tx:#eceff2;--mut:#a0a9b4;--ln:#353b43;--ac:#5aa9ff;--ok:#5bd08c;--ng:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;padding:calc(16px + env(safe-area-inset-top)) 16px 48px;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,sans-serif}
+h1{font-size:20px;margin:4px 0 12px}h2{font-size:15px;margin:0}
+section{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+p{margin:0 0 10px;color:var(--mut);font-size:14px}
+button{display:block;width:100%;min-height:60px;border:0;border-radius:12px;background:var(--ac);color:var(--card);font:600 19px -apple-system,sans-serif;margin:0 0 12px}
+button:disabled{opacity:.45}.b2{background:transparent;color:var(--ac);border:1px solid var(--ln);min-height:48px;font-size:16px}[hidden]{display:none!important}
+#res{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+#say{font-size:20px;font-weight:600;margin:0 0 12px;min-height:30px}
+.v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.s{font-size:14px;color:var(--mut);white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok)}.ng{color:var(--ng)}
+</style></head><body>
+<h1>實車測試　感測器檢查 <small id="ver" class="s"></small></h1>
+<div id="say" aria-live="polite">按開始，跳出的「動作與方向」、位置、麥克風都按允許</div>
+<button id="go">開始</button>
+<section><h2>六軸</h2><div id="m1" class="v">—</div><div id="m2" class="s">未開始</div></section>
+<section><h2>車速 (GPS)</h2><div id="g1" class="v">—</div><div id="g2" class="s">未開始</div></section>
+<section><h2>聲音</h2><div id="a1" class="v">—</div><div id="a2" class="s">未開始</div></section>
+<section><h2>指南針</h2><div id="c1" class="v">—</div><div id="c2" class="s">未開始</div></section>
+<section><h2>中斷</h2><div id="i2" class="s">無</div></section>
+<section id="rs" hidden><h2>結果</h2><div id="res"></div></section>
+<button id="cp" class="b2" hidden>複製結果</button><button id="ex" class="b2" hidden>匯出數據檔</button><button id="ag" class="b2" hidden>再測一次</button>
+<p>騎乘時不要看手機，停下來再按「結束」。數據只留在這支手機，不會上傳；數據檔不含經緯度。© Aether</p>
+<script>
+var VER="0.1.0";
+/* ---- 計算 ---- */
+function med(a){if(!a.length)return null;var b=Array.from(a).sort(function(x,y){return x-y}),n=b.length;return n%2?b[n>>1]:(b[n/2-1]+b[n/2])/2}
+function gaps(t){var d=[],i,m=0;for(i=1;i<t.length;i++){d.push(t[i]-t[i-1]);if(d[i-1]>m)m=d[i-1]}
+ var T=t.length>1?t[t.length-1]-t[0]:0;return{n:t.length,T:T,rate:T>0?d.length/T:0,med:med(d),max:m}}
+function ms(a){var n=a.length,m=0,s=0,i;for(i=0;i<n;i++)m+=a[i]/n;for(i=0;i<n;i++)s+=(a[i]-m)*(a[i]-m);return{m:m,sd:n>1?Math.sqrt(s/(n-1)):0}}
+function meters(a,b){var r=Math.PI/180,p=(b.la-a.la)*r/2,q=(b.lo-a.lo)*r/2,h=Math.sin(p)*Math.sin(p)+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(q)*Math.sin(q);
+ return 2*6371008.8*Math.asin(Math.sqrt(h))}
+/* 里程：車速對時間梯形積分；超過 5 s 沒資料的那段不算 */
+function dist(g){var s=0,i;for(i=1;i<g.length;i++){var d=g[i].t-g[i-1].t;if(g[i].v!=null&&g[i-1].v!=null&&d>0&&d<=5)s+=(g[i].v+g[i-1].v)/2*d}return s}
+function db(x){return x>0?20*Math.log10(x):-200}
+function at(g,t){var i,b=null;for(i=0;i<g.length&&g[i].t<=t;i++)b=g[i];return b&&t-b.t<3?b.v:null}
+/* 各車速區間的音量 (能量平均) */
+function bins(A,G){var E=[0,5,15,25,999],o=[],i,k=0,j=-1;for(i=0;i<4;i++)o.push({lo:E[i],hi:E[i+1],n:0,p:0,q:0});
+ for(k=0;k<A.length;k++){while(j+1<G.length&&G[j+1].t<=A[k].t)j++;var b=j>=0?G[j]:null;if(!b||b.v==null||A[k].t-b.t>3)continue;var v=b.v*3.6;
+  for(i=0;i<4;i++)if(v>=E[i]&&v<E[i+1]){o[i].n++;o[i].p+=A[k].r*A[k].r;o[i].q+=A[k].l*A[k].l}}
+ return o.filter(function(x){return x.n>=20}).map(function(x){return{lo:x.lo,hi:x.hi,s:x.n/10,db:10*Math.log10(x.p/x.n+1e-20),low:x.p>0?x.q/x.p:0}})}
+/* 角度平均：指南針會跨 0/360° */
+function circ(a){var s=0,c=0,i,r=Math.PI/180;for(i=0;i<a.length;i++){s+=Math.sin(a[i]*r);c+=Math.cos(a[i]*r)}var R=Math.min(1,Math.hypot(s,c)/a.length);return{m:(Math.atan2(s,c)/r+360)%360,sd:Math.sqrt(-2*Math.log(R))/r}}
+/* ---- 記錄 ---- */
+var M={t:[],x:[],y:[],z:[],a:[],b:[],c:[],iv:null,rot:false},G=[],A=[],ev=[],err={},on=false,t0=0,t1=0,x=null,mic=null,wid=null,wl="不支援",aud={gap:0,ng:0,sr:0,set:null},STILL=10,tick=null,lastTick=0,age=[],pos0=null,posD=0,altN=0,hdN=0,O={t:[],h:[],q:[]};
+function $(i){return document.getElementById(i)}
+function er(e){return(e&&e.name||"Error")+": "+(e&&e.message||(e&&e.code?["","沒有權限","抓不到位置","逾時"][e.code]:e))}
+function now(){return performance.now()/1000}
+function rel(){return now()-t0}
+function late(p,s,m){return Promise.race([p,new Promise(function(_,n){setTimeout(function(){n(new Error(m))},s*1000)})])}
+function log(m){if(on&&ev.length<60)ev.push(rel().toFixed(1)+" s "+m)}
+function fail(id,k,e){err[k]=er(e);$(id).textContent="失敗 "+err[k];$(id).className="s ng"}
+function mot(e){if(!on)return;var g=e.accelerationIncludingGravity,r=e.rotationRate,t=(e.timeStamp>0?e.timeStamp/1000:now())-t0;if(!g||g.x==null||t<0)return;
+ M.t.push(t);M.x.push(g.x);M.y.push(g.y);M.z.push(g.z);if(r&&r.alpha!=null){M.rot=true;M.a.push(r.alpha);M.b.push(r.beta);M.c.push(r.gamma)}else{M.a.push(NaN);M.b.push(NaN);M.c.push(NaN)}
+ if(M.iv==null)M.iv=e.interval}
+function ori(e){if(!on)return;var t=(e.timeStamp>0?e.timeStamp/1000:now())-t0;if(t<0||e.beta==null)return;O.t.push(t);O.h.push(e.webkitCompassHeading!=null?e.webkitCompassHeading:NaN);O.q.push(e.webkitCompassAccuracy!=null?e.webkitCompassAccuracy:NaN)}
+function loc(p){if(!on)return;var c=p.coords,n=(performance.timeOrigin+performance.now())/1000,d=n-p.timestamp/1000,t=rel()-d;age.push(d);
+ var q={la:c.latitude,lo:c.longitude};if(c.accuracy<=20){if(pos0){var z=meters(pos0,q);if(z>=5){posD+=z;pos0=q}}else pos0=q}
+ if(c.altitude!=null)altN++;if(c.heading!=null&&!isNaN(c.heading))hdN++;
+ G.push({t:t,v:c.speed!=null&&c.speed>=0?c.speed:null,h:c.accuracy,al:c.altitude,va:c.altitudeAccuracy})}
+var WK='registerProcessor("m",class extends AudioWorkletProcessor{constructor(){super();this.n=0;this.s=0;this.q=0;this.y=0;this.e=-1;this.g=0;this.k=1-Math.exp(-2*Math.PI*200/sampleRate)}'+
+ 'process(i){const c=i[0][0];if(this.e>=0&&currentFrame!==this.e)this.g+=currentFrame-this.e;const L=c?c.length:128;this.e=currentFrame+L;if(c)for(let j=0;j<L;j++){const v=c[j];this.y+=this.k*(v-this.y);this.s+=v*v;this.q+=this.y*this.y}'+
+ 'this.n+=L;if(this.n>=sampleRate/10){this.port.postMessage([currentFrame+L,Math.sqrt(this.s/this.n),Math.sqrt(this.q/this.n),this.g,c?1:0]);this.n=0;this.s=0;this.q=0;this.g=0}return true}})';
+async function sound(){mic=await late(navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),40,"麥克風沒有回應");
+ await x.audioWorklet.addModule(URL.createObjectURL(new Blob([WK],{type:"text/javascript"})));
+ var n=new AudioWorkletNode(x,"m",{numberOfInputs:1,numberOfOutputs:1}),z=x.createGain();z.gain.value=0;x.createMediaStreamSource(mic).connect(n);n.connect(z);z.connect(x.destination);aud.sr=x.sampleRate;aud.set=mic.getAudioTracks()[0].getSettings();
+ mic.getAudioTracks()[0].addEventListener("ended",function(){log("麥克風被收回")});mic.getAudioTracks()[0].addEventListener("mute",function(){log("麥克風靜音")});
+ x.onstatechange=function(){log("聲音狀態 "+x.state)};
+ n.port.onmessage=function(e){if(!on)return;var d=e.data,t=rel();if(t>2){if(!aud.f0){aud.f0=d[0];aud.t0=t}aud.f1=d[0];aud.t1=t;if(d[3]){aud.gap+=d[3];aud.ng++}}A.push({t:t,r:d[1],l:d[2]})};await x.resume()}
+async function wake(){try{if(navigator.wakeLock){var w=await navigator.wakeLock.request("screen");wl="有";w.addEventListener("release",function(){if(on){wl="中途失效";log("螢幕常亮失效")}})}}catch(e){wl="失敗 "+er(e)}}
+$("go").onclick=async function(){if(on)return stop();if(t1)return;$("go").disabled=true;var mp=null,p,wk=wake();
+ try{x=new(window.AudioContext||window.webkitAudioContext)();x.resume()}catch(e){fail("a2","聲音",e)}
+ try{if(typeof DeviceMotionEvent=="undefined")throw new Error("這個畫面沒有六軸");if(typeof DeviceMotionEvent.requestPermission=="function")mp=DeviceMotionEvent.requestPermission()}catch(e){fail("m2","六軸",e)}
+ $("say").textContent="請允許動作、位置、麥克風";
+ if(mp)try{p=await late(mp,40,"動作權限沒有回應");if(p!="granted")throw new Error("動作權限 "+p)}catch(e){fail("m2","六軸",e)}
+ window.addEventListener("devicemotion",mot);window.addEventListener("deviceorientation",ori);
+ $("say").textContent="開啟定位與麥克風";
+ try{if(!navigator.geolocation)throw new Error("這個畫面沒有定位");await new Promise(function(ok,no){var f=false,w=setTimeout(function(){no(new Error("40 秒沒有位置"))},40000);
+  wid=navigator.geolocation.watchPosition(function(q){if(!f){f=true;clearTimeout(w);ok()}delete err["定位"];loc(q)},function(e){if(!f){f=true;clearTimeout(w);no(e)}else log("定位 "+er(e))},{enableHighAccuracy:true,maximumAge:0,timeout:40000})})}catch(e){fail("g2","定位",e)}
+ if(x)try{await sound()}catch(e){fail("a2","聲音",e)}
+ await wk;if(wl!="有")await wake();t0=now();on=true;lastTick=t0;$("go").disabled=false;$("go").textContent="結束";tick=setInterval(show,500)};
+document.addEventListener("visibilitychange",function(){log(document.hidden?"畫面離開或鎖屏":"畫面回來");if(!document.hidden&&on)wake()});
+function show(){var n=now(),r=n-t0,i,s;if(n-lastTick>2)log("畫面停住 "+(n-lastTick).toFixed(1)+" s");lastTick=n;
+ $("say").textContent=r<STILL?"放著不動，還有 "+Math.ceil(STILL-r)+" 秒":"可以走動了　"+Math.floor(r/60)+":"+String(Math.floor(r%60)).padStart(2,"0");
+ if(M.t.length>2){i=Math.max(0,M.t.length-120);s=gaps(M.t.slice(i));$("m1").textContent=s.rate.toFixed(0)+" 筆/秒";$("m2").textContent=M.t.length+" 筆"+(M.rot?"，有陀螺儀":"，沒有陀螺儀")}
+ else if(!err["六軸"]&&r>3){$("m2").textContent="沒有收到資料"}
+ if(G.length){s=G[G.length-1];$("g1").textContent=s.v==null?"沒有車速":(s.v*3.6).toFixed(1)+" km/h";$("g2").textContent=G.length+" 筆，位置誤差 "+s.h.toFixed(0)+" m"}
+ if(A.length){s=A[A.length-1];$("a1").textContent=db(s.r).toFixed(0)+" dBFS";$("a2").textContent=aud.sr+" Hz，斷 "+aud.ng+" 次"}
+ if(O.t.length){s=O.h[O.h.length-1];$("c1").textContent=isNaN(s)?"沒有方位":s.toFixed(0)+"°";$("c2").textContent=O.t.length+" 筆"}
+ $("i2").textContent=ev.length?ev.slice(-4).join("\n"):"無"}
+function stop(){if(!on)return;show();t1=now();on=false;clearInterval(tick);halt();$("go").textContent="已結束";$("go").disabled=true;$("say").textContent="完成";done()}
+function dev(){var u=navigator.userAgent,m=/Version\/([\d.]+)/.exec(u);return(/iPhone/.test(u)?"iPhone":"其他裝置")+" Safari "+(m?m[1]:"版本未知")+"，"+(navigator.standalone?"從主畫面開啟":"從瀏覽器開啟")}
+function done(){var t=JSON.parse(report()).L.join("\n");$("res").textContent=t;["rs","cp","ex","ag"].forEach(function(i){$(i).hidden=false});try{localStorage.setItem("last",t)}catch(e){}}
+$("cp").onclick=async function(){try{await navigator.clipboard.writeText($("res").textContent);$("cp").textContent="已複製"}catch(e){$("cp").textContent="複製失敗，請長按結果選取"}};
+$("ex").onclick=async function(){try{var f=new File([csv()],"實車測試.csv",{type:"text/csv"});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click()}}catch(e){if(e.name!="AbortError")$("ex").textContent="匯出失敗 "+er(e)}};
+$("ag").onclick=function(){location.reload()};
+try{var pv=localStorage.getItem("last");if(pv){$("res").textContent="上次結果\n"+pv;$("rs").hidden=$("cp").hidden=false}}catch(e){}
+$("ver").textContent="v"+VER;if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+function halt(){try{if(wid!=null)navigator.geolocation.clearWatch(wid);window.removeEventListener("devicemotion",mot);window.removeEventListener("deviceorientation",ori);if(mic)mic.getTracks().forEach(function(t){t.stop()});if(x&&x.state!="closed")x.close()}catch(e){}return 1}
+/* ---- 結果 ---- */
+function pick(a,lim){var o=[],i;for(i=0;i<a.length&&M.t[i]<lim;i++)if(M.t[i]>1&&!isNaN(a[i]))o.push(a[i]);return o}
+function report(){if(!t0)return JSON.stringify({L:["沒有開始錄"],gps:false});if(on){t1=now();on=false;halt()}var L=[],T=t1-t0,s,k,ok={};L=["實車測試 感測器檢查 v"+VER,dev(),"時間 "+T.toFixed(0)+" s"];
+ s=gaps(M.t);ok.m=s.n>10&&s.rate>=50&&s.max<=.2&&M.rot;
+ if(s.n>2){var X=[M.x,M.y,M.z].map(function(a){return ms(pick(a,STILL))}),W=[M.a,M.b,M.c].map(function(a){return ms(pick(a,STILL))}),g=Math.hypot(X[0].m,X[1].m,X[2].m),f=function(q,n){return q.map(function(v){return v.toFixed(n)}).join("/")};
+  L.push("六軸 "+(ok.m?"通過":"未達標")+"："+s.rate.toFixed(1)+" 筆/s，間隔中位 "+(s.med*1000).toFixed(1)+" ms、最大 "+(s.max*1000).toFixed(0)+" ms，陀螺儀"+(M.rot?"有":"沒有")+"，回報間隔 "+M.iv);
+  L.push("靜置：重力 "+g.toFixed(3)+" m/s²，雜訊 "+f(X.map(function(v){return v.sd}),4)+" m/s²；陀螺零點 "+f(W.map(function(v){return v.m}),3)+"、雜訊 "+f(W.map(function(v){return v.sd}),3)+" (原始值)")}
+ else L.push("六軸 不行："+(err["六軸"]||"沒有收到資料"));
+ var V=G.filter(function(q){return q.v!=null});s=gaps(G.map(function(q){return q.t}));ok.g=V.length>5&&s.med<=1.5;
+ if(G.length>1){L.push("GPS "+(ok.g?"通過":"未達標")+"："+G.length+" 筆，間隔中位 "+s.med.toFixed(2)+" s、最大 "+s.max.toFixed(1)+" s，有車速 "+V.length+" 筆，延遲中位 "+med(age).toFixed(2)+" s");
+  L.push("位置誤差中位 "+med(G.map(function(q){return q.h})).toFixed(0)+" m，有高度 "+altN+" 筆、行進方向 "+hdN+" 筆"+(V.length?"，最高 "+(Math.max.apply(0,V.map(function(q){return q.v}))*3.6).toFixed(1)+" km/h":"")+"；里程 車速積分 "+dist(G).toFixed(0)+" m、位置相加 "+posD.toFixed(0)+" m")}
+ else L.push("GPS 不行："+(err["定位"]||"只有 "+G.length+" 筆"));
+ if(A.length>20&&aud.t1){var ca=(aud.f1-aud.f0)/aud.sr,cb=aud.t1-aud.t0,df=ca-cb;ok.a=!aud.ng&&Math.abs(df)<.3&&T-aud.t1<1;
+  L.push("聲音 "+(ok.a?"通過":"未達標")+"："+aud.sr+" Hz，斷 "+aud.ng+" 次共 "+(aud.gap/aud.sr*1000).toFixed(0)+" ms，與時鐘差 "+(df*1000).toFixed(0)+" ms");
+  k=bins(A,G);if(k.length)L.push("各車速音量："+k.map(function(b){return b.lo+(b.hi>900?" 以上":"–"+b.hi)+" km/h "+b.db.toFixed(1)+" dBFS (200 Hz 以下占 "+(b.low*100).toFixed(0)+"%，"+b.s.toFixed(0)+" s)"}).join("；"))}
+ else L.push("聲音 不行："+(err["聲音"]||"沒有收到資料"));
+ s=gaps(O.t);var H=[],Q=[];for(k=0;k<O.t.length;k++)if(O.t[k]>1&&O.t[k]<STILL&&!isNaN(O.h[k])){H.push(O.h[k]);if(!isNaN(O.q[k]))Q.push(O.q[k])}
+ if(H.length>5){k=circ(H);L.push("指南針 有："+s.rate.toFixed(1)+" 筆/s，靜置方位 "+(k.m.toFixed(1)%360).toFixed(1)+"°、雜訊 "+k.sd.toFixed(2)+"°，回報誤差 "+(Q.length?med(Q).toFixed(0)+"°":"未知"))}else L.push("指南針 不行："+(err["指南針"]||(s.n?"有姿態、沒有方位":"沒有收到資料")));
+ L.push("螢幕常亮 "+wl+"；中斷 "+(ev.length?ev.join("、"):"無"));for(k in err)if(!L.join().includes(err[k]))L.push(k+" 錯誤 "+err[k]);
+ return JSON.stringify({L:L,gps:V.length>0,rows:M.t.length+G.length})}
+/* 不含經緯度 */
+function csv(){var o=["type,t_s,v1,v2,v3,v4,v5,v6","# M: 加速度含重力 x y z (m/s2), rotationRate alpha beta gamma (deg/s); G: 車速 (m/s), 水平誤差 (m), 高度 (m), 高度誤差 (m); A: 音量, 200 Hz 以下音量 (滿刻度=1); C: 方位 (deg), 方位誤差 (deg)"],i,n=function(v,d){return v==null||isNaN(v)?"":v.toFixed(d)};
+ for(i=0;i<M.t.length;i++)o.push(["M",M.t[i].toFixed(4),n(M.x[i],4),n(M.y[i],4),n(M.z[i],4),n(M.a[i],3),n(M.b[i],3),n(M.c[i],3)].join(","));
+ G.forEach(function(g){o.push(["G",g.t.toFixed(3),n(g.v,3),n(g.h,1),n(g.al,1),n(g.va,1),"",""].join(","))});A.forEach(function(a){o.push(["A",a.t.toFixed(2),a.r.toExponential(3),a.l.toExponential(3),"","","",""].join(","))});for(i=0;i<O.t.length;i++)o.push(["C",O.t[i].toFixed(4),n(O.h[i],2),n(O.q[i],1),"","","",""].join(","));return o.join("\n")}
+</script></body></html>
