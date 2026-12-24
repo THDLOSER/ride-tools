@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- 實車測試 v0.5.0 © Aether. All Rights Reserved. --><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html><!-- 實車測試 v0.5.1 © Aether. All Rights Reserved. --><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>實車測試</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="實車測試"><meta name="robots" content="noindex">
@@ -25,6 +25,27 @@ details{background:var(--card);border:1px solid var(--ln);border-radius:12px;pad
 .ch h2{font-size:14px;font-weight:600;margin:0 0 2px}.ch canvas{display:block;width:100%}.ch .s{min-height:20px;font-size:13px}
 .nt h2{margin-bottom:4px}.nt .r{padding:8px 0;border-top:1px solid var(--ln);font-size:14px}.nt .r b{display:block;font-weight:600}.nt .r span{display:block;color:var(--mut)}.nt ul{margin:0;padding-left:18px;font-size:14px}
 @media(prefers-color-scheme:dark){.lg i{background:linear-gradient(90deg,#1b1f24,#0e3d7e,#338ced,#cce3fd)}}
+/* 操作圖卡 */
+#gd{outline:none}#gb{background:var(--card)}
+#gd{position:fixed;inset:0;z-index:8;background:var(--bg);display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom));--or:#b8500f;--tw:#cfe3d6;--twl:#5d8a6e;--bdy:#dfe5ec;--bl:#5b6470;--sk:#2b3138;--tp:#8a6a00}
+@media(prefers-color-scheme:dark){#gd{--or:#ffab70;--tw:#294234;--twl:#7db392;--bdy:#39414b;--bl:#a0a9b4;--sk:#cfd5dc;--tp:#f2c94c}}
+#gh{display:flex;align-items:center;justify-content:space-between;padding:0 16px;margin-bottom:4px}#gh b{font-size:17px}#gx{width:auto;min-height:44px;padding:0 16px;margin:0}
+#gt{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}#gt::-webkit-scrollbar{display:none}
+.gc{flex:0 0 100%;margin:0;padding:4px 16px 8px;background:transparent;border:0;border-radius:0;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always}.gc h2{font-size:22px;margin:0 0 8px}.gc svg{display:block;width:100%}.gc>svg,.gw{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:6px}
+.gc ol{margin:12px 0 0;padding-left:26px;font-size:17px}.gc li{margin-bottom:6px}.gc p{font-size:15px}.nb{margin-top:10px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--card);font-size:15px}.nb b{display:block}
+#gf{display:flex;align-items:center;gap:12px;padding:8px 16px 0}#gf button{flex:1;margin:0;min-height:52px;font-size:17px}#gdt{display:flex;gap:8px}#gdt i{width:9px;height:9px;border-radius:50%;background:var(--ln)}#gdt i.on{background:var(--ac)}
+.gw{position:relative}#gpl{position:absolute;right:8px;top:8px;width:auto;min-height:44px;margin:0;padding:0 12px;font-size:15px;background:var(--card)}.gcap{font-size:18px;font-weight:600;text-align:center;padding:10px 0;min-height:47px}.gcap.on{color:var(--ac)}
+#gst button{position:relative;overflow:hidden;font-size:15px;line-height:1.25;min-height:50px}#gst button::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,0)*100%);background:var(--ac)}#gst small{display:block;font-size:12px;font-weight:400;color:var(--mut)}#gst button[aria-pressed=true] small{color:inherit}
+.sr{display:flex;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--ln);font-size:14px;line-height:1.4;color:var(--mut)}.sr b{display:block;color:var(--tx);font-size:16px}.sr button{flex:0 0 112px;display:flex;align-items:center;gap:8px;min-height:52px;margin:0;padding:0 10px;background:var(--card)}.sr i{flex:none;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor}.sr svg{fill:currentColor}.sr button[aria-pressed=true]{background:var(--ac);color:var(--card)}.sr button[aria-pressed=true] i{border:0;width:13px;height:13px;background:currentColor}#ge{margin:4px 0 0}#ge.ng{color:var(--ng)}
+#gd text{font:15px -apple-system,sans-serif;fill:var(--tx)}#gd .b{font-weight:600}#gd .s{font-size:14px}#gd .w{fill:#fff}#gd .tx{fill:var(--twl);font-weight:600}
+#gd .bd{fill:var(--bdy);stroke:var(--bl);stroke-width:2}.st{fill:var(--sk)}.ln{fill:none;stroke:var(--sk);stroke-width:4;stroke-linecap:round}.wh{fill:var(--card);stroke:var(--sk);stroke-width:8}.hub{fill:var(--bl)}.wh2{fill:var(--sk)}.tl{fill:#d93025}.hl{fill:#f2c94c}.gnd{stroke:var(--bl);stroke-width:3}.bx{fill:var(--card);stroke:var(--ac);stroke-width:3}.tw{fill:var(--tw);stroke:var(--twl);stroke-width:1.5}.ph{fill:#16191d;stroke:#7a838e;stroke-width:1.5}.sc{fill:#000}.sb{fill:#7a838e}
+.zm{fill:none;stroke:var(--ac);stroke-width:1.5;stroke-dasharray:5 5}.ar,.arw{stroke:var(--ac);stroke-width:5}.arh{fill:var(--ac)}.arw{stroke:#fff;stroke-width:3}.arwh{fill:#fff}
+.mk path{stroke:var(--tp);stroke-width:5}.mk circle{fill:var(--tp)}#gd .mt{fill:var(--card);font-weight:700;font-size:14px}.wf{fill:var(--ac)}.wr{fill:var(--or)}#gd .lf{fill:var(--ac);font-weight:700;font-size:17px}#gd .lr{fill:var(--or);font-weight:700;font-size:17px}.tr{fill:none;stroke:var(--ln);stroke-width:2.5;stroke-dasharray:3 6;stroke-linecap:round}
+.rs,.am,.lg4{fill:none;stroke:var(--bl);stroke-width:6;stroke-linecap:round}.am,.lg4{stroke-width:14}.lg4{stroke:var(--sk);stroke-width:15}.ft{stroke:var(--sk);stroke-width:8;stroke-linecap:round}.rb{fill:var(--bl)}.he{fill:var(--card);stroke:var(--sk);stroke-width:4}.pl{stroke:var(--ac);stroke-width:2;stroke-dasharray:6 6}
+.wv path{fill:none;stroke:var(--ac);stroke-width:4;stroke-linecap:round;animation:wv 1.2s infinite}.wv path:nth-child(2){animation-delay:.12s}.wv path:nth-child(3){animation-delay:.24s}@keyframes wv{0%,60%{opacity:1}80%,100%{opacity:.25}}
+.kp rect{fill:#000;stroke:#777;stroke-width:1.5;animation:kp 4.8s infinite}.k1 rect{animation-delay:1s}.k2 rect{animation-delay:2s}.k3 rect{animation-delay:3s}@keyframes kp{0%,18%{fill:#0b62c4}21%,100%{fill:#000}}.sq{fill:none;stroke:#5aa9ff;stroke-width:2;stroke-dasharray:4 5}
+@media(max-width:400px){#gd text,#gd .s,#gd .mt{font-size:17px}}@media(max-width:350px){#gd text,#gd .s,#gd .mt,#gd .lf,#gd .lr{font-size:20px}.sr button{flex-basis:100px}}
+@media(prefers-reduced-motion:reduce){.wv path,.kp rect{animation:none}}
 /* 記錄中的全黑畫面 */
 #lock{position:fixed;inset:0;background:#000;color:#8a8a8a;z-index:9;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;text-align:center}
 #lock div{position:absolute;left:16px;right:16px}#l1{top:26%;font-size:24px;font-weight:600}#l2{top:calc(26% + 84px);font-size:16px;white-space:pre-wrap}
@@ -37,12 +58,13 @@ details{background:var(--card);border:1px solid var(--ln);border-radius:12px;pad
 <div id="home">
 <section id="un" hidden><h2>上次沒有正常結束</h2><p id="unt"></p><button id="unr">看結果和匯出</button><button id="unc" class="b2">接著錄</button></section>
 <section><h2>手機放哪裡</h2><div class="row"><button class="b2" id="mt">車廂</button><button class="b2" id="mp">口袋</button><button class="b2" id="mr">出發前檢查</button></div></section>
-<section><h2>怎麼做</h2><ol id="how"></ol></section>
+<button id="gb" class="b2">怎麼做</button><section id="hw" hidden><h2>怎麼做</h2><ol id="how"></ol></section>
 <section id="od0"><h2>出發讀數（可不填）</h2><div class="two"><label>里程表 (km)<input id="o0" inputmode="decimal" autocomplete="off"></label><label>電量 (%)<input id="s0" inputmode="decimal" autocomplete="off"></label></div></section>
 <details id="bt"><summary>車輛和電池（填一次就記住，可不填）</summary><div class="two"><label>車型<input id="vn" autocomplete="off"></label><label>路線<input id="rt" autocomplete="off"></label><label>車重 (kg，規格)<input id="mb" inputmode="decimal" autocomplete="off"></label><label>騎士體重 (kg)<input id="mr2" inputmode="decimal" autocomplete="off"></label><label>電池電壓 (V，規格)<input id="bv" inputmode="decimal" autocomplete="off"></label><label>電池容量 (Ah，規格)<input id="ba" inputmode="decimal" autocomplete="off"></label></div><p>車重和體重用來估輪上功率。V 和 Ah 用來算平均耗電；續航只需要電量。</p></details>
 <button id="go">檢查感測器</button>
 <section id="old" hidden><h2>存在手機裡的記錄</h2><div id="oll"></div></section>
 <p>騎乘時不要操作手機。數據只留在這支手機，不會上傳；位置只記離起點幾公尺，不含經緯度；不存錄音，只存音量和頻譜。© Aether</p></div>
+<div id="gd" tabindex="-1" role="dialog" aria-modal="true" aria-label="怎麼做" hidden><div id="gh"><b>怎麼做</b><button id="gx" class="b2">關閉</button></div><div id="gt"></div><div id="gf"><button id="gb1" class="b2">上一張</button><div id="gdt" role="img"><i></i><i></i><i></i><i></i></div><button id="gb2">下一張</button></div></div>
 <div id="ready" hidden><div id="say" aria-live="polite"></div>
 <section><div class="kv"><span>六軸</span><span id="r1">等待中</span></div><div class="kv"><span>GPS</span><span id="r2">等待中</span></div><div class="kv"><span>聲音</span><span id="r3">等待中</span></div><div class="kv"><span>螢幕常亮</span><span id="r4">等待中</span></div></section>
 <button id="st" disabled>開始記錄</button><button id="bp" class="b2">試聽提示音</button><button id="ca" class="b2">取消</button><p>音量開到最大。按開始後畫面會變黑，不用再碰手機。</p></div>
@@ -580,11 +602,82 @@ function pdf(P,title){var B=[],n=0,at=[],e=new TextEncoder();function w(s){var b
  w("%PDF-1.4\n");w(new Uint8Array([37,226,227,207,211,10]));ob(1,["<</Type/Catalog/Pages 2 0 R>>"]);ob(2,["<</Type/Pages/Count "+P.length+"/Kids["+P.map(function(_,i){return 4+i*3+" 0 R"}).join(" ")+"]>>"]);ob(3,["<</Title<"+T+">/Producer(Aether ride-tools)>>"]);
  P.forEach(function(q,i){var k=4+i*3,c="q "+AW+" 0 0 "+AH+" 0 0 cm /I Do Q";ob(k,["<</Type/Page/Parent 2 0 R/MediaBox[0 0 "+AW+" "+AH+"]/Resources<</XObject<</I "+(k+1)+" 0 R>>>>/Contents "+(k+2)+" 0 R>>"]);ob(k+1,["<</Type/XObject/Subtype/Image/Width "+q.w+"/Height "+q.h+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/FlateDecode/Length "+q.z.length+">>stream\n",q.z,"\nendstream"]);ob(k+2,["<</Length "+c.length+">>stream\n"+c+"\nendstream"])});
  var x=n;w("xref\n0 "+at.length+"\n0000000000 65535 f \n");for(var i=1;i<at.length;i++)w(String(at[i]).padStart(10,"0")+" 00000 n \n");w("trailer<</Size "+at.length+"/Root 1 0 R/Info 3 0 R>>\nstartxref\n"+x+"\n%%EOF\n");return new Blob(B,{type:"application/pdf"})}
+/* ---- 操作圖卡：四張，圖和動畫都用 SVG 畫，不用外部檔案 ---- */
+/* 掉頭動畫的幾何。單位是圖上的點；軸距 64。後輪走「外擺 60°、繞 300°、收 60°」的水滴線，車身永遠朝後輪前進的方向，所以輪子不會橫滑，繞完剛好前後輪對調 */
+var GW=64,GR=42,GX=[188,252],GY=135,GSIT=3200,GTURN=3000,GLAST=2200; /* GX：記號 B、A 的位置 */
+var GLEN=(GX[1]-GX[0])+GR*Math.PI*7/3;
+function gpath(s){var p=GX[1]-GX[0],q=Math.PI/3,X=GX[0],Y=GY,h=0,a;s=Math.max(0,Math.min(GLEN,s));if(s<=p)return[X+s,Y,0];s-=p;X+=p;[[-1,q],[1,5*q],[-1,q]].forEach(function(c){a=Math.max(0,Math.min(c[1],s/GR));s-=c[1]*GR;X+=c[0]*GR*(Math.sin(h+c[0]*a)-Math.sin(h));Y-=c[0]*GR*(Math.cos(h+c[0]*a)-Math.cos(h));h+=c[0]*a});return[X,Y,h]}
+/* 第 k 段：k＝0–3 坐著，中間夾三次掉頭。回傳 後輪位置、車頭角度 (度)、在做什麼 */
+function gpose(ms){var T=4*GSIT+3*GTURN+GLAST,t=((ms%T)+T)%T,k=0,m,u,p;while(k<3&&t>=GSIT+GTURN){t-=GSIT+GTURN;k++}
+ if(t<GSIT||k==3){u=t/GSIT;p=k%2?[GX[1],GY,Math.PI]:[GX[0],GY,0];return{k:k,sit:true,u:Math.min(1,u/.72),beep:u>.72,x:p[0],y:p[1],h:p[2]*180/Math.PI}}
+ u=(t-GSIT)/GTURN;m=u*u*(3-2*u);p=gpath(m*GLEN);if(k%2)p=[2*220-p[0],2*GY-p[1],p[2]+Math.PI];return{k:k,sit:false,u:u,beep:false,x:p[0],y:p[1],h:p[2]*180/Math.PI,walk:Math.min(1,u*8,(1-u)*8)}}
+function gt(x,y,s,c,a){return'<text x="'+x+'" y="'+y+'" class="'+(c||"")+'" text-anchor="'+(a||"middle")+'">'+s+"</text>"}
+var WAVE='<g class="wv"><path d="M8 -9a12 12 0 0 1 0 18"/><path d="M15 -15a20 20 0 0 1 0 30"/><path d="M22 -21a28 28 0 0 1 0 42"/></g>';
+/* 卡 1：機車側面，放大車廂 */
+function art1(){return'<svg viewBox="0 0 440 338" role="img" aria-label="手機平放在車廂裡，螢幕朝上，上緣朝車頭，四周用毛巾塞緊">'
+ +'<path class="gnd" d="M20 132H262"/><path class="bd" d="M50 72q2 -22 28 -22h66q8 0 10 12l5 34h33q8 0 12 -10l14 -46h12l-6 46q-3 24 -24 24h-104q-26 0 -46 -38z"/><path class="st" d="M62 50q0 -10 14 -10h70q10 0 8 10z"/><path class="ln" d="M216 42l-15 -13M222 44l14 64"/><circle class="wh" cx="88" cy="110" r="21"/><circle class="wh" cx="236" cy="110" r="21"/><circle class="hub" cx="88" cy="110" r="6"/><circle class="hub" cx="236" cy="110" r="6"/><rect class="tl" x="42" y="62" width="9" height="13" rx="3"/><circle class="hl" cx="231" cy="53" r="6"/>'
+ +'<rect class="bx" x="80" y="55" width="62" height="28" rx="5"/><rect class="tw" x="84" y="66" width="54" height="13" rx="6"/><rect class="ph" x="91" y="68" width="40" height="6" rx="2"/>'
+ +'<path class="zm" d="M80 83L22 162M142 83L418 162"/>'
+ +'<path class="ar" d="M296 58h84"/><path class="arh" d="M380 48l18 10l-18 10z"/>'+gt(340,42,"車頭這一邊","b")
+ +'<rect class="bx" x="20" y="162" width="400" height="168" rx="22"/>'
+ +'<rect class="tw" x="32" y="174" width="72" height="144" rx="18"/><rect class="tw" x="336" y="174" width="72" height="144" rx="18"/><rect class="tw" x="110" y="172" width="138" height="22" rx="11"/><rect class="tw" x="110" y="298" width="138" height="22" rx="11"/>'
+ +gt(68,251,"毛巾","tx")+gt(372,251,"毛巾","tx")
+ +'<rect class="sb" x="276" y="191" width="18" height="6" rx="2"/><rect class="sb" x="252" y="191" width="18" height="6" rx="2"/><rect class="sb" x="250" y="295" width="30" height="6" rx="2"/>'
+ +'<rect class="ph" x="112" y="196" width="216" height="100" rx="16"/><rect class="sc" x="117" y="201" width="206" height="90" rx="12"/><rect class="ph" x="312" y="228" width="8" height="36" rx="4"/>'
+ +gt(196,240,"螢幕朝上","w b")+gt(196,262,"平放","w")+gt(276,240,"上緣","w b")+'<path class="arw" d="M258 254h26"/><path class="arwh" d="M284 248l12 6l-12 6z"/>'+gt(293,187,"按鍵別頂到","s")+"</svg>"}
+/* 卡 2：掉頭，從上面看 */
+function art2(){function mk(x,n){return'<g class="mk" data-m="'+n+'"><path d="M'+x+" "+(GY-34)+"V"+(GY+34)+'"/><circle cx="'+x+'" cy="'+(GY+46)+'" r="11"/>'+gt(x,GY+51,n,"mt")+"</g>"}
+ return'<svg id="gs" viewBox="0 0 440 270" role="img" aria-label="動畫：整車轉半圈，前輪壓到原本後輪的記號，後輪壓到原本前輪的記號，一共掉頭三次">'+mk(GX[0],"B")+mk(GX[1],"A")+'<path id="gtr" class="tr" d=""/><g id="gbk">'
+ +'<rect class="wr" id="gwr" x="-15" y="-5" width="30" height="10" rx="4"/><rect class="wf" id="gwf" x="'+(GW-15)+'" y="-5" width="30" height="10" rx="4"/>'
+ +'<path class="bd" d="M-14 -9q0 -5 6 -5h36q8 0 14 4l12 4v12l-12 4q-6 4 -14 4h-36q-6 0 -6 -5z"/><rect class="st" x="-9" y="-10" width="38" height="20" rx="8"/><rect class="tl" x="-18" y="-6" width="5" height="12" rx="2"/><path class="ln" d="M46 -21L50 -8V8L46 21"/>'
+ +'<g id="grd"><path class="rs" d="M12 -14q14 -4 18 4l14 -9M12 14q14 4 18 -4l14 9"/><rect class="rb" x="4" y="-16" width="16" height="32" rx="8"/><circle class="he" cx="16" cy="0" r="9"/></g></g>'
+ +'<g id="glf">'+gt(0,5,"前","lf")+'</g><g id="glr">'+gt(0,5,"後","lr")+'</g><g id="gbp">'+WAVE+"</g></svg>"}
+/* 卡 4：坐著扶正 → 依序點四下。按鈕位置照黑畫面的比例 */
+function art4(){var X=278,Y=26,W=126,H=273,k=W/428;function b(cx,cy,w,h,t,i){return'<g class="kp k'+i+'"><rect x="'+(X+(cx-w/2)*k).toFixed(1)+'" y="'+(Y+cy*H-h/2*k).toFixed(1)+'" width="'+(w*k).toFixed(1)+'" height="'+(h*k).toFixed(1)+'" rx="'+(h*k/2).toFixed(1)+'"/>'+gt((X+cx*k).toFixed(1),(Y+cy*H+5).toFixed(1),t,"w b")+"</g>"}
+ var P=[[214,(926*.87-32)/926],[72,.08+48/926],[356,.5+48/926],[72,.91-48/926]];
+ return'<svg viewBox="0 0 440 322" role="img" aria-label="到達後先坐著扶正不動，聽到一聲再下車，拿出手機依序點停止、1、2、3">'+gt(110,20,"先坐著扶正，等 1 聲","b")+gt(341,16,"再依序點","b")
+ +'<path class="gnd" d="M20 298H200"/><path class="pl" d="M110 40V298"/><rect class="wh2" x="102" y="244" width="16" height="54" rx="7"/><path class="ln" d="M58 178h104"/><path class="bd" d="M86 188q0 -14 24 -14t24 14l6 50q0 18 -30 18t-30 -18z"/><rect class="tl" x="97" y="222" width="26" height="9" rx="4"/>'
+ +'<path class="lg4" d="M92 196q-24 30 -28 94M128 196q24 30 28 94"/><path class="ft" d="M52 296h16M152 296h16"/><path class="am" d="M84 122q-26 22 -24 54M136 122q26 22 24 54"/><path class="rb" d="M82 128q0 -20 28 -20t28 20l-5 66q0 8 -23 8t-23 -8z"/><circle class="he" cx="110" cy="80" r="23"/><path class="ln" d="M96 70h28"/>'
+ +'<g transform="translate(142 78)">'+WAVE+"</g>"+gt(190,86,"嗶","b")
+ +'<rect class="ph" x="'+(X-5)+'" y="'+(Y-5)+'" width="'+(W+10)+'" height="'+(H+10)+'" rx="22"/><rect class="sc" x="'+X+'" y="'+Y+'" width="'+W+'" height="'+H+'" rx="17"/>'
+ +'<path class="sq" d="M'+P.map(function(p){return(X+p[0]*k).toFixed(1)+" "+(Y+p[1]*H).toFixed(1)}).join("L")+'"/>'+b(P[0][0],P[0][1],180,64,"停止",0)+b(P[1][0],P[1][1],96,96,"1",1)+b(P[2][0],P[2][1],96,96,"2",2)+b(P[3][0],P[3][1],96,96,"3",3)+"</svg>"}
+/* 卡 3：聲音直接用真的提示音表，圖和聲音不會不一致。頻率 0＝停一下 */
+var SND=[["start","1 長聲","開始記錄了。蓋上車廂，坐好。"],["next","1 聲、2 聲、3 聲","第幾段好了就響幾聲，接著掉頭。響的聲數和上次一樣，代表還沒轉過去。"],["done","一串上升音","校正完成，可以出發。"],["bad","兩聲低音","角度不對。轉到剛好反方向，再停好不動。"],["warn","高低交替的警報","車廂裡 GPS 不夠。拿出手機，依序點停止、1、2、3，選「改放口袋」。只在騎走前會響。"],["stop","騎乘中 1 聲","停了約 10 秒，還在記錄。"],["end","一串下降音","已經停止記錄。"]];
+function sndL(k){if(k!="next")return pat(k);var L=[];[1,2,3].forEach(function(n){if(L.length)L.push([0,.7]);L=L.concat(pat("next",n))});return L}
+function wavy(L){var T=L.reduce(function(a,q){return a+q[1]+.18},-.18),t=0,k=64/Math.max(T,1.6),o=(64-T*k)/2;return'<svg viewBox="0 0 64 30" aria-hidden="true">'+L.map(function(q){var r="";if(q[0]){var y=27-Math.log(q[0]/600)/Math.log(3600/600)*24;r='<rect x="'+(o+t*k).toFixed(1)+'" y="'+(y-2).toFixed(1)+'" width="'+Math.max(2,q[1]*k).toFixed(1)+'" height="4" rx="2"/>'}t+=q[1]+.18;return r}).join("")+"</svg>"}
+var gOn=false,gI=0,gx=null,gp=null,gRun=true,gT=0,gPrev=0,gRaf=0;
+function gses(v){try{if(navigator.audioSession)navigator.audioSession.type=v}catch(e){}} /* iPhone 側邊靜音時網頁聲音會被關掉；播放期間改成「播放」，關圖卡就還原，不影響之後收音 */
+function hush(){if(!gp)return;clearTimeout(gp.tm);gp.os.forEach(function(o){try{o.stop()}catch(e){}});$("sp"+gp.i).setAttribute("aria-pressed","false");gp=null}
+function play(i){var same=gp&&gp.i==i,me;hush();if(same)return;$("ge").textContent="";gses("playback");try{if(!gx)gx=new(window.AudioContext||window.webkitAudioContext)();me=gp={i:i,os:[],tm:0};$("sp"+i).setAttribute("aria-pressed","true");
+  gx.resume().then(function(){if(gp!=me)return;var L=sndL(SND[i][0]),r=beeps(gx,L);me.os=r.os;me.tm=setTimeout(function(){if(gp==me)hush()},(r.end-gx.currentTime)*1000+80)},function(e){hush();$("ge").textContent="放不出來："+er(e)})}catch(e){hush();$("ge").textContent="放不出來："+er(e)}}
+function li(a){return"<ol>"+a.map(function(s){return"<li>"+s+"</li>"}).join("")+"</ol>"}
+function gbuild(){if($("gt").childElementCount)return;var C=[
+ ["放手機",art1()+li(["車停好，音量開到最大。","手機平放在車廂，螢幕朝上，上緣朝車頭。","四周用毛巾或海綿塞緊，側邊按鍵不要被頂到。","按「開始記錄」，聽到 1 長聲就蓋上車廂。前 20 秒不算，可以慢慢坐好。"])],
+ ["掉頭校正",'<div class="gw">'+art2()+'<button id="gpl" class="b2"></button></div><div id="gc" class="gcap"></div><div class="row" id="gst">'+["1 聲","2 聲","3 聲","上升音"].map(function(s,i){return'<button class="b2" data-k="'+i+'"><small>第 '+(i+1)+" 段</small>"+s+"</button>"}).join("")+"</div>"
+  +li(["找平的地方停，在兩個輪子著地處貼膠帶當記號。","坐著扶正不動，約 10 秒會響。響了就把整車轉半圈，前後輪對調，壓回同樣的記號。","一共掉頭 3 次，聽到一串上升音就出發。"])+'<div class="nb"><b>家門口是斜坡，或校正不順</b>不用掉頭，聽到 1 長聲後直接騎走，照樣會記錄。騎超過 2 km，坡度可以改用 GPS 高度推算。</div>'],
+ ["聽提示音",'<p>手機在車廂裡看不到畫面，先試聽，認得這些聲音。</p><div id="sn">'+SND.map(function(s,i){return'<div class="sr"><button class="b2" id="sp'+i+'" aria-pressed="false" aria-label="播放 '+s[1]+'"><i></i>'+wavy(sndL(s[0]))+"</button><div><b>"+s[1]+"</b>"+s[2]+"</div></div>"}).join("")+'</div><p id="ge" class="ng"></p>'],
+ ["到達後",art4()+li(["停好後先坐著，車扶正不動。","約 10 秒後響 1 聲，再下車拿手機。","黑畫面依序點停止、1、2、3，再按「停止記錄」。","填里程表和電量，就能看報告。"])+'<div class="nb"><b>有做掉頭校正的話</b>到「詳細數據」看「校正兩輪前後相差」，0.2° 以內才算準。</div>']];
+ $("gt").innerHTML=C.map(function(c,i){return'<section class="gc" aria-label="第 '+(i+1)+' 張，共 4 張"><h2>'+(i+1)+"　"+c[0]+"</h2>"+c[1]+"</section>"}).join("");
+ SND.forEach(function(s,i){$("sp"+i).onclick=function(){play(i)}});$("gpl").onclick=function(){grun(!gRun)};
+ [].forEach.call($("gst").children,function(b,i){b.onclick=function(){gT=i*(GSIT+GTURN);gdraw();grun(gRun)}});$("gt").addEventListener("scroll",function(){var i=Math.round($("gt").scrollLeft/Math.max(1,$("gt").clientWidth));if(i!=gI)gset(i)},{passive:true})}
+function gset(i){gI=i;[].forEach.call($("gdt").children,function(d,k){d.className=k==i?"on":""});$("gdt").setAttribute("aria-label","第 "+(i+1)+" 張，共 4 張");$("gb1").disabled=!i;$("gb2").textContent=i==3?"知道了":"下一張";if(i!=2)hush();grun(gRun)}
+function ggo(i){var w=$("gt").clientWidth;$("gt").scrollTo({left:i*w,behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function grun(v){gRun=v;$("gpl").textContent=v?"暫停":"播放";cancelAnimationFrame(gRaf);gPrev=0;if(gOn&&gI==1&&v)gRaf=requestAnimationFrame(gtick);else if(gOn)gdraw()}
+function gtick(t){if(gPrev)gT+=Math.min(100,t-gPrev);gPrev=t;gdraw();gRaf=requestAnimationFrame(gtick)}
+function gdraw(){var p=gpose(gT),c=Math.cos(p.h*Math.PI/180),s=Math.sin(p.h*Math.PI/180),g=function(i,x,y,r){$(i).setAttribute("transform","translate("+x.toFixed(2)+" "+y.toFixed(2)+")"+(r!=null?" rotate("+r.toFixed(2)+")":""))},i,d="",q;
+ g("gbk",p.x,p.y,p.h);g("glf",p.x+(GW+27)*c,p.y+(GW+27)*s);g("glr",p.x-29*c,p.y-29*s);g("grd",0,p.sit?0:-27*p.walk,0);g("gbp",p.x+10*c+(p.beep?0:-999),p.y-30);
+ if(!p.sit)for(i=0;i<=40;i++){q=gpath(i/40*GLEN);if(p.k%2)q=[440-q[0],2*GY-q[1]];d+=(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}$("gtr").setAttribute("d",d);
+ $("gc").textContent=p.sit?p.beep?["響 1 聲，可以掉頭","響 2 聲，再掉頭","響 3 聲，再掉頭","一串上升音，可以出發"][p.k]:"坐著扶正不動，約 10 秒":"整車轉半圈，"+(p.k%2?"前輪回到 A、後輪回到 B":"前輪去壓 B、後輪去壓 A");$("gc").className="gcap"+(p.beep?" on":"");
+ [].forEach.call($("gst").children,function(b,k){b.setAttribute("aria-pressed",String(k==p.k&&p.beep));b.style.setProperty("--p",k<p.k||k==p.k&&!p.sit?1:k==p.k?p.u:0)})}
+function guide(){gbuild();gOn=true;$("gd").hidden=false;$("home").inert=true;document.documentElement.style.overflow="hidden";gT=0;gRun=!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);$("gt").scrollLeft=0;gdraw();gset(0);$("gd").focus()}
+function unguide(){hush();gOn=false;cancelAnimationFrame(gRaf);$("gd").hidden=true;$("home").inert=false;document.documentElement.style.overflow="";if(gx){gx.close().catch(function(){});gx=null}gses("auto");keep("guide","1");$("gb").focus()}
+/* 第一次用才自動跳出。有沒結束的記錄時先不跳，免得擋住「接著錄」 */
+function guideFirst(){var v="1";try{v=localStorage.getItem("ride_guide")}catch(e){}if(!v&&$("un").hidden&&!$("home").hidden&&!on)guide()}
+$("gb").onclick=guide;$("gx").onclick=unguide;$("gb1").onclick=function(){ggo(gI-1)};$("gb2").onclick=function(){gI==3?unguide():ggo(gI+1)};
 "use strict";
 /* 實車測試 畫面與流程。© Aether */
-var VER="0.5.0",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
+var VER="0.5.1",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
 var MODE={trunk:"車廂",pocket:"口袋",check:"出發前檢查"},HOW={
- trunk:["先把車停在平一點的地方，記住兩個輪子的位置。","手機平放在車廂，螢幕朝上，上緣朝車頭，用毛巾塞緊。側邊按鍵不要被頂到。","按開始，聽到一長聲就蓋上車廂，坐上車扶正不動。","坐好後聽到 1 聲：原地掉頭，前後輪位置對調，扶正不動。","聽到 2 聲、3 聲：再各掉頭一次。","聽到一串上升音就完成了，可以出發。兩聲低音代表轉的角度不對，轉到剛好反方向再停。","聽到高低交替的警報聲，代表車廂裡 GPS 不夠：拿出手機，依序點 停止、1、2、3，選「改放口袋」。","校正不順也沒關係，直接騎走，照樣會記錄。","等紅燈超過 10 秒會響 1 聲，代表還在記錄。","到達後先坐著扶正不動，聽到 1 聲再下車，拿出手機停止。"],
  pocket:["按開始，聽到一長聲就放進口袋，可以出發。","側邊按鍵按到會鎖定，六軸和聲音會停，回來時會記成空檔。","到達後拿出手機停止。","口袋模式沒有校正，也沒有坡度。"],
  check:["現在就能做，在家連著網路，約 20 秒。","跳出的詢問都按允許，音量開到最大。","會響一長聲，確認自己聽得到。","全部通過就可以關掉，明天從主畫面圖示打開。"]};
 function $(i){return document.getElementById(i)}
@@ -632,7 +725,9 @@ async function sound(){if(!node)await x.audioWorklet.addModule(URL.createObjectU
  x.onstatechange=function(){ev("audio",null,x.state)};await x.resume();delete err.audio}
 /* 提示音：2.6 kHz 方波，手機喇叭和耳朵都較敏感的範圍 */
 var TN={start:[[2600,1.2]],next:null,bad:[[700,.5],[700,.5]],redo:[[700,.5],[700,.5]],done:[[1760,.3],[2200,.3],[2600,.3],[3300,.9]],stop:[[2600,.35]],warn:[[700,.3],[1500,.3],[700,.3],[1500,.3],[700,.3],[1500,.3],[700,.3],[1500,.3],[700,.3],[1500,.3]],end:[[3300,.3],[2600,.3],[2200,.3],[1760,.9]],left:null};
-function tone(k,c){var L=TN[k]||[],i,t;if(k=="next"||k=="same")for(L=[],i=0;i<c;i++)L.push([2600,.35]);if(!L.length||!x)return;ev("tone",L.reduce(function(a,q){return a+q[1]+.18},0),k);try{if(x.state!="running")x.resume();t=x.currentTime+.05;L.forEach(function(q){var o=x.createOscillator(),g=x.createGain();o.type="square";o.frequency.value=q[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.01);g.gain.setValueAtTime(.9,t+q[1]-.02);g.gain.linearRampToValueAtTime(0,t+q[1]);o.connect(g);g.connect(x.destination);o.start(t);o.stop(t+q[1]+.02);t+=q[1]+.18})}catch(e){}}
+function pat(k,c){var L=TN[k]||[],i;if(k=="next"||k=="same")for(L=[],i=0;i<c;i++)L.push([2600,.35]);return L}
+function beeps(x,L){var t=x.currentTime+.05,os=[];L.forEach(function(q){if(q[0]){var o=x.createOscillator(),g=x.createGain();o.type="square";o.frequency.value=q[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.01);g.gain.setValueAtTime(.9,t+q[1]-.02);g.gain.linearRampToValueAtTime(0,t+q[1]);o.connect(g);g.connect(x.destination);o.start(t);o.stop(t+q[1]+.02);os.push(o)}t+=q[1]+.18});return{os:os,end:t}}
+function tone(k,c){var L=pat(k,c);if(!L.length||!x)return;ev("tone",L.reduce(function(a,q){return a+q[1]+.18},0),k);try{if(x.state!="running")x.resume();beeps(x,L)}catch(e){}}
 /* 核心判斷出新的事：記下來、響提示音 */
 function said(){while(noteN<ride.notes.length){var q=ride.notes[noteN++],w=ride.still;ev("cal_"+q.k,q.n);if((q.k=="next"||q.k=="same"||q.k=="done"||q.k=="warn"||q.k=="redo"||q.k=="bad")&&w)row("K",w.t1.toFixed(3),q.k+q.n,w.t0.toFixed(2),w.t1.toFixed(2),n(w.yaw,1));tone(q.k,q.n)}}
 async function wake(){try{if(navigator.wakeLock){lock=await navigator.wakeLock.request("screen");wl="有";lock.addEventListener("release",function(){if(on&&!document.hidden){wl="中途失效";ev("wakelost")}})}}catch(e){wl="失敗 "+er(e)}}
@@ -648,7 +743,7 @@ async function sense(){if(hT){clearTimeout(hT);halt()}var mp=null,p,wk=wake();er
 var hT=0;
 function halt(){hT=0;try{if(wid!=null)navigator.geolocation.clearWatch(wid);window.removeEventListener("devicemotion",mot);window.removeEventListener("deviceorientation",ori);if(mic)mic.getTracks().forEach(function(t){t.stop()});if(x&&x.state!="closed")x.close();if(lock)lock.release().catch(function(){})}catch(e){}wid=null;mic=null;node=null;x=null;lock=null;sensing=false;live={m:0,mt:[],g:null,gt:0,a:null}}
 /* ---- 畫面 ---- */
-function pick(m){mode=m;[["mt","trunk"],["mp","pocket"],["mr","check"]].forEach(function(q){$(q[0]).setAttribute("aria-pressed",q[1]==m)});$("how").textContent="";HOW[m].forEach(function(s){var l=document.createElement("li");l.textContent=s;$("how").appendChild(l)});$("od0").hidden=$("bt").hidden=m=="check"}
+function pick(m){mode=m;[["mt","trunk"],["mp","pocket"],["mr","check"]].forEach(function(q){$(q[0]).setAttribute("aria-pressed",q[1]==m)});$("how").textContent="";$("hw").hidden=m=="trunk";$("gb").hidden=m!="trunk";(HOW[m]||[]).forEach(function(s){var l=document.createElement("li");l.textContent=s;$("how").appendChild(l)});$("od0").hidden=$("bt").hidden=m=="check"}
 $("mt").onclick=function(){pick("trunk")};$("mp").onclick=function(){pick("pocket")};$("mr").onclick=function(){pick("check")};
 function kv(i,t,g){$(i).textContent=t;$(i).className=g==null?"":g?"ok":"ng"}
 function look(){var m=live.mt,r=m.length>10?(m.length-1)/(m[m.length-1]-m[0]):0,gone=!m.length||now()-m[m.length-1]>1;if(err.motion&&!r)kv("r1",err.motion,false);else if(r)kv("r1",r.toFixed(0)+" 筆/s"+(live.rot?"，有陀螺儀":"，沒有陀螺儀"),!gone&&live.rot);else kv("r1","等待中");
@@ -795,6 +890,6 @@ async function home(){show("home");var L=[];try{L=await all()}catch(e){$("unt").
  if(u){$("unt").textContent=local(new Date(u.id))+" 開始的"+MODE[u.mode]+"記錄。已經存的都還在，最多少最後 "+FLUSH+" 秒。";$("unr").onclick=async function(){u.done=true;u.org=null;await put("s",u);await view(u)};$("unc").hidden=Date.now()-u.id>6*3600e3;$("unc").onclick=async function(){$("unc").disabled=true;await sense();await start(u);$("unc").disabled=false}}
  var D=L.filter(function(s){return s.done});$("old").hidden=!D.length;$("oll").textContent="";D.forEach(function(s){var d=document.createElement("div"),a=document.createElement("button"),b=document.createElement("button"),k=0;d.className="row";a.className=b.className="b2";a.textContent=local(new Date(s.id)).slice(5,16)+" "+MODE[s.mode];b.textContent="刪除";
   a.onclick=function(){view(s)};b.onclick=async function(){if(!k){k=1;b.textContent="確定刪除";return}await del(s.id);home()};d.appendChild(a);d.appendChild(b);$("oll").appendChild(d)})}
-$("ver").textContent="v"+VER;pick("trunk");home();
+$("ver").textContent="v"+VER;pick("trunk");home().then(guideFirst);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script></body></html>
