@@ -1,10 +1,10 @@
-<!DOCTYPE html><!-- 實車測試 v0.4.1 © Aether. All Rights Reserved. --><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html><!-- 實車測試 v0.4.2 © Aether. All Rights Reserved. --><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>實車測試</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="實車測試"><meta name="robots" content="noindex">
 <style>
-:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--tx:#16191d;--mut:#5b6470;--ln:#d5d9df;--ac:#0b62c4;--ok:#157347;--ng:#b3261e}
-@media(prefers-color-scheme:dark){:root{--bg:#101316;--card:#1b1f24;--tx:#eceff2;--mut:#a0a9b4;--ln:#353b43;--ac:#5aa9ff;--ok:#5bd08c;--ng:#ff8a80}}
+:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--tx:#16191d;--mut:#5b6470;--ln:#d5d9df;--ac:#0b62c4;--ok:#157347;--ng:#b3261e;--bad:#b9bec5}
+@media(prefers-color-scheme:dark){:root{--bg:#101316;--card:#1b1f24;--tx:#eceff2;--mut:#a0a9b4;--ln:#353b43;--ac:#5aa9ff;--ok:#5bd08c;--ng:#ff8a80;--bad:#59616b}}
 *{box-sizing:border-box}
 body{margin:0;padding:calc(16px + env(safe-area-inset-top)) 16px 48px;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,sans-serif}
 h1{font-size:20px;margin:4px 0 12px}h2{font-size:16px;margin:0 0 6px}
@@ -17,7 +17,7 @@ label{display:block;font-size:15px}input{display:block;width:100%;min-height:48p
 #say{font-size:20px;font-weight:600;margin:0 0 12px}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}.kv:first-child{border-top:0}.kv span:last-child{text-align:right;font-weight:600;overflow-wrap:anywhere}
 .s{font-size:14px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.kv .ok{color:var(--ok)}.kv .ng{color:var(--ng)}
-.kv+.s{margin:-4px 0 8px}#map{display:block;width:100%;height:300px;margin-top:10px;touch-action:pan-y}.lg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin:4px 0}.lg i{flex:1;height:8px;border-radius:4px;border:1px solid var(--ln);background:linear-gradient(90deg,#fff,#b6d5f8,#338ced,#0e3d7e)}#tip{margin-bottom:8px}section>p:last-child{margin:8px 0 0}
+.kv+.s{margin:-4px 0 8px}#map{display:block;width:100%;height:300px;margin-top:10px;touch-action:pan-y}.lg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin:4px 0}.lg i{flex:1;height:8px;border-radius:4px;border:1px solid var(--ln);background:linear-gradient(90deg,#fff,#b6d5f8,#338ced,#0e3d7e)}.lg b{width:20px;height:12px;border-radius:3px;background:var(--bad)}#tip{margin-bottom:8px}section>p:last-child{margin:8px 0 0}
 details{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:12px}summary{font-weight:600;min-height:28px}details label,#fin label+label{margin-top:10px}
 @media(prefers-color-scheme:dark){.lg i{background:linear-gradient(90deg,#1b1f24,#0e3d7e,#338ced,#cce3fd)}}
 /* 記錄中的全黑畫面 */
@@ -43,7 +43,7 @@ details{background:var(--card);border:1px solid var(--ln);border-radius:12px;pad
 <button id="st" disabled>開始記錄</button><button id="bp" class="b2">試聽提示音</button><button id="ca" class="b2">取消</button><p>音量開到最大。按開始後畫面會變黑，不用再碰手機。</p></div>
 <div id="fin" hidden><section><h2 id="fh">已停止記錄</h2><label>到達里程表 (km，儀表讀值，可不填)<input id="o1" inputmode="decimal" autocomplete="off"></label><label id="e1" hidden>到達電量 (%，儀表讀值)<input id="s1" inputmode="decimal" autocomplete="off"></label></section><button id="fo">看結果</button></div>
 <div id="out" hidden><section id="rs"></section><p id="wait" hidden></p>
-<section id="ns1" hidden><h2>噪音頻率</h2><div id="mapb"><div class="row"><button class="b2" id="kv1">依車速看</button><button class="b2" id="kd1">依里程看</button></div><canvas id="map" role="img" aria-label="噪音頻率圖，數值見下方清單"></canvas><div class="lg"><span>和附近一樣</span><i></i><span>高 12 dB 以上</span></div><div id="tip" class="s"></div></div><div id="nl"></div></section>
+<section id="ns1" hidden><h2>噪音頻率</h2><div id="mapb"><div class="row"><button class="b2" id="kv1">依車速看</button><button class="b2" id="kd1">依里程看</button></div><canvas id="map" role="img" aria-label="噪音頻率圖，數值見下方清單"></canvas><div class="lg"><span>和附近一樣</span><i></i><span>高 12 dB 以上</span></div><div class="lg" id="lgx" hidden><b></b><span>灰色：爆音，不可信</span></div><div id="tip" class="s"></div></div><div id="nl"></div></section>
 <section id="ns2" hidden><h2>震動頻率</h2><div id="vl"></div><p id="vn"></p></section>
 <section id="ns3" hidden><h2>各車速的寬頻噪音和震動</h2><div id="sl"></div><p>噪音含風切和胎噪，這裡分不開。手機沒校正，只能和同一支手機、同一個位置比。</p></section>
 <section id="ns4" hidden><h2>耗電</h2><div id="bl"></div></section>
@@ -131,7 +131,7 @@ Gp:function(t,v,h,al,va,e,n){this.G.push({t:t,v:v,h:h,al:al,va:va,e:e,n:n});if(v
 /* 讀一段匯出檔文字 */
 feed:function(x){var L=x.split("\n"),i,r,q=function(s){return s===""||s==null?null:+s},z=function(s){return s===""||s==null?NaN:+s};
  for(i=0;i<L.length;i++){r=L[i].split(",");switch(r[0]){case"M":this.M(+r[1],+r[2],+r[3],+r[4],z(r[5]),z(r[6]),z(r[7]));break;case"G":this.Gp(+r[1],q(r[2]),q(r[3]),q(r[4]),q(r[5]),q(r[6]),q(r[7]));break;
-  case"A":this.A.push(+r[1],+r[2],+r[3]);break;case"C":this.C.push(+r[1],z(r[2]),z(r[3]));break;case"E":this.ev(+r[1],r[2],q(r[3]),r[4]);break;case"H":this.head(r[2],r[3]);break;case"S":this.S.push({t:+r[1],b:r[2],p:""});break;case"P":if(this.S.length&&this.S[this.S.length-1].t==+r[1])this.S[this.S.length-1].p=r[2]}}},
+  case"A":this.A.push(+r[1],+r[2],+r[3]);break;case"C":this.C.push(+r[1],z(r[2]),z(r[3]));break;case"E":this.ev(+r[1],r[2],q(r[3]),r[4]);break;case"H":this.head(r[2],r[3]);break;case"S":this.S.push({t:+r[1],b:r[2],p:"",c:q(r[3]),k:q(r[4]),r:q(r[5])});break;case"P":if(this.S.length&&this.S[this.S.length-1].t==+r[1])this.S[this.S.length-1].p=r[2]}}},
 ev:function(t,k,v,s){this.E.push({t:t,k:k,v:v,s:s});if(k=="stop")this.end=t;if(k=="pocket")this.pocket(t)},
 head:function(k,v){this.h[k]=v;if(k=="mode"&&v!=this.mode&&!this.n){this.mode=v;this.phase=v=="trunk"?"cal":"ride"}},
 /* 六軸空檔：次數、秒數、原因 */
@@ -211,25 +211,27 @@ function bands(hz){var df=hz/N,o=[],k=Math.ceil(40/df),top=Math.min(16000,hz*.45
 /* 開頭一個底線 (試算表才不會當成公式)，接著一個字元一格：1.5 dB 一階，-120 到 +1.5 dBFS (有效值，滿刻度=1) */
 function enc(d){return String.fromCharCode(45+Math.max(0,Math.min(81,Math.round((d+120)/1.5))))}
 function dec(s,i){return(s.charCodeAt(i+1)-45)*1.5-120}
+/* 爆音：頂到滿刻度的點，或在半刻度以上連續 8 點 (0.17 ms) 數值完全一樣的平頂。回傳 [點數, 峰值, 平方和] */
+function clip(a){var n=0,m=0,s=0,r=1,i,v,p=NaN,q;for(i=0;i<=a.length;i++){v=i<a.length?a[i]:NaN;if(v===p)r++;else{q=p<0?-p:p;if(q>=.9999||r>=8&&q>=.5)n+=r;r=1}p=v;if(v===v){q=v<0?-v:v;if(q>m)m=q;s+=v*v}}return[n,m,s]}
 function Spec(hz,out){this.hz=hz;this.df=hz/N;this.out=out;this.B=bands(hz);this.f=new Fft(N);this.w=hann(N);this.x=new Float64Array(N);this.y=new Float64Array(N);this.reset();this.lo=Math.ceil(60/this.df);this.hi=Math.floor(Math.min(16000,hz*.45)/this.df)}
-Spec.prototype={reset:function(){this.old=null;this.n=0;this.P=new Float64Array(N/2+1)},
+Spec.prototype={reset:function(){this.old=null;this.c=null;this.n=0;this.P=new Float64Array(N/2+1)},
 /* a：接續的 HOP 點；gap：前面斷過；t：最後一點的時間。相鄰兩塊用一次複數轉換，不省這個，程式簡單 */
-add:function(a,gap,t){if(gap)this.reset();var o=this.old,i,x=this.x,y=this.y,w=this.w,P=this.P,k;this.old=a;if(!o)return;for(i=0;i<HOP;i++){x[i]=o[i]*w[i];x[i+HOP]=a[i]*w[i+HOP]}y.fill(0);this.f.run(x,y);for(k=0;k<=HOP;k++)P[k]+=x[k]*x[k]+y[k]*y[k];
+add:function(a,gap,t){if(gap)this.reset();var o=this.old,cl=clip(a),pc=this.oc,i,x=this.x,y=this.y,w=this.w,P=this.P,k;this.old=a;this.oc=cl;if(!o)return;if(!this.c)this.c=pc.slice();this.c=[this.c[0]+cl[0],Math.max(this.c[1],cl[1]),this.c[2]+cl[2]];for(i=0;i<HOP;i++){x[i]=o[i]*w[i];x[i+HOP]=a[i]*w[i+HOP]}y.fill(0);this.f.run(x,y);for(k=0;k<=HOP;k++)P[k]+=x[k]*x[k]+y[k]*y[k];
  if(++this.n<K)return;var c=2/(N*N/4)/K,B=this.B,s="_",q,e;for(k=0;k<=HOP;k++)P[k]*=c; /* 單音的均方值＝2|X|²/(Σw)² */
  for(i=0;i<B.length;i++){for(q=0,k=B[i].a;k<B[i].b;k++)q+=P[k];s+=enc(10*Math.log10(q/1.5+1e-20))} /* 頻帶能量：除以等效雜訊頻寬 1.5 */
- q=peaks(P,this.lo,this.hi,13,4,12);e=this.df;this.out((t-(K+1)*HOP/2/this.hz),s,q.p.filter(function(v){return v[2]>1e-12}).map(function(v){return(v[0]*e).toFixed(1)+"/"+v[1].toFixed(0)+"/"+(10*Math.log10(v[2])).toFixed(0)}).join(" "));this.n=0;this.P=new Float64Array(HOP+1)}};
+ q=peaks(P,this.lo,this.hi,13,4,12);e=this.df;this.out((t-(K+1)*HOP/2/this.hz),s,q.p.filter(function(v){return v[2]>1e-12}).map(function(v){return(v[0]*e).toFixed(1)+"/"+v[1].toFixed(0)+"/"+(10*Math.log10(v[2])).toFixed(0)}).join(" "),[this.c[0]/(K+1)/HOP*100,this.c[1],Math.sqrt(this.c[2]/(K+1)/HOP)]);this.n=0;this.c=null;this.P=new Float64Array(HOP+1)}};
 /* 手機音訊執行緒裡跑的程式：和 v0.3.0 一樣每 0.1 s 回報音量，另外每 2048 點交出一塊波形給 Spec */
 var WORKLET='registerProcessor("m",class extends AudioWorkletProcessor{constructor(){super();this.n=0;this.s=0;this.q=0;this.y=0;this.e=-1;this.g=0;this.k=1-Math.exp(-2*Math.PI*200/sampleRate);this.b=new Float32Array('+HOP+');this.i=0;this.h=0}'+
  'process(i){const c=i[0][0];if(this.e>=0&&currentFrame!==this.e){this.g+=currentFrame-this.e;this.i=0;this.h=1}const L=c?c.length:128;this.e=currentFrame+L;if(c)for(let j=0;j<L;j++){const v=c[j];this.y+=this.k*(v-this.y);this.s+=v*v;this.q+=this.y*this.y;this.b[this.i++]=v;if(this.i==='+HOP+'){this.port.postMessage({b:this.b,h:this.h},[this.b.buffer]);this.b=new Float32Array('+HOP+');this.i=0;this.h=0}}else{this.i=0;this.h=1}'+
  'this.n+=L;if(this.n>=sampleRate/10){this.port.postMessage([currentFrame+L,Math.sqrt(this.s/this.n),Math.sqrt(this.q/this.n),this.g,c?1:0]);this.n=0;this.s=0;this.q=0;this.g=0}return true}})';
-var C=root.Core;C.Spec=Spec;C.Fft=Fft;C.hann=hann;C.peaks=peaks;C.bands=bands;C.dec=dec;C.WORKLET=WORKLET;C.SN=N;C.SHOP=HOP;C.SK=K;
+var C=root.Core;C.Spec=Spec;C.Fft=Fft;C.hann=hann;C.peaks=peaks;C.bands=bands;C.dec=dec;C.WORKLET=WORKLET;C.SN=N;C.clip=clip;C.SHOP=HOP;C.SK=K;
 })(typeof globalThis!="undefined"?globalThis:this);
 /* 騎完後的分析：哪些音跟著車速動、哪些不動、其餘的；六軸震動頻率；耗電。輸入都是匯出檔的資料。 */
 (function(root){
 "use strict";
 var C=root.Core;
 /* 自訂門檻 */
-var Q={VMIN:3,VGAP:3.5,TOL:.015,CUT:.03,Z:6,ZF:8,HIT:20,RATE:.015,PEAK:1.25,SHIFT:24,SPAN:1.15,TOP:5,SEG:3};
+var Q={VMIN:3,VGAP:3.5,TOL:.015,CUT:.03,Z:6,ZF:8,HIT:20,RATE:.015,PEAK:1.25,SHIFT:24,SPAN:1.15,TOP:5,SEG:3,CLIP:.5,FULL:.707};
 /* 車速：GPS 每秒一筆，中間直線內插；相隔超過 3.5 s 當作不知道 */
 function Speed(G){this.g=G.filter(function(q){return q.v!=null});var s=0,o=this;this.d=this.g.map(function(q,i){var p=o.g[i-1];if(p&&q.t-p.t<=5)s+=(q.v+p.v)/2*(q.t-p.t);return s})}
 Speed.prototype={idx:function(t){var g=this.g,a=0,b=g.length-1,m;if(b<1||t<g[0].t||t>g[b].t)return-1;while(b-a>1){m=(a+b)>>1;if(g[m].t<=t)a=m;else b=m}return a},
@@ -285,10 +287,14 @@ function drift(F,rest,v,res){var by=new Map(),live=[],done=[],i;rest.forEach(fun
 function stray(F,q,v,res){var bad=q.T.filter(function(T){return T.hit.length<.3*q.M});if(!bad.length)return;var all=q.rest;bad.forEach(function(T){all=all.concat(T.hit)});all.sort(function(a,b){return F.i[a]-F.i[b]});var L=drift(F,all,v,res).lines;q.T=q.T.filter(function(T){if(bad.indexOf(T)<0)return true;var me=new Set(T.hit),a=0,b=0;L.forEach(function(h){var n=h.filter(function(j){return me.has(j)}).length;if(n>=3){a+=n;b+=h.length}});if(b&&a<.4*b){q.rest=q.rest.concat(T.hit);return false}return true})}
 /* 自己放提示音的時段不算 */
 function beeps(E){var a=E.filter(function(e){return e.k=="tone"});return function(t){return a.some(function(e){return t>e.t-.5&&t<e.t+e.v+.7})}}
+/* 爆音：削平的點超過 CLIP %，或有效值到 0.707 (滿刻度正弦的有效值，風切這類噪音沒削平不可能這麼大)，這一筆就不可信。舊檔沒有這些數，回傳 null */
+function isBad(q){return q.c==null?null:q.c>Q.CLIP||q.r>=Q.FULL}
+function clipInfo(S,v,d,dt){var B=S.map(function(q){return isBad(q)===true});if(!S.some(function(q){return q.c!=null}))return{has:false,B:null,bad:0};var s=[],c=null,n=0,w=[];B.forEach(function(b,i){if(!b)return;n++;if(v[i]===v[i])w.push(v[i]);if(!c||S[i].t-c.t1>Q.SEG)s.push(c={a:d[i],t:S[i].t,n:0});c.b=d[i];c.t1=S[i].t;c.n++});
+ var by=speedBins(v,function(ix){return{share:ix.filter(function(i){return B[i]}).length/ix.length}},dt);return{has:true,B:B,bad:n*dt,share:n/S.length,seg:s,v:w.length?[pct(w,.1),pct(w,.9)]:null,by:by,max:S.reduce(function(a,q){return Math.max(a,q.c)},0)}}
 /* 聲音 */
 function sound(r){if(!r.S||!r.S.length)return null;var sp=new Speed(r.G),from=sp.m(r.calEnd||0),bp=beeps(r.E),F={t:[],i:[],f:[],p:[],L:[],dt:.256},hz=+r.h.audio_hz||48000,df=hz/C.SN,o={hz:hz,df:df,from:from};F.dt=C.SK*C.SHOP/hz;
- var sg=r.seg(),S=r.S.filter(function(q){return!bp(q.t)&&q.t>=sg.a&&q.t<=sg.b});S.forEach(function(q,i){F.t.push(q.t);if(q.p)q.p.split(" ").forEach(function(s){var a=s.split("/");F.i.push(i);F.f.push(+a[0]);F.p.push(+a[1]);F.L.push(+a[2])})});
- var g=lag(F,sp),L=g.L,v=F.t.map(function(t){return sp.v(t+L)});o.lag=g;o.S=S;o.v=v;o.d=F.t.map(function(t){return Math.max(0,sp.m(t+L)-from)});var q=find(F,v,df,Q.TOP);stray(F,q,v,df);o.M=q.M;o.span=q.span;o.T=label(F,q,sp,L,from,v).slice(0,Q.TOP);o.drift=drift(F,q.rest,v,df);o.B=C.bands(hz);
+ var sg=r.seg(),S=r.S.filter(function(q){return!bp(q.t)&&q.t>=sg.a&&q.t<=sg.b});S.forEach(function(q,i){F.t.push(q.t);if(q.p&&!isBad(q))q.p.split(" ").forEach(function(s){var a=s.split("/");F.i.push(i);F.f.push(+a[0]);F.p.push(+a[1]);F.L.push(+a[2])})});
+ var g=lag(F,sp),L=g.L,v=F.t.map(function(t){return sp.v(t+L)});o.lag=g;o.S=S;o.d=F.t.map(function(t){return Math.max(0,sp.m(t+L)-from)});o.v0=v;o.clip=clipInfo(S,v,o.d,F.dt);if(o.clip.bad)v=v.map(function(a,i){return o.clip.B[i]?NaN:a});o.v=v;/* 不可信的筆：車速設成不知道，後面就都不會用 */var q=find(F,v,df,Q.TOP);stray(F,q,v,df);o.M=q.M;o.span=q.span;o.T=label(F,q,sp,L,from,v).slice(0,Q.TOP);o.drift=drift(F,q.rest,v,df);o.B=C.bands(hz);
  /* 寬頻噪音：各車速，底噪扣掉單音 (每格取該車速的中位數)，各頻帶加總 */
  o.wide=speedBins(v,function(ix){var s=0,lo=0,i,k,a;for(k=0;k<o.B.length;k++){a=C.med(ix.map(function(i){return C.dec(S[i].b,k)}));i=Math.pow(10,a/10);s+=i;if(o.B[k].f<200)lo+=i}return{db:10*Math.log10(s),low:lo/s}},F.dt);return o}
 var VB=[5,15,25,35,45,60,999];
@@ -311,30 +317,30 @@ function vib(r,L,from){var R=r.R;if(!R||R.n<VN)return null;var hz=rate(R),sg=r.s
 function energy(h,m){var g=function(k){return h[k]==null||h[k]===""?null:+h[k]},V=g("batt_v"),A=g("batt_ah"),a=g("soc_start"),b=g("soc_end");if(V==null&&A==null&&a==null&&b==null)return null;
  if(V==null||A==null||a==null||b==null)return{why:"電池 V、Ah、出發和到達電量要四個都填"};if(!(V>0&&A>0))return{why:"V 和 Ah 要大於 0"};if(a>100||b>100||a<0||b<0)return{why:"電量要在 0–100% 之間"};if(b>=a)return{why:"到達電量沒有比出發低"};if(!(m>=100))return{why:"里程不到 0.1 km"};
  var E=V*A*(a-b)/100,k=E/(m/1000);return{Wh:E,km:m/1000,per:k,err:k/(a-b),cap:V*A}} /* 兩次讀數各 ±0.5%，相加最多 ±1% 電量 */
-C.Speed=Speed;C.find=find;C.sound=sound;C.vib=vib;C.energy=energy;C.spectra=spectra;C.rate=rate;C.TQ=Q;C.pct=pct;
+C.Speed=Speed;C.find=find;C.sound=sound;C.vib=vib;C.energy=energy;C.spectra=spectra;C.rate=rate;C.TQ=Q;C.pct=pct;C.isBad=isBad;
 C.analyze=function(r,m){var s=sound(r),sp=new Speed(r.G);return{sound:s,vib:vib(r,s?s.lag.L:1,sp.m(r.calEnd||0)),energy:energy(r.h,m)}};
 })(typeof globalThis!="undefined"?globalThis:this);
 </script><script>
 /* 噪音圖：橫軸車速或里程，縱軸頻率 (對數)，顏色＝比上下鄰近頻率高幾 dB。風切是一大片，會被扣掉；單音會留成線 */
-function noiseMap(s,kind){var S=s.S,B=s.B,nb=B.length,x=[],i,k,w,mx=0;for(i=0;i<S.length;i++){var v=s.v[i];x.push(kind=="v"?(v>=.5?v*3.6:NaN):(v===v?s.d[i]/1000:NaN));if(x[i]>mx)mx=x[i]}if(!(mx>0))return null;var n=kind=="v"?Math.max(10,Math.ceil(mx)):120,step=kind=="v"?1:mx/n,sum=new Float64Array(n*nb),c=new Uint32Array(n);
- for(i=0;i<S.length;i++){if(x[i]!==x[i])continue;w=Math.min(n-1,Math.floor(x[i]/step));c[w]++;for(k=0;k<nb;k++)sum[w*nb+k]+=Core.dec(S[i].b,k)}
+function noiseMap(s,kind){var S=s.S,B=s.B,nb=B.length,x=[],i,k,w,mx=0,cb=s.clip.B;for(i=0;i<S.length;i++){var v=s.v0[i];x.push(kind=="v"?(v>=.5?v*3.6:NaN):(v===v?s.d[i]/1000:NaN));if(x[i]>mx)mx=x[i]}if(!(mx>0))return null;var n=kind=="v"?Math.max(10,Math.ceil(mx)):120,step=kind=="v"?1:mx/n,sum=new Float64Array(n*nb),c=new Uint32Array(n),u=new Uint32Array(n);
+ for(i=0;i<S.length;i++){if(x[i]!==x[i])continue;w=Math.min(n-1,Math.floor(x[i]/step));if(cb&&cb[i]){u[w]++;continue}c[w]++;for(k=0;k<nb;k++)sum[w*nb+k]+=Core.dec(S[i].b,k)}
  var Z=new Float32Array(n*nb).fill(NaN),need=kind=="v"?8:3;for(w=0;w<n;w++){if(c[w]<need)continue;var L=[];for(k=0;k<nb;k++)L.push(sum[w*nb+k]/c[w]-10*Math.log10(B[k].b-B[k].a));for(k=0;k<nb;k++){var a=L.slice(Math.max(0,k-7),k+8).sort(function(p,q){return p-q});Z[w*nb+k]=Math.max(0,L[k]-a[a.length>>1])}}
- return{n:n,step:step,max:n*step,Z:Z,B:B,kind:kind}}
+ return{n:n,step:step,bad:Array.from(u,function(q,w){return q>0&&(c[w]<need||q>c[w])}),max:n*step,Z:Z,B:B,kind:kind}}
 var FT=[50,100,200,500,1000,2000,5000,10000],F0=40,F1=16000;
 function hz(f){return f>=1000?(Math.round(f/10)*10).toLocaleString("en-US"):f>=100?String(Math.round(f)):f.toFixed(1)}
 function drawMap(cv,s,kind){var g=cv.getContext&&cv.getContext("2d"),m=noiseMap(s,kind);if(!g||!m)return null;var W=cv.clientWidth||340,H=300,r=window.devicePixelRatio||1,l=46,b=34,t=8,e=14,cs=getComputedStyle(cv),C=function(n){return cs.getPropertyValue(n).trim()},dark=matchMedia("(prefers-color-scheme:dark)").matches,ramp=(dark?["#1b1f24","#0e3d7e","#338ced","#cce3fd"]:["#ffffff","#b6d5f8","#338ced","#0e3d7e"]).map(function(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})});
  cv.width=W*r;cv.height=H*r;cv.style.height=H+"px";g.setTransform(r,0,0,r,0,0);var pw=W-l-e,ph=H-t-b,X=function(v){return l+v/m.max*pw},Y=function(f){return t+ph-Math.log(f/F0)/Math.log(F1/F0)*ph};
  function col(z){var q=Math.min(1,z/12)*3,i=Math.min(2,Math.floor(q)),u=q-i;return"rgb("+[0,1,2].map(function(k){return Math.round(ramp[i][k]+(ramp[i+1][k]-ramp[i][k])*u)}).join(",")+")"}
- var w,k,z,df=s.df,nb=m.B.length;for(w=0;w<m.n;w++)for(k=0;k<nb;k++){z=m.Z[w*nb+k];if(z!==z)continue;var y1=Y(Math.min(F1,(m.B[k].b-.5)*df)),y0=Y(Math.max(F0,(m.B[k].a-.5)*df)),x0=X(w*m.step),x1=X((w+1)*m.step);g.fillStyle=col(z);g.fillRect(x0,y1,x1-x0+.4,y0-y1+.4)}
+ var w,k,z,df=s.df,nb=m.B.length;for(w=0;w<m.n;w++)if(m.bad[w]){g.fillStyle=C("--bad");g.fillRect(X(w*m.step),t,X((w+1)*m.step)-X(w*m.step)+.4,ph)}else for(k=0;k<nb;k++){z=m.Z[w*nb+k];if(z!==z)continue;var y1=Y(Math.min(F1,(m.B[k].b-.5)*df)),y0=Y(Math.max(F0,(m.B[k].a-.5)*df)),x0=X(w*m.step),x1=X((w+1)*m.step);g.fillStyle=col(z);g.fillRect(x0,y1,x1-x0+.4,y0-y1+.4)}
  g.font="12px -apple-system,sans-serif";g.fillStyle=C("--mut");g.strokeStyle=C("--ln");g.lineWidth=1;g.textAlign="right";g.textBaseline="middle";FT.forEach(function(f){g.fillText(f>=1000?f/1000+"k":f,l-6,Y(f));g.beginPath();g.moveTo(l-3,Y(f));g.lineTo(l,Y(f));g.stroke()});g.beginPath();g.moveTo(l,t);g.lineTo(l,t+ph);g.lineTo(l+pw,t+ph);g.stroke();
  g.textAlign="center";g.textBaseline="top";var st=[.1,.2,.5,1,2,5,10,20,50].filter(function(q){return m.max/q<=6.5})[0]||50;for(k=0;k*st<=m.max+1e-9;k++)g.fillText(+(k*st).toFixed(1),X(k*st),t+ph+4);g.fillText(kind=="v"?"車速 (km/h)":"里程 (km)",l+pw/2,t+ph+18);g.save();g.translate(9,t+ph/2);g.rotate(-Math.PI/2);g.textBaseline="middle";g.fillText("頻率 (Hz)",0,0);g.restore();
  /* 找到的音：編號和下面的清單相同。線畫在旁邊一點點，不蓋住資料 */
  s.T.forEach(function(q,i){var f=function(v){return q.k=="v"?q.o*v:q.f},x,y;if(kind=="v"){var a=Math.max(2,q.k=="v"?F0/q.o*3.6:2),z=Math.min(m.max,q.k=="v"?F1/q.o*3.6:m.max);if(q.k=="?"){a=Math.max(0,q.v[0]*3.6-3);z=Math.min(m.max,q.v[1]*3.6+3)}[[4,C("--card")],[1.5,C("--tx")]].forEach(function(p){g.lineWidth=p[0];g.strokeStyle=p[1];g.setLineDash(p[0]<2?[3,4]:[]);g.beginPath();for(k=0;k<=60;k++){x=a+(z-a)*k/60;y=Y(f(x/3.6));k?g.lineTo(X(x),y):g.moveTo(X(x),y)}if(p[0]<2)g.stroke()});g.setLineDash([]);x=X(z)-10-(i%2)*18;y=Y(f((x-l)/pw*m.max/3.6))}else{var c=q.seg.slice().sort(function(a,b){return b.s-a.s})[0];if(!c)return;x=X(Math.min(m.max,(c.a+c.b)/2000));y=Y(q.f)}
   g.beginPath();g.arc(x,y,9,0,7);g.fillStyle=C("--tx");g.fill();g.lineWidth=2;g.strokeStyle=C("--card");g.stroke();g.fillStyle=C("--card");g.textAlign="center";g.textBaseline="middle";g.font="600 12px -apple-system,sans-serif";g.fillText(i+1,x,y+.5)});
- return function(px,py){var v=(px-l)/pw*m.max,f=F0*Math.exp((t+ph-py)/ph*Math.log(F1/F0));if(v<0||v>=m.max||f<F0||f>F1)return"";w=Math.floor(v/m.step);k=0;while(k<nb-1&&(m.B[k].b-.5)*df<f)k++;z=m.Z[w*nb+k];return(kind=="v"?v.toFixed(0)+" km/h":v.toFixed(2)+" km")+"、"+hz(m.B[k].f)+" Hz："+(z!==z?"沒有資料":"比附近高 "+z.toFixed(0)+" dB")}}
+ return function(px,py){var v=(px-l)/pw*m.max,f=F0*Math.exp((t+ph-py)/ph*Math.log(F1/F0));if(v<0||v>=m.max||f<F0||f>F1)return"";w=Math.floor(v/m.step);if(m.bad[w])return(kind=="v"?v.toFixed(0)+" km/h":v.toFixed(2)+" km")+"：爆音，不可信";k=0;while(k<nb-1&&(m.B[k].b-.5)*df<f)k++;z=m.Z[w*nb+k];return(kind=="v"?v.toFixed(0)+" km/h":v.toFixed(2)+" km")+"、"+hz(m.B[k].f)+" Hz："+(z!==z?"沒有資料":"比附近高 "+z.toFixed(0)+" dB")}}
 "use strict";
 /* 實車測試 畫面與流程。© Aether */
-var VER="0.4.1",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
+var VER="0.4.2",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
 var MODE={trunk:"車廂",pocket:"口袋",check:"出發前檢查"},HOW={
  trunk:["先把車停在平一點的地方，記住兩個輪子的位置。","手機平放在車廂，螢幕朝上，上緣朝車頭，用毛巾塞緊。側邊按鍵不要被頂到。","按開始，聽到一長聲就蓋上車廂，坐上車扶正不動。","坐好後聽到 1 聲：原地掉頭，前後輪位置對調，扶正不動。","聽到 2 聲、3 聲：再各掉頭一次。","聽到一串上升音就完成了，可以出發。兩聲低音代表轉的角度不對，轉到剛好反方向再停。","聽到高低交替的警報聲，代表車廂裡 GPS 不夠：拿出手機，依序點 停止、1、2、3，選「改放口袋」。","校正不順也沒關係，直接騎走，照樣會記錄。","等紅燈超過 10 秒會響 1 聲，代表還在記錄。","到達後先坐著扶正不動，聽到 1 聲再下車，拿出手機停止。"],
  pocket:["按開始，聽到一長聲就放進口袋，可以出發。","側邊按鍵按到會鎖定，六軸和聲音會停，回來時會記成空檔。","到達後拿出手機停止。","口袋模式沒有校正，也沒有坡度。"],
@@ -373,8 +379,8 @@ function loc(p){var c=p.coords;live.g=c.accuracy;live.gt=now();delete err.gps;if
  if(!org&&c.accuracy<=20){org=q;S.org=q;put("s",S).catch(function(){})}
  var w=org?Core.en(org,q):null,v=c.speed!=null&&c.speed>=0?c.speed:null;row("G",t.toFixed(3),n(v,3),n(c.accuracy,1),n(c.altitude,1),n(c.altitudeAccuracy,1),n(w&&w.e,1),n(w&&w.n,1));
  ride.Gp(t,v,c.accuracy,c.altitude,c.altitudeAccuracy,w&&w.e,w&&w.n);if(ride.notes.length>noteN)said()}
-/* 頻譜：每 0.256 s 兩列，S 是各頻帶大小，P 是突出的峰 */
-function specOut(t,s,p){if(!on||t<0)return;t=t.toFixed(2);spN++;buf.push("S,"+t+","+s+",,,,,");if(p)buf.push("P,"+t+","+p+",,,,,");if(mode=="check"&&chk)chk.P.push([+t,p])}
+/* 頻譜：每 0.256 s 兩列，S 是各頻帶大小和爆音比例，P 是突出的峰 */
+function specOut(t,s,p,c){if(!on||t<0)return;t=t.toFixed(2);spN++;buf.push("S,"+t+","+s+","+c[0].toFixed(3)+","+c[1].toFixed(3)+","+c[2].toFixed(3)+",,");if(p)buf.push("P,"+t+","+p+",,,,,");if(mode=="check"&&chk)chk.P.push([+t,p])}
 async function sound(){if(!node)await x.audioWorklet.addModule(URL.createObjectURL(new Blob([Core.WORKLET],{type:"text/javascript"})));
  mic=await late(navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),40,"麥克風沒有回應");
  if(!node){node=new AudioWorkletNode(x,"m",{numberOfInputs:1,numberOfOutputs:1});var z=x.createGain();z.gain.value=0;node.connect(z);z.connect(x.destination);
@@ -466,7 +472,7 @@ $("fo").onclick=function(){finish()};
 async function finish(){$("fo").disabled=true;if(num("o1"))head("odo_end_km",num("o1"));if(num("s1"))head("soc_end",num("s1"));await flush();S.done=true;S.org=null;S.T=ride.end;try{await put("s",S)}catch(e){}$("fo").disabled=false;await view(S)}
 async function replay(id){var r=null,q=0;r=new Core.Ride("trunk");q=await chunks(id,function(t){r.feed(t)});r.seq=q;return r}
 /* ---- 結果 ---- */
-var HEAD="type,t_s,v1,v2,v3,v4,v5,v6\n# M: 加速度含重力 x y z (m/s2) rotationRate alpha beta gamma (deg/s)，iOS 原始正負號、依序繞 x y z; G: 車速 (m/s) 水平誤差 (m) 高度 (m) 高度誤差 (m) 離起點往東 (m) 離起點往北 (m); A: 音量 200 Hz 以下音量 (滿刻度=1); S: 頻譜，底線後每個字元一格，大小=(字元碼-45)*1.5-120 dBFS (有效值)，各格中心頻率見 H spec_hz; P: 突出的峰，每個是 頻率 Hz/比附近高 dB/大小 dBFS; C: 方位 (deg) 方位誤差 (deg); H: 名稱 值; E: 事件 數值 說明; K: 靜置段 起 (s) 迄 (s) 和前一段的轉角 (deg)\n",file=null;
+var HEAD="type,t_s,v1,v2,v3,v4,v5,v6\n# M: 加速度含重力 x y z (m/s2) rotationRate alpha beta gamma (deg/s)，iOS 原始正負號、依序繞 x y z; G: 車速 (m/s) 水平誤差 (m) 高度 (m) 高度誤差 (m) 離起點往東 (m) 離起點往北 (m); A: 音量 200 Hz 以下音量 (滿刻度=1); S: 頻譜，底線後每個字元一格，大小=(字元碼-45)*1.5-120 dBFS (有效值)，各格中心頻率見 H spec_hz，後面依序是 削平的點 (%) 峰值 有效值 (滿刻度=1)，空白=舊版沒有記; P: 突出的峰，每個是 頻率 Hz/比附近高 dB/大小 dBFS; C: 方位 (deg) 方位誤差 (deg); H: 名稱 值; E: 事件 數值 說明; K: 靜置段 起 (s) 迄 (s) 和前一段的轉角 (deg)\n",file=null;
 function rows(o){var L=[],a=function(k,v,g){L.push([k,v,g])},c=o.cal,h=o.head,f=function(v,d){return v.toFixed(d)};
  a("時間",mmss(o.T-o.from));a("GPS 里程（實測）",f(o.dist.m/1000,2)+" km"+(o.dist.skip>=10?"，另有 "+f(o.dist.skip,0)+" s 沒有車速沒算":""),o.gps.nv?null:false);
  if(o.odo!=null){var d=o.dist.m/1000-o.odo;a("里程表",f(o.odo,Math.max(0,-Math.log10(o.odoRes)))+" km",o.odo>0?null:false);if(o.odo>0)a("GPS 比里程表",(d>=0?"多 ":"少 ")+f(Math.abs(d),2)+" km ("+f(d/o.odo*100,1)+"%)，讀表誤差 ±"+o.odoRes+" km")}else a("里程表","沒填");
@@ -492,13 +498,17 @@ function refv(q){return Math.max(10,Math.round(q.vm*3.6/5)*5)}
 function toneL(q,i,T){var c=refv(q),s=[];if(q.k=="v"){s.push("每快 1 km/h 高 "+(q.o/3.6).toFixed(1)+" Hz");if(q.mul&&q.mul.i<T.length)s.push("是第 "+(q.mul.i+1)+" 個的 "+q.mul.m+" 倍")}if(q.k=="?")s.push("出現時車速都差不多，看不出會不會跟著變");s.push("比附近噪音高 "+q.db.toFixed(0)+" dB","最明顯在 "+kmh(q.v));if(q.seg.length)s.push("里程 "+km(q.seg));return[(i+1)+"　"+KD[q.k],q.k=="v"?c+" km/h 時 "+hzz(q.o*c/3.6)+" Hz":hzz(q.f)+" Hz",s.join("；")]}
 function hzz(f){return f>=1000?Math.round(f).toLocaleString("en-US"):f.toFixed(0)}
 function vibL(q,un){var c=refv(q),s=[];if(q.k=="v")s.push("每走 "+(1/q.o).toFixed(2)+" m 一次，可以和輪胎周長比");if(q.k=="?")s.push("出現時車速都差不多，看不出會不會跟著變");s.push("幅值約 "+q.amp.toFixed(2)+" "+un,"最明顯在 "+kmh(q.v));if(q.seg.length)s.push("里程 "+km(q.seg));return[KD[q.k],q.k=="v"?c+" km/h 時 "+(q.o*c/3.6).toFixed(1)+" Hz":q.f.toFixed(1)+" Hz",s.join("；")]}
-function soundL(s){if(!s)return[["噪音頻率","這份記錄沒有頻譜",""]];if(s.M<40)return[["噪音頻率","判斷不了","騎乘中的車速資料不到 10 秒"]];var L=s.T.map(toneL);if(s.drift.s>=10)L.push(["會變、但不照車速比例",hzz(s.drift.f[0])+"–"+hzz(s.drift.f[1])+" Hz","共 "+s.drift.s.toFixed(0)+" s，例如無段變速的引擎聲"]);if(!L.length)L.push(["突出的單音","沒有找到","只有風切、胎噪這類寬頻噪音"]);return L}
+/* 爆音：聲音太大、波形被削平的時間 */
+function pc(x){x*=100;return x>0&&x<1?"不到 1%":x.toFixed(0)+"%"}
+function clipL(s){var c=s.clip,g,d=[];if(!c.has)return["爆音","沒有爆音資料","這份是舊版錄的，下面的頻率可能混有爆音造成的假音"];if(!c.bad)return["爆音","沒有",""];
+ if(c.v)d.push("車速 "+kmh(c.v));g=c.seg.filter(function(q){return q.b-q.a>=10}).sort(function(a,b){return b.n-a.n}).slice(0,3).sort(function(a,b){return a.a-b.a});if(g.length)d.push((c.seg.length>g.length?"最長的幾段在里程 ":"里程 ")+km(g));d.push("聲音太大，沒有列入下面的噪音頻率");return["不可信（爆音）","占 "+pc(c.share)+" 時間",d.join("；")]}
+function soundL(s){if(!s)return[["噪音頻率","這份記錄沒有頻譜",""]];var K=clipL(s);if(s.M<40)return[K,["噪音頻率","判斷不了",s.clip.bad?"沒爆音的部分不到 10 秒":"騎乘中的車速資料不到 10 秒"]];var L=s.T.map(toneL);if(s.drift.s>=10)L.push(["會變、但不照車速比例",hzz(s.drift.f[0])+"–"+hzz(s.drift.f[1])+" Hz","共 "+s.drift.s.toFixed(0)+" s，例如無段變速的引擎聲"]);if(!L.length)L.push(["突出的單音","沒有找到","只有風切、胎噪這類寬頻噪音"]);L.unshift(K);return L}
 function vibLL(v){if(!v)return[];var L=[];[["acc","m/s²","震動"],["gyr","°/s","晃動"]].forEach(function(z){if(v[z[0]])v[z[0]].T.forEach(function(q){var a=vibL(q,z[1]);a[0]=z[2]+"　"+a[0];L.push(a)})});if(!L.length)L.push(["規律的震動","沒有找到","只有路面這類不規律的震動"]);return L}
-function speedL(x){var m={},K=[];function g(a,f){(a||[]).forEach(function(b){var k=b.lo+(b.hi>900?" km/h 以上":"–"+b.hi+" km/h");if(!m[k]){m[k]=[];K.push([b.lo,k])}m[k].push(f(b))})}g(x.sound&&x.sound.wide,function(b){return b.db.toFixed(0)+" dBFS"});g(x.vib&&x.vib.acc&&x.vib.acc.rms,function(b){return b.rms.toFixed(2)+" m/s²"});return K.sort(function(a,b){return a[0]-b[0]}).map(function(k){return[k[1],m[k[1]].join("、"),""]})}
+function speedL(x){var m={},K=[],Z={};((x.sound&&x.sound.clip.by)||[]).forEach(function(b){Z[b.lo]=b.share});function g(a,f){(a||[]).forEach(function(b){var k=b.lo+(b.hi>900?" km/h 以上":"–"+b.hi+" km/h");if(!m[k]){m[k]=[];K.push([b.lo,k])}m[k].push(f(b))})}g(x.sound&&(x.sound.clip.by?x.sound.clip.by.map(function(b){return x.sound.wide.find(function(w){return w.lo==b.lo})||b}):x.sound.wide),function(b){if(b.db==null&&Z[b.lo]<.5)Z[b.lo]=.5;return Z[b.lo]>=.5?"噪音不可信":b.db.toFixed(0)+" dBFS"});g(x.vib&&x.vib.acc&&x.vib.acc.rms,function(b){return b.rms.toFixed(2)+" m/s²"});return K.sort(function(a,b){return a[0]-b[0]}).map(function(k){var z=Z[k[0]];return[k[1],m[k[1]].join("、"),z?z<.5?"爆音占 "+pc(z)+" 時間，沒算進去，實際更大聲":"大多是爆音":""]})}
 function battL(e,o){if(!e)return[];if(e.why)return[["平均耗電","算不出來",e.why]];return[["平均耗電（估計）",e.per.toFixed(1)+" ±"+e.err.toFixed(1)+" Wh/km","用掉 "+e.Wh.toFixed(0)+" Wh＝"+o.h.batt_v+" V × "+o.h.batt_ah+" Ah（規格）× "+(o.h.soc_start-o.h.soc_end).toFixed(0)+"%（儀表），除以 "+e.km.toFixed(2)+" km（"+(o.odo>0?"里程表":"GPS")+"）。± 只含電量表讀數誤差"]]}
 function block(i,L){$(i).textContent="";L.forEach(function(q){var d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("span"),c;d.className="kv";a.textContent=q[0];b.textContent=q[1];d.appendChild(a);d.appendChild(b);$(i).appendChild(d);if(q[2]){c=document.createElement("div");c.className="s";c.textContent=q[2];$(i).appendChild(c)}})}
 var pickAt=null,shown=null,kind="v";
-function extra(o){var x=o.x;shown=x.sound;block("nl",soundL(x.sound));$("ns1").hidden=false;$("mapb").hidden=!x.sound||x.sound.M<40;redraw();var v=vibLL(x.vib);$("ns2").hidden=!v.length;if(v.length){block("vl",v);$("vn").textContent="六軸每秒 "+x.vib.hz.toFixed(1)+" 筆，"+x.vib.fmax.toFixed(0)+" Hz 以下才可信；超過 "+x.vib.nyq.toFixed(0)+" Hz 的震動可能變成假的低頻。"}v=speedL(x);$("ns3").hidden=!v.length;block("sl",v);v=battL(x.energy,o);$("ns4").hidden=!v.length;block("bl",v)}
+function extra(o){var x=o.x;shown=x.sound;block("nl",soundL(x.sound));$("ns1").hidden=false;$("mapb").hidden=!x.sound||x.sound.M<40;$("lgx").hidden=!x.sound||!x.sound.clip.bad;redraw();var v=vibLL(x.vib);$("ns2").hidden=!v.length;if(v.length){block("vl",v);$("vn").textContent="六軸每秒 "+x.vib.hz.toFixed(1)+" 筆，"+x.vib.fmax.toFixed(0)+" Hz 以下才可信；超過 "+x.vib.nyq.toFixed(0)+" Hz 的震動可能變成假的低頻。"}v=speedL(x);$("ns3").hidden=!v.length;block("sl",v);v=battL(x.energy,o);$("ns4").hidden=!v.length;block("bl",v)}
 function redraw(){if($("mapb").hidden||!shown)return;["kv1","kd1"].forEach(function(k){$(k).setAttribute("aria-pressed",(k=="kv1")==(kind=="v"))});pickAt=drawMap($("map"),shown,kind);$("tip").textContent="點圖上任一處看數值"}
 $("kv1").onclick=function(){kind="v";redraw()};$("kd1").onclick=function(){kind="d";redraw()};$("map").onclick=function(e){if(pickAt)$("tip").textContent=pickAt(e.offsetX,e.offsetY)||"點圖上任一處看數值"};
 if(window.matchMedia)try{matchMedia("(prefers-color-scheme:dark)").addEventListener("change",redraw)}catch(e){}
