@@ -1,11 +1,11 @@
-<!DOCTYPE html><!-- 實車測試 v0.6.3 © Aether. All Rights Reserved. --><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!DOCTYPE html><!-- 實車測試 v0.6.4 © Aether. All Rights Reserved. --><html lang="zh-Hant" class="lk"><head><meta charset="utf-8">
+<meta name="viewport" id="vp" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <title>實車測試</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="實車測試"><meta name="robots" content="noindex">
 <style>
 :root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--tx:#16191d;--mut:#5b6470;--ln:#d5d9df;--ac:#0b62c4;--ok:#157347;--ng:#b3261e;--bad:#b9bec5}
 @media(prefers-color-scheme:dark){:root{--bg:#101316;--card:#1b1f24;--tx:#eceff2;--mut:#a0a9b4;--ln:#353b43;--ac:#5aa9ff;--ok:#5bd08c;--ng:#ff8a80;--bad:#59616b}}
-*{box-sizing:border-box}
+*{box-sizing:border-box}html.lk,html.lk *{touch-action:pan-x pan-y}button{touch-action:manipulation}
 body{margin:0;padding:calc(16px + env(safe-area-inset-top)) 16px 48px;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,sans-serif}
 h1{font-size:20px;margin:4px 0 12px}h2{font-size:16px;margin:0 0 6px}
 section{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:12px}
@@ -18,7 +18,7 @@ label{display:block;font-size:15px}input{display:block;width:100%;min-height:48p
 #say{font-size:20px;font-weight:600;margin:0 0 12px}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}.kv:first-child{border-top:0}.kv span:last-child{text-align:right;font-weight:600;overflow-wrap:anywhere}
 .s{font-size:14px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.kv .ok{color:var(--ok)}.kv .ng{color:var(--ng)}
-.kv+.s{margin:-4px 0 8px}#map{display:block;width:100%;height:300px;margin-top:10px;touch-action:pan-y}.lg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin:4px 0}.lg i{flex:1;height:8px;border-radius:4px;border:1px solid var(--ln);background:linear-gradient(90deg,#fff,#b6d5f8,#338ced,#0e3d7e)}.lg b{width:20px;height:12px;border-radius:3px;background:var(--bad)}#tip{margin-bottom:8px}section>p:last-child{margin:8px 0 0}
+.kv+.s{margin:-4px 0 8px}#map{display:block;width:100%;height:300px;margin-top:10px;touch-action:manipulation}.lg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin:4px 0}.lg i{flex:1;height:8px;border-radius:4px;border:1px solid var(--ln);background:linear-gradient(90deg,#fff,#b6d5f8,#338ced,#0e3d7e)}.lg b{width:20px;height:12px;border-radius:3px;background:var(--bad)}#tip{margin-bottom:8px}section>p:last-child{margin:8px 0 0}
 details{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:12px}summary{font-weight:600;min-height:28px}details label,#fin label+label{margin-top:10px}.two+p{margin:10px 0 0}#ed .two+p{margin:10px 0}#od0 .two,#bt .two{gap:10px 12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
 #tabs{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin-bottom:4px}#tabs button{font-size:15px;min-height:46px}
 #rh h2{font-size:20px}#rh div{font-size:13px;color:var(--mut)}#tl{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}#tl .k{font-size:13px;color:var(--mut)}#tl .n{font-size:24px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}#tl .n small{font-size:14px;font-weight:400;margin-left:3px}#tl .no{font-size:18px;color:var(--mut);font-weight:400}#tl .u{font-size:12px;color:var(--mut)}
@@ -859,7 +859,7 @@ async function phAdd(L,k){k=k||"";L=Array.from(L);if(!L.length||adding||!phReady
  adding=false;while(lkB.length)$(lkB.pop()).disabled=false;if(my!=viewN){tiles();return}if(over>0)w.push((PH.length>=PMAX?"最多 "+PMAX+" 張":"自由拍最多 "+FMAX+" 張")+"，多的 "+over+" 張沒有加入");phw(w.join("；"));phShow();if(n&&pcx=="out")await build()}
 "use strict";
 /* 實車測試 畫面與流程。© Aether */
-var VER="0.6.3",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
+var VER="0.6.4",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
 var MODE={trunk:"固定在車上",pocket:"口袋",check:"出發前檢查"},HOW={
  pocket:["手機還在手上，先拍出發儀表（可跳過）。","按開始，聽到一長聲就放進口袋，可以出發。","側邊按鍵按到會鎖定，六軸和聲音會停，回來時會記成空檔。","到達後拿出手機停止，再拍到達儀表。","口袋模式沒有校正，也沒有坡度。"],
  check:["現在就能做，在家連著網路，約 20 秒。","跳出的詢問都按允許，音量開到最大。","會響一長聲，確認自己聽得到。","全部通過就可以關掉，明天從主畫面圖示打開。"]};
@@ -869,7 +869,17 @@ function now(){return performance.now()/1000}
 function er(e){return((e&&e.name||"Error")+" "+(e&&e.message||(e&&e.code?["","沒有權限","抓不到位置","逾時"][e.code]:e))).replace(/[,\n]/g," ")}
 function late(p,s,m){return Promise.race([p,new Promise(function(_,n){setTimeout(function(){n(new Error(m))},s*1000)})])}
 function mmss(s){s=Math.max(0,Math.floor(s));return(s>=3600?Math.floor(s/3600)+":"+String(Math.floor(s/60)%60).padStart(2,"0"):Math.floor(s/60))+":"+String(s%60).padStart(2,"0")}
-function show(i){["home","ready","fin","out"].forEach(function(k){$(k).hidden=k!=i});$("lock").hidden=i!="lock"}
+/* ---- 縮放：只有報告 (含技術備註、詳細數據) 可以。三層一起擋：viewport、touch-action (html.lk)、手勢事件。iOS 可能不理會其中幾層 ----
+   還放大著的時候不鎖，不然縮不回來；縮回 1 倍才鎖 */
+var zOK=false,ZE=["gesturestart","gesturechange"];
+function zs(){var v=window.visualViewport;return v&&v.scale||1}
+function zlock(){document.documentElement.classList.toggle("lk",!zOK&&zs()<=1.01)}
+function zstop(e){if(document.documentElement.classList.contains("lk"))e.preventDefault()}
+function zoom(k){var w=zOK;zOK=k;$("vp").setAttribute("content","width=device-width,initial-scale=1,viewport-fit=cover"+(k?"":",maximum-scale=1,user-scalable=no"));ZE.forEach(function(q){document.removeEventListener(q,zstop);if(!k)document.addEventListener(q,zstop,{passive:false})});zlock();if(w&&!k)setTimeout(zback,800)}
+/* 離開報告後 iOS 沒有自己縮回 1 倍：首頁什麼都還沒填的話，重新載入一次 (網址不同，才不會連同放大一起還原)；有填就留給他兩指縮回來 */
+function zback(){if(zOK||zs()<=1.01||on||sensing||adding||gOn||$("home").hidden||DR.some(function(i){return $(i).value}))return;location.replace(/[?]z/.test(location.search)?"./":"./?z=1")}
+if(window.visualViewport)visualViewport.addEventListener("resize",zlock);
+function show(i,z){zoom(!!z);["home","ready","fin","out"].forEach(function(k){$(k).hidden=k!=i});$("lock").hidden=i!="lock"}
 /* ---- 手機裡的資料庫：文字分段存，匯出就是照順序接起來 ---- */
 var db=null;
 function rq(r){return new Promise(function(o,n){r.onsuccess=function(){o(r.result)};r.onerror=function(){n(r.error)}})}
@@ -1048,7 +1058,7 @@ if(window.matchMedia)try{matchMedia("(prefers-color-scheme:dark)").addEventListe
 function more(o){var x=o.x,L=[];if(!x)return L;function p(t,a){if(a.length)L.push("",t);a.forEach(function(q){L.push(q[0].replace("　"," ")+"："+q[1]+(q[2]?"（"+q[2]+"）":""))})}p("噪音頻率（實測）",soundL(x.sound));if(x.sound)L.push("聲音解析度 "+x.sound.df.toFixed(1)+" Hz，GPS 車速晚 "+(x.sound.lag.ok?x.sound.lag.L.toFixed(2)+" s（估計）":"多少估不出來，用 1 s"));p("震動頻率（實測）",vibLL(x.vib));if(x.vib)L.push("六軸 "+x.vib.hz.toFixed(2)+" 筆/s，可用上限 "+x.vib.fmax.toFixed(1)+" Hz（取樣率／2.56）");p("各車速的寬頻噪音、震動有效值（實測，手機沒校正，只能和同一支手機、同一個位置比）",speedL(x));p("耗電",battL(x.energy,o));L.push("");return L}
 function dev(){var u=navigator.userAgent,m=/Version\/([\d.]+)/.exec(u);return(/iPhone/.test(u)?"iPhone":"其他裝置")+" Safari "+(m?m[1]:"版本未知")+"，"+(navigator.standalone?"從主畫面開啟":"從瀏覽器開啟")}
 function paint(L){L.forEach(function(q){var d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("span");d.className="kv";a.textContent=q[0];b.textContent=q[1];if(q[2]!=null)b.className=q[2]?"ok":"ng";d.appendChild(a);d.appendChild(b);$("rs").appendChild(d)});}
-async function view(s,t){show("out");$("tabs").hidden=false;tab(t||1);$("rw").textContent="計算中…";$("rw").hidden=false;$("rp").hidden=$("ed").hidden=true;$("p2").textContent="";doc=null;phOff();pcx="out";pid=s.id;var my=viewN,cn;$("phw").textContent="";phShow();pfb("準備 PDF…",true);["ns1","ns2","ns3","ns4"].forEach(function(k){$(k).hidden=true});$("wait").textContent="計算噪音和震動頻率…";$("wait").hidden=true;$("ex").hidden=$("cp").hidden=false;$("rs").textContent="";$("res").textContent="計算中";$("ex").disabled=true;$("ex").textContent="準備數據檔…";var P=[HEAD],r=new Core.Ride("trunk");r.R=new Core.Raw();cn=await chunks(s.id,function(t){P.push(t);r.feed(t)});if(r.end==null)r.end=r.last;var o=r.result();window.last=o;
+async function view(s,t){show("out",1);$("tabs").hidden=false;tab(t||1);$("rw").textContent="計算中…";$("rw").hidden=false;$("rp").hidden=$("ed").hidden=true;$("p2").textContent="";doc=null;phOff();pcx="out";pid=s.id;var my=viewN,cn;$("phw").textContent="";phShow();pfb("準備 PDF…",true);["ns1","ns2","ns3","ns4"].forEach(function(k){$(k).hidden=true});$("wait").textContent="計算噪音和震動頻率…";$("wait").hidden=true;$("ex").hidden=$("cp").hidden=false;$("rs").textContent="";$("res").textContent="計算中";$("ex").disabled=true;$("ex").textContent="準備數據檔…";var P=[HEAD],r=new Core.Ride("trunk");r.R=new Core.Raw();cn=await chunks(s.id,function(t){P.push(t);r.feed(t)});if(r.end==null)r.end=r.last;var o=r.result();window.last=o;
  paint(rows(o)); $("res").textContent=text(o);file=new File(P,"實車測試-"+(o.h.start||"").replace(/[-:]/g,"").replace(" ","-")+".csv",{type:"text/csv"});$("ex").textContent="匯出數據檔 ("+(file.size/1e6).toFixed(1)+" MB)";$("ex").disabled=false;
  /* 頻率分析放在匯出之後：就算算不出來，也不影響匯出 */
  $("wait").hidden=false;await new Promise(function(q){setTimeout(q,60)});try{o.x=Core.analyze(r,(o.odo>0?o.odo*1000:o.dist.m));extra(o)}catch(e){$("wait").textContent="頻率分析失敗："+er(e);o.x=null}if(o.x){$("res").textContent=text(o);$("wait").hidden=true}
