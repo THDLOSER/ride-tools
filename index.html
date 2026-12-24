@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- 實車測試 v0.4.0 © Aether. All Rights Reserved. --><html lang="zh-Hant"><head><meta charset="utf-8">
+<!DOCTYPE html><!-- 實車測試 v0.4.1 © Aether. All Rights Reserved. --><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>實車測試</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="實車測試"><meta name="robots" content="noindex">
@@ -100,8 +100,10 @@ push:function(q){this.b.push(q);var s=Math.floor((q.k+1)*B);if(this.mode=="trunk
  if(this.phase=="cal"){if(s>P.WARN&&!this.warned&&!this.gpsOk(s)){this.warned=true;this.note("warn",s,this.st.length)}if(q.k*B>P.CALMAX)this.leave("超過 10 分鐘")}},
 /* 最近 40 s 的 GPS 夠不夠用 */
 gpsOk:function(t){var h=[],i=this.G.length-1,l=i<0?-99:this.G[i].t;for(;i>=0&&this.G[i].t>t-P.GW;i--)h.push(this.G[i].h);return h.length>=P.GN&&med(h)<=P.GH&&t-l<=P.GLAST},
-/* 中途改放口袋：從這裡起不算校正、車頭方向、坡度 */
-pocket:function(t){if(this.pocketT!=null)return;this.pocketT=t;this.phase="ride";this.calEnd=t},
+/* 改放口袋：不算校正、車頭方向、坡度。還沒騎走就從這裡起算；已經騎過，前面的里程照算 */
+pocket:function(t){if(this.pocketT!=null)return;this.pocketT=t;this.phase="ride";if(this.rideT==null)this.calEnd=t},
+/* 噪音和震動用的時段：中途換位置，前後大小不能混，用騎得較遠的那段。part 1＝改放前、2＝改放後 */
+seg:function(){var a=this.calEnd||0,b=this.end!=null?this.end:Infinity,p=this.pocketT;if(p==null||p<=a)return{a:a,b:b,part:0};return dist(this.G.filter(function(g){return g.t<=p}),a).m>=dist(this.G,p).m?{a:a,b:p,part:1}:{a:p,b:b,part:2}},
 /* 每秒看一次最近 10 s 是不是靜止：看每秒平均，不看瞬間值，人坐著和怠速的抖動才過得了 */
 check:function(s){var b=this.b,m=P.WIN*4,i,j,S=[],q,e=b.length-1;
  function one(o){var n=0,v=[0,0,0],qq=0,j;for(j=0;j<4;j++){q=b[o+j];n+=q.n;v=[v[0]+q.x,v[1]+q.y,v[2]+q.z];qq+=q.q}v=[v[0]/n,v[1]/n,v[2]/n];return{s:v,n:n,sd:Math.sqrt(Math.max(0,qq/n-dot(v,v)))}}
@@ -161,7 +163,7 @@ arrive:function(){var t=this.rideT;if(t==null)return null;for(var i=0;i<this.sto
 result:function(){var o={mode:this.mode,h:this.h,T:(this.end!=null?this.end:this.last||0)},c,h,a,self=this;o.end=o.T;o.from=this.calEnd||0;o.dist=dist(this.G,o.from);var V=this.G.filter(function(g){return g.v!=null});
  o.vmax=V.length?Math.max.apply(null,V.map(function(g){return g.v})):null;o.gps={n:this.G.length,nv:V.length,h:med(this.G.map(function(g){return g.h}))};var d=this.G.slice(1).map(function(g,i){return g.t-self.G[i].t});o.gps.med=med(d);o.gps.max=d.length?Math.max.apply(null,d):null;
  o.holes=this.holes();var a0=+this.h.odo_start_km,a1=+this.h.odo_end_km;if(this.h.odo_start_km&&this.h.odo_end_km){o.odo=a1-a0;o.odoRes=Math.pow(10,-Math.min((this.h.odo_start_km.split(".")[1]||"").length,(this.h.odo_end_km.split(".")[1]||"").length))}
- o.pocketT=this.pocketT;if(this.mode=="trunk"&&this.pocketT==null){c=o.cal=this.cal();h=o.head=this.heading(c.u);a=this.arrive();
+ o.pocketT=this.pocketT;o.part=this.seg().part;if(this.mode=="trunk"&&this.pocketT==null){c=o.cal=this.cal();h=o.head=this.heading(c.u);a=this.arrive();
   if(c.u&&h.ok){var l=cross(c.u,h.f);if(c.r2){o.fb=Math.abs(asind(dot(c.r1.u,h.f))-asind(dot(c.r2.u,h.f)));o.lr=Math.abs(asind(dot(c.r1.u,l))-asind(dot(c.r2.u,l)));o.fbErr=o.lr*Math.sin(h.err*R)}
    if(a)o.arr={tot:ang(a.s,c.u),fb:asind(dot(unit(a.s),h.f)),lr:asind(dot(unit(a.s),l))}}
   else if(c.u&&a)o.arr={tot:ang(a.s,c.u)}}
@@ -285,7 +287,7 @@ function stray(F,q,v,res){var bad=q.T.filter(function(T){return T.hit.length<.3*
 function beeps(E){var a=E.filter(function(e){return e.k=="tone"});return function(t){return a.some(function(e){return t>e.t-.5&&t<e.t+e.v+.7})}}
 /* 聲音 */
 function sound(r){if(!r.S||!r.S.length)return null;var sp=new Speed(r.G),from=sp.m(r.calEnd||0),bp=beeps(r.E),F={t:[],i:[],f:[],p:[],L:[],dt:.256},hz=+r.h.audio_hz||48000,df=hz/C.SN,o={hz:hz,df:df,from:from};F.dt=C.SK*C.SHOP/hz;
- var S=r.S.filter(function(q){return!bp(q.t)&&q.t>=(r.calEnd||0)&&(r.end==null||q.t<=r.end)});S.forEach(function(q,i){F.t.push(q.t);if(q.p)q.p.split(" ").forEach(function(s){var a=s.split("/");F.i.push(i);F.f.push(+a[0]);F.p.push(+a[1]);F.L.push(+a[2])})});
+ var sg=r.seg(),S=r.S.filter(function(q){return!bp(q.t)&&q.t>=sg.a&&q.t<=sg.b});S.forEach(function(q,i){F.t.push(q.t);if(q.p)q.p.split(" ").forEach(function(s){var a=s.split("/");F.i.push(i);F.f.push(+a[0]);F.p.push(+a[1]);F.L.push(+a[2])})});
  var g=lag(F,sp),L=g.L,v=F.t.map(function(t){return sp.v(t+L)});o.lag=g;o.S=S;o.v=v;o.d=F.t.map(function(t){return Math.max(0,sp.m(t+L)-from)});var q=find(F,v,df,Q.TOP);stray(F,q,v,df);o.M=q.M;o.span=q.span;o.T=label(F,q,sp,L,from,v).slice(0,Q.TOP);o.drift=drift(F,q.rest,v,df);o.B=C.bands(hz);
  /* 寬頻噪音：各車速，底噪扣掉單音 (每格取該車速的中位數)，各頻帶加總 */
  o.wide=speedBins(v,function(ix){var s=0,lo=0,i,k,a;for(k=0;k<o.B.length;k++){a=C.med(ix.map(function(i){return C.dec(S[i].b,k)}));i=Math.pow(10,a/10);s+=i;if(o.B[k].f<200)lo+=i}return{db:10*Math.log10(s),low:lo/s}},F.dt);return o}
@@ -294,10 +296,10 @@ function speedBins(v,f,dt){var o=[],i;for(i=0;i<VB.length-1;i++){var ix=[],k;for
 /* 六軸：實際取樣率、能看到的最高頻率 (取樣率／2.56)、頻譜 */
 var VN=256,VH=64;
 function rate(R){var n=R.n,i;if(n<100)return null;var a=[],k=60;for(i=k;i<n;i+=k){var q=R.a[i*7]-R.a[(i-k)*7];if(q>0&&q<3)a.push(q/k)}return a.length?1/C.med(a):null}
-function spectra(R,hz,c0,calEnd){/* 每段 256 點、每 64 點一段，三軸功率相加，和手機怎麼放無關；中間有空檔就不用 */var f=new C.Fft(VN),w=C.hann(VN),x=new Float64Array(VN),y=new Float64Array(VN),o=[],i,j,a,k;for(i=0;i+VN<=R.n;i+=VH){var t0=R.a[i*7],t1=R.a[(i+VN-1)*7];if(t0<calEnd||Math.abs((t1-t0)/((VN-1)/hz)-1)>.02)continue;var P=new Float64Array(VN/2+1),bad=false;
+function spectra(R,hz,c0,a0,b0){/* 每段 256 點、每 64 點一段，三軸功率相加，和手機怎麼放無關；中間有空檔就不用 */var f=new C.Fft(VN),w=C.hann(VN),x=new Float64Array(VN),y=new Float64Array(VN),o=[],i,j,a,k;for(i=0;i+VN<=R.n;i+=VH){var t0=R.a[i*7],t1=R.a[(i+VN-1)*7];if(t0<a0||t1>b0||Math.abs((t1-t0)/((VN-1)/hz)-1)>.02)continue;var P=new Float64Array(VN/2+1),bad=false;
   for(a=0;a<3;a++){var m=0;for(j=0;j<VN;j++)m+=R.a[(i+j)*7+c0+a];m/=VN;if(m!==m){bad=true;break}for(j=0;j<VN;j++){x[j]=(R.a[(i+j)*7+c0+a]-m)*w[j];y[j]=0}f.run(x,y);for(k=0;k<=VN/2;k++)P[k]+=2*(x[k]*x[k]+y[k]*y[k])/(VN*VN/4)}if(!bad)o.push({t:(t0+t1)/2,a:t0,b:t1,P:P})}return o}
-function vib(r,L,from){var R=r.R;if(!R||R.n<VN)return null;var hz=rate(R);if(!hz)return null;var sp=new Speed(r.G),df=hz/VN,o={hz:hz,nyq:hz/2,fmax:hz/2.56,df:df};
- [["acc",1],["gyr",4]].forEach(function(z){if(z[0]=="gyr"&&!r.rot)return;var S=spectra(R,hz,z[1],r.calEnd||0),hi=Math.floor(o.fmax/df),lo=2,F={t:[],i:[],f:[],p:[],L:[],dt:VH/hz};
+function vib(r,L,from){var R=r.R;if(!R||R.n<VN)return null;var hz=rate(R),sg=r.seg();if(!hz)return null;var sp=new Speed(r.G),df=hz/VN,o={hz:hz,nyq:hz/2,fmax:hz/2.56,df:df};
+ [["acc",1],["gyr",4]].forEach(function(z){if(z[0]=="gyr"&&!r.rot)return;var S=spectra(R,hz,z[1],sg.a,sg.b),hi=Math.floor(o.fmax/df),lo=2,F={t:[],i:[],f:[],p:[],L:[],dt:VH/hz};
   /* 前後 4 段平均當一筆，峰才穩 */
   var A=[];for(var i=0;i+3<S.length;i+=2){if(S[i+3].t-S[i].t>3.2*VH/hz)continue;var P=new Float64Array(VN/2+1);for(var k=0;k<P.length;k++)P[k]=(S[i].P[k]+S[i+1].P[k]+S[i+2].P[k]+S[i+3].P[k])/4;A.push({t:(S[i].t+S[i+3].t)/2,a:S[i].a,b:S[i+3].b,P:P})}
   F.dt=2*VH/hz;A.forEach(function(q,i){F.t.push(q.t);C.peaks(q.P,lo,hi,10,5,6).p.forEach(function(p){F.i.push(i);F.f.push(p[0]*df);F.p.push(p[1]);F.L.push(10*Math.log10(p[2]))})});
@@ -332,7 +334,7 @@ function drawMap(cv,s,kind){var g=cv.getContext&&cv.getContext("2d"),m=noiseMap(
  return function(px,py){var v=(px-l)/pw*m.max,f=F0*Math.exp((t+ph-py)/ph*Math.log(F1/F0));if(v<0||v>=m.max||f<F0||f>F1)return"";w=Math.floor(v/m.step);k=0;while(k<nb-1&&(m.B[k].b-.5)*df<f)k++;z=m.Z[w*nb+k];return(kind=="v"?v.toFixed(0)+" km/h":v.toFixed(2)+" km")+"、"+hz(m.B[k].f)+" Hz："+(z!==z?"沒有資料":"比附近高 "+z.toFixed(0)+" dB")}}
 "use strict";
 /* 實車測試 畫面與流程。© Aether */
-var VER="0.4.0",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
+var VER="0.4.1",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
 var MODE={trunk:"車廂",pocket:"口袋",check:"出發前檢查"},HOW={
  trunk:["先把車停在平一點的地方，記住兩個輪子的位置。","手機平放在車廂，螢幕朝上，上緣朝車頭，用毛巾塞緊。側邊按鍵不要被頂到。","按開始，聽到一長聲就蓋上車廂，坐上車扶正不動。","坐好後聽到 1 聲：原地掉頭，前後輪位置對調，扶正不動。","聽到 2 聲、3 聲：再各掉頭一次。","聽到一串上升音就完成了，可以出發。兩聲低音代表轉的角度不對，轉到剛好反方向再停。","聽到高低交替的警報聲，代表車廂裡 GPS 不夠：拿出手機，依序點 停止、1、2、3，選「改放口袋」。","校正不順也沒關係，直接騎走，照樣會記錄。","等紅燈超過 10 秒會響 1 聲，代表還在記錄。","到達後先坐著扶正不動，聽到 1 聲再下車，拿出手機停止。"],
  pocket:["按開始，聽到一長聲就放進口袋，可以出發。","側邊按鍵按到會鎖定，六軸和聲音會停，回來時會記成空檔。","到達後拿出手機停止。","口袋模式沒有校正，也沒有坡度。"],
@@ -470,7 +472,7 @@ function rows(o){var L=[],a=function(k,v,g){L.push([k,v,g])},c=o.cal,h=o.head,f=
  if(o.odo!=null){var d=o.dist.m/1000-o.odo;a("里程表",f(o.odo,Math.max(0,-Math.log10(o.odoRes)))+" km",o.odo>0?null:false);if(o.odo>0)a("GPS 比里程表",(d>=0?"多 ":"少 ")+f(Math.abs(d),2)+" km ("+f(d/o.odo*100,1)+"%)，讀表誤差 ±"+o.odoRes+" km")}else a("里程表","沒填");
  a("最高車速",o.vmax==null?"沒有資料":f(o.vmax*3.6,1)+" km/h");a("GPS 水平誤差中位",o.gps.h==null?"沒有資料":f(o.gps.h,0)+" m",o.gps.h==null?false:o.gps.h<=20);a("六軸空檔",o.holes.n+" 次，共 "+f(o.holes.s,1)+" s",!o.holes.n);
  if(o.mode!="trunk"){a("坡度","口袋模式沒有坡度");return L}
- if(o.pocketT!=null){a("改放口袋",mmss(o.pocketT)+" 起，里程和時間從這裡算");a("坡度","改放口袋後沒有坡度");return L}
+ if(o.pocketT!=null){a("改放口袋",mmss(o.pocketT)+(o.part?"，前面騎的里程也算在內":" 起，里程和時間從這裡算"));if(o.part)a("噪音和震動","只算改放"+(o.part==1?"前":"後")+"這段，手機換了位置不能混著比");a("坡度","改放口袋後沒有坡度");return L}
  a("出發校正",c.n>=4?"4 段都完成":c.n?"只完成 "+c.n+" 段":"沒有完成",c.n>=4);
  if(c.r2){if(o.fb!=null)a("校正兩輪前後相差",f(o.fb,2)+"°，"+(o.fb<=Core.P.PASS?"通過":"超過 "+Core.P.PASS+"°"),o.fb<=Core.P.PASS);else a("校正兩輪總相差",f(c.tot,2)+"°，"+(c.tot<=Core.P.PASS?"通過":"分不出前後和側傾"),c.tot<=Core.P.PASS?true:null)}
  a("車頭方向（估計）",h.ok?"對出來了，±"+f(h.err,1)+"°":"判斷不了，"+h.why,h.ok);
