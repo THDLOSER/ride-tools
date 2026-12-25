@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- 實車測試 v0.8.0 © Aether. All Rights Reserved. --><html lang="zh-Hant" class="lk"><head><meta charset="utf-8">
+<!DOCTYPE html><!-- 實車測試 v0.8.1 © Aether. All Rights Reserved. --><html lang="zh-Hant" class="lk"><head><meta charset="utf-8">
 <meta name="viewport" id="vp" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <title>實車測試</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="實車測試"><meta name="robots" content="noindex">
@@ -54,8 +54,8 @@ details{background:var(--card);border:1px solid var(--ln);border-radius:12px;pad
 @media(prefers-reduced-motion:reduce){.wv path,.kp rect{animation:none}}
 /* 地形檔 */
 #td{position:fixed;inset:0;z-index:8;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:calc(8px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}.th{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.th b{font-size:18px}.th button{width:auto;min-height:44px;padding:0 16px;margin:0}
-#tcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#tcs button{margin:0;min-height:46px;padding:0 2px;font-size:15px}#tcs button[aria-pressed=true],#tqs button:active{background:var(--ac);color:var(--card);border-color:var(--ac)}
-.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:var(--ac);color:var(--card);font-weight:600;font-size:18px;text-decoration:none;margin-bottom:12px}#td ol{font-size:15px;margin-bottom:12px}#tm{margin:0;font-size:15px}#tm:empty{display:none}#tm.ok{color:var(--ok);font-weight:600}#tm.ng{color:var(--ng);font-weight:600}#tar{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)}#tq{margin-bottom:10px}#tqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#tqs button{margin:0;min-height:46px;padding:4px;font-size:15px}#tdel+h2{margin-top:14px}#tr0 button{margin:0}#tr0 p{margin:0 0 10px}#tsrc{margin:0;font-size:13px}
+#tcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#tcs button{margin:0;min-height:46px;padding:0 2px;font-size:15px}#tcs button[aria-pressed=true]{background:var(--ac);color:var(--card);border-color:var(--ac)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:var(--ac);color:var(--card);font-weight:600;font-size:18px;text-decoration:none;margin-bottom:12px}#td ol{font-size:15px;margin-bottom:12px}#tm{margin:0;font-size:15px}#tm:empty{display:none}#tm.ok{color:var(--ok);font-weight:600}#tm.ng{color:var(--ng);font-weight:600}#tpb{height:8px;border-radius:4px;background:var(--ln);overflow:hidden;margin-bottom:8px}#tpi{display:block;height:100%;width:0;background:var(--ac)}#tst{margin:12px 0 0}#thv+h2{margin-top:14px}.tl{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--ln)}.tl:first-child{border-top:0}.tl div{flex:1}.tl b{display:block;font-size:16px}.tl span{font-size:14px;color:var(--mut)}.tl button{width:auto;min-height:44px;margin:0;padding:0 16px;font-size:15px}#tls+p{margin-top:4px}#tcs .got{border-color:var(--ok);border-width:2px}#tr0 button{margin:0}#tr0 p{margin:0 0 10px}#tsrc{margin:0;font-size:13px}
 /* 記錄中的全黑畫面 */
 #lock{position:fixed;inset:0;background:#000;color:#8a8a8a;z-index:9;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;text-align:center}
 #lock div{position:absolute;left:16px;right:16px}#l1{top:26%;font-size:24px;font-weight:600}#l2{top:calc(26% + 84px);font-size:16px;white-space:pre-wrap}
@@ -84,9 +84,8 @@ details{background:var(--card);border:1px solid var(--ln);border-radius:12px;pad
 <p>政府的地形檔每 20 公尺有一個高度。騎過的路拿來對，就知道手機前後裝斜幾度。檔案只在這支手機裡處理。</p>
 <section><h2>1　選縣市</h2><p>選騎車的地方。澎湖、金門、連江沒有這份資料。</p><div id="tcs"></div></section>
 <section id="t2"><h2>2　下載一個 zip</h2><p id="t2h">先在上面選縣市。</p><div id="t2b" hidden><a id="tdl" class="btn" target="_blank" rel="noopener" href="#"></a><ol><li>跳出詢問時按「下載」，等它跑完。</li><li id="tfn"></li><li>不用解壓縮，留著 zip 就好。</li></ol><button id="tcl" class="b2"></button><p id="tbk"></p></div></section>
-<section><h2>3　選那個 zip</h2><p id="tw"></p><button id="tpk">選 zip</button><input type="file" id="tf" hidden><p>通常在「檔案」的「下載項目」裡。</p><p id="tm" class="s" aria-live="polite"></p>
-<div id="tar" hidden><h2>加別的區域（可不做）</h2><button id="thr" class="b2">現在的位置，周圍 3 公里</button><label>寫區域<input id="tq" autocomplete="off" placeholder="例如 士林、北投"></label><button id="tqb" class="b2">找圖</button><div id="tqs"></div></div></section>
-<section><h2>手機裡的地形檔</h2><p id="thv"></p><button id="tdel" class="b2" hidden>清掉地形檔</button><h2>起點的位置</h2><div class="row"><button class="b2" id="tk1">暫存，查完清掉</button><button class="b2" id="tk2">不留</button></div><p>不留的話，就不能用地形核對。不管選哪個，位置都不會進匯出檔和報告。</p></section>
+<section><h2>3　選那個 zip</h2><p id="tw"></p><button id="tpk">選 zip</button><input type="file" id="tf" hidden><p>通常在「檔案」的「下載項目」裡。</p><div id="tpb" hidden><i id="tpi"></i></div><p id="tm" class="s" aria-live="polite"></p><button id="tst" class="b2" hidden>先停下來</button></section>
+<section><h2>手機裡的地形檔</h2><div id="tls"></div><p id="thv"></p><h2>起點的位置</h2><div class="row"><button class="b2" id="tk1">暫存，查完清掉</button><button class="b2" id="tk2">不留</button></div><p>不留的話，就不能用地形核對。不管選哪個，位置都不會進匯出檔和報告。</p></section>
 <section><h2>資料來源</h2><p id="tsrc" class="s"></p></section></div>
 <div id="ready" hidden><div id="say" aria-live="polite"></div>
 <section><div class="kv"><span>六軸</span><span id="r1">等待中</span></div><div class="kv"><span>GPS</span><span id="r2">等待中</span></div><div class="kv"><span>聲音</span><span id="r3">等待中</span></div><div class="kv"><span>螢幕常亮</span><span id="r4">等待中</span></div></section>
@@ -1023,7 +1022,7 @@ FBN.forEach(function(q){$(q[0]).oninput=function(){var v=$(q[0]).value.trim(),n=
 $("fbt").oninput=function(){fbSet("fb_note",Array.from(fbT($("fbt").value)).slice(0,300).join(""))};
 $("fbx").onclick=function(){return send(file,"fbw","匯出失敗 ")};
 $("fby").onclick=async function(){try{await navigator.clipboard.writeText(fbText());$("fby").textContent="已複製，貼到聊天就好"}catch(e){$("fbw").textContent=fbText();$("fby").textContent="複製失敗，長按下面的字選取"}};
-/* 路段地形的畫面和存檔：選縣市教學、選 zip、挑圖幅、算每趟的地形高度。計算在 terrain.js。© Aether
+/* 路段地形的畫面和存檔：選縣市教學、選 zip、整個縣市存進手機、算每趟的地形高度。計算在 terrain.js。© Aether
    圖幅存在另一個資料庫 ridet，不動 ride、ridep：退回舊版時記錄照樣打得開。不連網路；下載是使用者自己按連結 */
 /* 縣市和下載代碼：data.gov.tw 資料集 169807 的下載清單 (2024 年版，本島 19 縣市) */
 var CTY=[["基隆市","bac0c0d8-9e27-4e0f-bced-ab854b0e3b81"],["臺北市","3dfb605f-1816-4107-abd0-fc49c8b14082"],["新北市","29d902d0-decd-429c-a274-c38369890267"],["桃園市","139ed6c8-653d-446b-b681-2be57c492154"],["新竹市","be135f64-071a-4420-bb45-c55fc7e558fd"],["新竹縣","0c5f7994-a0d1-4e93-bdfd-6a994157251b"],["苗栗縣","fa78764a-8981-4602-a869-cba0ac75db2a"],["臺中市","1dabf730-04ad-41b9-a745-538a703446f1"],["彰化縣","c8a7391d-2d3a-4a21-a0da-8318cbac7811"],["南投縣","1f388953-2e82-49e9-9fa0-5c4b13ffb6c4"],["雲林縣","f72cbd80-ee21-4d65-9338-a9882a26b535"],["嘉義市","24edc290-f2e2-4310-9f18-2c4e1aa021e4"],["嘉義縣","537dbfeb-7c2f-4d2f-875c-43a047e02771"],["臺南市","c42e7d99-4bc1-4b7b-b127-5e3fc4b1a79c"],["高雄市","2269be31-f6db-451f-a0fa-b2909189abf9"],["屏東縣","875122f8-fd57-4c72-8fcd-e6a7fcfce749"],["宜蘭縣","fbdb4dd7-20c9-4eac-9eeb-e2795f426048"],["花蓮縣","d4387037-9c38-4dec-a908-297274ffce95"],["臺東縣","b46bca5d-5f9d-493c-9f30-010c7a4992e9"]];
@@ -1031,8 +1030,12 @@ var TURL="https://www.tgos.tw/MDE/VirtualDir_TC/Product/",TSRC=["內政部 2024�
 function tLink(c){return TURL+c[1]+"/"+encodeURIComponent("分幅_"+c[0]+"20MDEM(2024).zip")}
 var tdb=null;
 function topen(){return tdb?Promise.resolve(tdb):new Promise(function(o,n){var r=indexedDB.open("ridet",1);r.onupgradeneeded=function(){r.result.createObjectStore("d",{keyPath:"id"})};r.onsuccess=function(){tdb=r.result;tdb.onclose=function(){tdb=null};tdb.onversionchange=function(){tdb.close();tdb=null};o(tdb)};r.onerror=function(){n(r.error)}})}
-function ttx(m,f){return topen().then(function(d){return new Promise(function(o,n){var t=d.transaction("d",m),q=f(t.objectStore("d"));t.oncomplete=function(){o(q&&q.result)};t.onerror=t.onabort=function(){n(t.error||q&&q.error||new Error("地形檔存不進去"))}})}).catch(function(e){if(!e||e.name!="QuotaExceededError"){try{tdb.close()}catch(_){}tdb=null}throw e})}
-function tKeys(){return ttx("readonly",function(s){return s.getAllKeys()})}
+function ttx(m,f){return topen().then(function(d){return new Promise(function(o,n){var t=d.transaction("d",m),q=f(t.objectStore("d"));t.oncomplete=function(){o(q&&q.result)};t.onerror=t.onabort=function(e){n(e.target.error||t.error||new Error("地形檔存不進去"))}})}).catch(function(e){if(!e||e.name!="QuotaExceededError"){try{tdb.close()}catch(_){}tdb=null}throw e})}
+function tKeys(){return ttx("readonly",function(s){return s.getAllKeys()}).then(function(k){return k.filter(function(c){return/^\d{8}$/.test(c)})})}
+/* 縣市清單，和圖放同一個地方、同一次交易寫：{id "C"＋縣市, nm, n 這個縣市有幾張, S {圖號: [檢查碼, 位元組]} 已經存好的, t 時間} */
+function tCtys(){return ttx("readonly",function(s){return s.getAll(IDBKeyRange.bound("C","D"))})}
+function tNum(c){return Object.keys(c.S).length}
+function tMB(c){var v=Object.keys(c.S).reduce(function(a,k){return a+c.S[k][1]},0)/1e6;return v.toFixed(v<9.5?1:0)}
 /* 一張圖：{id 圖號, nm 圖名, x0, y0, w, h, z 公分整數} */
 async function tLoad(ids){var d=[],i,q;for(i=0;i<ids.length;i++){q=await ttx("readonly",function(s){return s.get(ids[i])});if(q){q.z=new Int32Array(q.z);d.push(q)}}return d}
 /* 起點經緯度：只有固定在車上、而且沒關掉的才留。算完高度就清掉 */
@@ -1047,44 +1050,65 @@ async function terrOn(s,r){try{var z=await terrFor(s,r.G);if(z)r.G.forEach(funct
 /* 匯出檔只多幾個統計數字：沒有經緯度、圖號、縣市、絕對高度 */
 function terrRows(q){if(!q||q.rec||!(q.cov>0))return"";var L=[["cov",q.cov,3],["len",q.L,0],["zero",q.z,3],["err",q.e2,3],["use",q.use,3],["rms",q.rms,2],["half",q.half,3]].filter(function(v){return v[1]!=null&&v[1]===v[1]}).map(function(v){return"H,0,terr_"+v[0]+","+v[1].toFixed(v[2])+",,,,"});if(q.why)L.push("H,0,terr_why,"+q.why.replace(/,/g,"，")+",,,,");return L.join("\n")+"\n"}
 /* ---- 選檔畫面 ---- */
-var TC=-1,TZ=null,TN={},tBusy=false; /* 選了哪個縣市、目前的 zip {f, S 圖幅}、各趟要的圖 */
+var TC=-1,TN={r:[],k:[],c:[]},tBusy=false,tStop=false,tNow=""; /* TC 選了哪個縣市；TN {r 還沒查過地形的記錄, k 已有的圖, c 縣市清單}；tNow 正在存的進度 */
+var TB4=.2,TBAT=12; /* 存進手機約是原檔的 0.174–0.19 倍 (臺北 64 張實際比對)，估空間用 0.2；一次交易存幾張 */
 function tSay(t,c){$("tm").textContent=t;$("tm").className="s"+(c?" "+c:"")}
 /* 還沒查過地形的記錄：各要哪幾張 */
 async function tRides(){var L=(await all()).filter(function(s){return s.mode=="trunk"&&s.done&&s.org}).sort(function(a,b){return b.id-a.id}).slice(0,20),o=[],i,t;for(i=0;i<L.length;i++){t=Core.T.track(await gpsOf(L[i].id),L[i].org);if(t.length&&t.some(Core.T.inTW))o.push({s:L[i],need:Core.T.need(t)})}return o}
-async function terrHome(L){var e=$("trs"),n=0;try{n=(await tKeys()).length}catch(x){}var w=(L||[]).filter(function(s){return s.mode=="trunk"&&s.done&&s.org}).length;e.textContent=!terrKeep()?"已關閉。坡度照 GPS 高度或出發校正。":n?"手機裡有 "+n+" 張圖。"+(w?w+" 趟記錄還沒有涵蓋到。":"騎過的都涵蓋了。"):"騎 1 km 以上，可以用政府的地形高度核對坡度。沒有也能用。"+(w?"已有 "+w+" 趟可以查。":"");$("tro").textContent=n||!terrKeep()?"地形檔":"加入地形檔"}
+/* 首頁那一行 */
+async function terrHome(L){var C=[],k=[],w=(L||[]).filter(function(s){return s.mode=="trunk"&&s.done&&s.org}).length,ok,no;try{C=await tCtys();k=await tKeys()}catch(x){}
+ ok=C.filter(function(c){return tNum(c)>=c.n}).map(function(c){return c.nm});no=C.filter(function(c){return tNum(c)<c.n});
+ $("trs").textContent=tNow?tNow:!terrKeep()?"已關閉。坡度照 GPS 高度或出發校正。":no.length?no[0].nm+"只存了 "+tNum(no[0])+"／"+no[0].n+" 張，再選一次同一個 zip 會接著存。":ok.length?"手機裡有"+ok.join("、")+"的地形，在那裡騎會自動套用。"+(w?"還有 "+w+" 趟有一段不在裡面。":""):k.length?"手機裡有 "+k.length+" 張圖。選一次縣市 zip，整個縣市都會存好。":"選一次縣市的檔，之後在那裡騎，就會自動用政府的地形高度核對坡度。沒有也能用。"+(w?"已有 "+w+" 趟可以查。":"");
+ $("tro").textContent=C.length||k.length||!terrKeep()?"地形檔":"加入地形檔"}
 function tCity(i){TC=i;Array.from($("tcs").children).forEach(function(b,k){b.setAttribute("aria-pressed",String(k==i))});$("t2b").hidden=i<0;$("t2h").hidden=i>=0;if(i<0)return;var c=CTY[i];$("tdl").href=tLink(c);$("tdl").textContent="下載"+c[0]+"地形檔";$("tfn").textContent="檔名是「分幅_"+c[0]+"20MDEM(2024).zip」。";$("tcl").textContent="複製下載連結";$("tbk").textContent="連結打不開的話：到 data.gov.tw 搜尋資料集 169807，下載 CSV，找"+c[0]+"那一列最後面的網址。"}
-async function tList(){var k=[];try{k=await tKeys()}catch(e){}$("thv").textContent=k.length?"手機裡有 "+k.length+" 張圖，約 "+(k.length*.077).toFixed(1)+" MB。":"手機裡還沒有地形檔。";$("tdel").hidden=!k.length;$("tdel").textContent="清掉地形檔";$("tk1").setAttribute("aria-pressed",String(terrKeep()));$("tk2").setAttribute("aria-pressed",String(!terrKeep()));return k}
-async function tOpen(){$("td").hidden=false;document.body.style.overflow="hidden";$("td").scrollTop=0;TZ=null;$("tar").hidden=true;tSay("");if(!$("tcs").children.length)CTY.forEach(function(c,i){mk("button","b2",c[0],$("tcs")).onclick=function(){tCity(i)}});tCity(TC);var k=await tList();TN={r:[],k:k};try{TN.r=await tRides()}catch(e){}tPlan()}
-/* 這次要挑哪些圖 */
-function tPlan(){var r=TN.r||[],m={},n;r.forEach(function(q){q.need.forEach(function(c){if(TN.k.indexOf(c)<0)m[c]=1})});TN.want=Object.keys(m);n=TN.want.length;$("tw").textContent=r.length?n?"照騎過的 "+r.length+" 趟自動挑圖，不用自己找。":"騎過的地方都有圖了。要加別的區域，選 zip 後再挑。":TN.k.length?"要加別的區域，選 zip 後再挑。":"還沒有可以查的記錄。選 zip 後，用現在的位置或寫區域來挑。"}
-function tClose(){$("td").hidden=true;document.body.style.overflow="";TZ=null;return all().then(terrHome).catch(function(){})}
-/* 從 zip 拿出幾張圖存起來 */
-async function tTake(codes){var Z=TZ,n=0,i,g,h,c;for(i=0;i<codes.length;i++){c=codes[i];if(!Z.S[c]||TN.k.indexOf(c)>=0)continue;tSay("拿出第 "+(n+1)+" 張…");g=Core.T.parse(await Core.T.zipGet(Z.f,Z.S[c].g));h=Z.S[c].h?Core.T.title(await Core.T.zipGet(Z.f,Z.S[c].h)):"";await ttx("readwrite",function(s){return s.put({id:c,nm:h,x0:g.x0,y0:g.y0,w:g.w,h:g.h,z:g.z.buffer})});TN.k.push(c);n++}return n}
+/* 手機裡有哪些縣市，各自可以刪 */
+async function tList(){var C=[],k=[],e=$("tls"),own={},old;try{C=await tCtys();k=await tKeys()}catch(x){}TN.c=C;TN.k=k;e.textContent="";C.forEach(function(c){Object.keys(c.S).forEach(function(q){own[q]=1})});old=k.filter(function(q){return!own[q]});
+ function line(t,v,f){var d=mk("div","tl",null,e),a=mk("div","",null,d),b=mk("button","b2","刪除",d);mk("b","",t,a);mk("span","",v,a);b.setAttribute("aria-label","刪除"+t);b.onclick=async function(){if(tBusy)return;if(b.textContent!="確定刪除"){b.textContent="確定刪除";return}try{await f()}catch(x){return tSay("沒刪成："+er(x),"ng")}await tList();tPlan();tSay("刪掉"+t+"了。已經算好的報告不變。","ok")}}
+ C.forEach(function(c){var n=tNum(c);line(c.nm,(n<c.n?"只存了 "+n+"／"+c.n+" 張，再選一次會接著存":n+" 張")+"，約 "+tMB(c)+" MB",function(){return tDrop(c,Object.keys(c.S),true)})});
+ if(old.length)line("以前挑的圖",old.length+" 張，約 "+(old.length*.076).toFixed(1)+" MB",function(){return ttx("readwrite",function(s){old.forEach(function(q){s.delete(q)})})});
+ $("thv").textContent=C.length||old.length?"手機空間不夠時，系統可能會清掉，再選一次 zip 就好。":"還沒有。";Array.from($("tcs").children).forEach(function(b,i){b.className="b2"+(C.some(function(c){return c.nm==CTY[i][0]&&tNum(c)>=c.n})?" got":"")});
+ $("tk1").setAttribute("aria-pressed",String(terrKeep()));$("tk2").setAttribute("aria-pressed",String(!terrKeep()))}
+function tWipe(){try{tdb.close()}catch(e){}tdb=null;return new Promise(function(o,n){var r=indexedDB.deleteDatabase("ridet");r.onsuccess=function(){o()};r.onerror=function(){n(r.error)}})}
+/* 從一個縣市拿掉幾張圖。別的縣市也有的留著。all：連清單一起刪 */
+async function tDrop(c,L,all){var C=await tCtys(),keep={};C.forEach(function(o){if(o.id!=c.id)Object.keys(o.S).forEach(function(q){keep[q]=1})});L.forEach(function(q){delete c.S[q]});return ttx("readwrite",function(s){L.forEach(function(q){if(!keep[q])s.delete(q)});all?s.delete(c.id):s.put(c)})}
+async function tOpen(){$("td").hidden=false;document.body.style.overflow="hidden";$("td").scrollTop=0;if(!tBusy)tSay("");if(!$("tcs").children.length)CTY.forEach(function(c,i){mk("button","b2",c[0],$("tcs")).onclick=function(){tCity(i)}});tCity(TC);await tList();if(tBusy)return;try{TN.r=await tRides()}catch(e){TN.r=[]}tPlan()}
+function tPlan(){var r=TN.r,n=r.filter(function(q){return q.need.some(function(c){return TN.k.indexOf(c)<0})}).length;$("tw").textContent="整個縣市會存進手機，一個縣市選一次就好。"+(n?"已經騎過的 "+n+" 趟也會一起查。":"")}
+function tClose(){$("td").hidden=true;document.body.style.overflow="";return all().then(terrHome).catch(function(){})}
+/* 檔名認縣市；改過名字就用上面選的縣市，再不行就用檔名 */
+function tName(f){var v=f.name.replace(/台/g,"臺"),c=CTY.find(function(q){return v.indexOf(q[0])>=0});return c?c[0]:TC>=0?CTY[TC][0]:f.name.replace(/\.zip$/i,"").slice(0,16)||"沒有名字的檔"}
+/* 剩下的空間夠不夠：另外留 100 MB 給記錄 (和照片、出發前檢查同一條線)。手機沒提供數字就照常，存到滿了再說 */
+async function tRoom(b){var e=null;try{e=await navigator.storage.estimate()}catch(_){}if(e&&e.quota&&e.quota-(e.usage||0)<b+1e8)throw Object.assign(new Error("手機空間不夠：這個檔要約 "+(b/1e6).toFixed(0)+" MB，另外要留 100 MB 給騎乘記錄。先清出空間再選一次。"),{k:1})}
+function tGo(c,n){tNow=n==null?"":"正在存"+c.nm+"，"+n+"／"+c.n+" 張";$("tpb").hidden=n==null;$("tst").hidden=n==null;if(n!=null){$("tpi").style.width=(n/c.n*100).toFixed(1)+"%";tSay(tNow+"。可以關掉這一頁，會繼續存。");if($("td").hidden)$("trs").textContent=tNow}}
+/* 整個縣市存進手機。騎過的地方先存；每 12 張連同清單一起寫，中斷了再選一次就接著存；內容沒變的不重存。few：只存騎過的 */
+async function tTake(f,S,c,few){var K=Object.keys(S).sort(),have={},todo,i,j,B,g,first={},gone;TN.r.forEach(function(q){q.need.forEach(function(k){first[k]=1})});(await tKeys()).forEach(function(k){have[k]=1});c.n=K.length;
+ gone=Object.keys(c.S).filter(function(k){return!S[k]});if(gone.length)await tDrop(c,gone);
+ todo=K.filter(function(k){return(!few||first[k])&&(!have[k]||!c.S[k]||c.S[k][0]!=S[k].g.crc)}).sort(function(a,b){return(first[b]||0)-(first[a]||0)});if(!todo.length)return 0;await tRoom(todo.reduce(function(a,k){return a+S[k].g.n},0)*TB4);
+ for(i=0;i<todo.length&&!tStop;i+=TBAT){tGo(c,K.length-todo.length+i);B=[];for(j=i;j<Math.min(todo.length,i+TBAT);j++){g=Core.T.parse(await Core.T.zipGet(f,S[todo[j]].g));B.push({id:todo[j],nm:"",x0:g.x0,y0:g.y0,w:g.w,h:g.h,z:g.z.buffer,crc:S[todo[j]].g.crc})}
+  var was=c.S;c.S=Object.assign({},was);B.forEach(function(q){c.S[q.id]=[q.crc,q.z.byteLength];delete q.crc});c.t=Date.now();try{await ttx("readwrite",function(s){B.forEach(function(q){s.put(q)});return s.put(c)})}catch(e){c.S=was;throw e}}
+ return todo.length}
 /* 新圖存好：把等著的記錄算一算 */
 async function tFill(){var ok=0,i,q;for(i=0;i<TN.r.length;i++){q=TN.r[i];await terrFor(q.s,await gpsOf(q.s.id));if(q.s.terr)ok++}var w=TN.r.length-ok;TN.r=TN.r.filter(function(q){return!q.s.terr});return{ok:ok,left:w}}
-async function tPick(f){if(tBusy||!f)return;tBusy=true;$("tpk").disabled=true;$("tar").hidden=true;tSay("讀取中…");try{var L=await Core.T.zipList(f),S=Core.T.sheets(L);if(!Object.keys(S).length)throw Object.assign(new Error(Core.T.notSheets(L)),{k:1});TZ={f:f,S:S};var has=TN.want.filter(function(c){return S[c]}),n,r,had=TN.r.length;
-  if(has.length){n=await tTake(has);r=await tFill();await tList();tPlan();tSay("好了，加入 "+n+" 張圖。"+(r.ok?r.ok+" 趟記錄可以用地形核對，打開報告就看得到。":"")+(r.left?"還有 "+r.left+" 趟沒有完全涵蓋，可能跨到隔壁縣市，再選那個縣市的檔。":""),"ok")}
-  else tSay(TN.want.length?"這個檔裡沒有騎過的地方，請確認縣市。要加別的區域也可以，在下面挑。":"檔案沒問題，裡面有 "+Object.keys(S).length+" 張圖。在下面挑要的區域。",TN.want.length?"ng":"ok");
-  $("tar").hidden=false;$("tq").value="";$("tqs").textContent="";TZ.nm=null}
- catch(e){TZ=null;tSay(e.k?e.message:"讀不出來："+full(e),"ng")}tBusy=false;$("tpk").disabled=false}
-/* 用現在的位置：周圍約 3 km。位置只用來算圖號，不存 */
-function tHere(){if(!TZ||tBusy)return;tSay("等定位…");navigator.geolocation.getCurrentPosition(function(p){var o={la:p.coords.latitude,lo:p.coords.longitude},L=[],i,j;if(!Core.T.inTW(o))return tSay("現在的位置不在臺灣本島，這份資料沒有","ng");for(i=-2;i<3;i++)for(j=-2;j<3;j++)L.push({la:o.la+i*.0135,lo:o.lo+j*.0148});tAdd(Core.T.need(L))},function(e){tSay("定位不到："+er(e),"ng")},{enableHighAccuracy:false,maximumAge:6e4,timeout:2e4})}
-async function tAdd(c){if(!TZ||tBusy)return;tBusy=true;try{var has=c.filter(function(q){return TZ.S[q]});if(!has.length)tSay("這個檔裡沒有這個位置，請確認縣市","ng");else{var n=await tTake(has),r=await tFill();await tList();tPlan();tSay(n?"好了，加入 "+n+" 張圖。":"這幾張已經有了。","ok")}}catch(e){tSay(e.k?e.message:"存不進去："+full(e),"ng")}tBusy=false}
-/* 寫區域：用圖名找。圖名是地形圖上的地名，第一次找才讀 */
-async function tFind(){var v=$("tq").value.trim().replace(/台/g,"臺"),e=$("tqs"),Z=TZ,i,k;if(!Z||tBusy)return;e.textContent="";if(!v)return;if(!Z.nm){tBusy=true;tSay("讀圖名…");Z.nm=[];k=Object.keys(Z.S).sort();try{for(i=0;i<k.length;i++)if(Z.S[k[i]].h)Z.nm.push([k[i],Core.T.title(await Core.T.zipGet(Z.f,Z.S[k[i]].h))])}catch(x){tBusy=false;Z.nm=null;return tSay(x.k?x.message:er(x),"ng")}tBusy=false;tSay("")}
- var L=Z.nm.filter(function(q){return q[1].replace(/台/g,"臺").indexOf(v)>=0||q[0].indexOf(v)==0});if(!L.length)return tSay("沒有叫「"+$("tq").value.trim()+"」的圖。圖名是當地的小地名，換附近的里名、學校或山名試試。","ng");tSay("找到 "+L.length+" 張。按一張，連周圍 8 張一起加入，約 8 km 見方。");L.slice(0,12).forEach(function(q){mk("button","b2",q[1]+(L.filter(function(p){return p[1]==q[1]}).length>1?" "+q[0].slice(5):""),e).onclick=function(){return tAdd(Core.T.around(q[0]))}})}
+async function tPick(f){if(tBusy||!f)return;tBusy=true;tStop=false;$("tpk").disabled=true;tSay("讀取中…");var c=null,n=0,bad=null,S,r,m;try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}
+ try{var L=await Core.T.zipList(f),nm=tName(f);S=Core.T.sheets(L);if(!Object.keys(S).length)throw Object.assign(new Error(Core.T.notSheets(L)),{k:1});TN.r=await tRides();c=(await tCtys()).find(function(q){return q.id=="C"+nm})||{id:"C"+nm,nm:nm,n:0,S:{},t:0};n=await tTake(f,S,c)}catch(e){bad=e}
+ /* 存到一半才滿：整個地形資料庫刪掉，空間還給騎乘記錄。滿的時候一張一張刪不成 (WebKit 實測)，刪資料庫才行。騎過的幾張再存回來 */
+ if(c&&bad&&bad.name=="QuotaExceededError")try{await tWipe();c.S={};await tTake(f,S,c,true)}catch(e){}
+ try{r=c&&tNum(c)?await tFill():{ok:0,left:0}}catch(e){r={ok:0,left:0}}tGo(c,null);await tList();tPlan();
+ m=(r.ok?r.ok+" 趟記錄可以用地形核對，打開報告就看得到。":"")+(r.left?"還有 "+r.left+" 趟有一段不在這個檔裡，騎到別的縣市的話，那個縣市也選一次。":"");
+ if(bad){L=c?tNum(c):0;tSay((bad.k?bad.message:bad.name=="QuotaExceededError"?"手機空間滿了，地形檔先清掉，留給騎乘記錄用。清出空間後再選一次。":"存不進去："+er(bad))+(L?"現在有 "+L+"／"+c.n+" 張可以用。":"")+m,"ng")}
+ else if(tNum(c)<c.n)tSay("先停在這裡，"+c.nm+"存了 "+tNum(c)+"／"+c.n+" 張。再選一次同一個 zip 會接著存。"+m,"");
+ else tSay((n?"好了，"+c.nm+" "+c.n+" 張都存好了，約 "+tMB(c)+" MB。之後在"+c.nm+"騎會自動套用。":c.nm+"已經存好了，和這個檔一樣。")+m,"ok");
+ tBusy=false;$("tpk").disabled=false;if($("td").hidden&&!$("home").hidden)await tClose()}
 $("tro").onclick=function(){return tOpen()};$("tx").onclick=function(){tClose()};
 $("tcl").onclick=async function(){try{await navigator.clipboard.writeText(tLink(CTY[TC]));$("tcl").textContent="已複製，貼到 Safari 的網址列"}catch(e){$("tcl").textContent="複製不了，改用下面的方法"}};
 $("tpk").onclick=function(){$("tf").click()};$("tf").onchange=function(){var f=$("tf").files[0];$("tf").value="";return tPick(f)};
-$("thr").onclick=tHere;$("tqb").onclick=function(){return tFind()};
-$("tdel").onclick=async function(){if($("tdel").textContent!="確定清掉"){$("tdel").textContent="確定清掉";return}try{await ttx("readwrite",function(s){return s.clear()})}catch(e){return tSay("沒清成："+er(e),"ng")}TN.k=await tList();tPlan();tSay("清掉了。已經算好的報告不變。","ok")};
+$("tst").onclick=function(){tStop=true};
 /* 不留起點：連已經存著的一起清 */
 async function tKeep(v){keep("terr",v?"on":"off");if(!v)try{var L=await all(),i;for(i=0;i<L.length;i++)if(L[i].org&&L[i].done){L[i].org=null;await put("s",L[i])}TN.r=[]}catch(e){tSay("沒清成："+er(e),"ng")}await tList();tPlan()}
 $("tk1").onclick=function(){return tKeep(true)};$("tk2").onclick=function(){return tKeep(false)};
 $("tsrc").textContent=TSRC.join("\n");
 "use strict";
 /* 實車測試 畫面與流程。© Aether */
-var VER="0.8.0",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
+var VER="0.8.1",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
 var MODE={trunk:"固定在車上",pocket:"口袋",check:"出發前檢查"},HOW={
  pocket:["手機還在手上，先拍出發儀表（可跳過）。","按開始，聽到一長聲就放進口袋，可以出發。","側邊按鍵按到會鎖定，六軸和聲音會停，回來時會記成空檔。","到達後拿出手機停止，再拍到達儀表。","口袋模式沒有校正，也沒有坡度。"],
  check:["現在就能做，在家連著網路，約 20 秒。","跳出的詢問都按允許，音量開到最大。","會響一長聲，確認自己聽得到。","全部通過就可以關掉，明天從主畫面圖示打開。"]};
@@ -1181,7 +1205,7 @@ function look(){var m=live.mt,r=m.length>10?(m.length-1)/(m[m.length-1]-m[0]):0,
  if(err.gps)kv("r2",err.gps,false);else if(live.g!=null)kv("r2","誤差 "+live.g.toFixed(0)+" m",live.g<=20);else kv("r2","等待中，可以先開始");
  if(err.audio)kv("r3",err.audio,false);else if(live.a!=null)kv("r3",(20*Math.log10(live.a+1e-10)).toFixed(0)+" dBFS",true);else kv("r3","等待中");kv("r4",wl,wl=="有");
  var ok=mode=="trunk"?r>=50&&live.rot:true;$("st").disabled=!ok;if(mode=="check"){if(!on&&(live.g!=null||err.gps||now()-live.t0>12))start(null);return}$("say").textContent=ok?"可以開始了":err.motion?"固定在車上需要六軸。滑掉程式重開，按允許「動作與方向」":"等感測器"}
-$("go").onclick=async function(){$("go").disabled=true;show("ready");$("say").textContent="跳出的詢問都按允許";["st","bp"].forEach(function(k){$(k).hidden=mode=="check"});await sense();live.t0=now();tick=setInterval(look,500);look();$("go").disabled=false};
+$("go").onclick=async function(){tStop=true;$("go").disabled=true;show("ready");$("say").textContent="跳出的詢問都按允許";["st","bp"].forEach(function(k){$(k).hidden=mode=="check"});await sense();live.t0=now();tick=setInterval(look,500);look();$("go").disabled=false};
 $("bp").onclick=function(){tone("start")};
 $("ca").onclick=function(){clearInterval(tick);halt();home()};
 $("st").onclick=function(){start(null)};
