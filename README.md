@@ -1,9 +1,45 @@
 # ride-tools
 
-手機實車測試工具：四方向校正、換人沿用、里程、噪音頻率、各車速聽起來多吵（A 加權，相對值）、震動頻率、平均耗電，騎完在手機上看兩頁報告、依流程提醒拍照、存成 PDF，並可記下回饋。也可以開一場測試：多人輪流騎 1 到 3 台車，程式排順序，騎完當場打 0 到 10 分。騎士只用代號。可另外加入政府的 20 公尺地形檔核對坡度（選用，檔案由使用者自己下載，選一次縣市檔就存進手機，只在手機裡處理）。存好地形檔就可以不先校正直接騎；騎乘中手機動到，報告會寫在哪裡動、修了沒有，並標出受影響的數字。報告會附上附近氣象站的風，算出逆風和側風，只當參考；也可以手填現場風速。選固定方式時，會列出哪些數字能信、哪些只能參考。數據只存在手機，不上傳，也不存錄音。
+手機實車測試工具：四方向校正、換人沿用、里程、噪音頻率、各車速聽起來多吵（A 加權，相對值，預設不顯示）、震動頻率、平均耗電，騎完在手機上看兩頁報告、依流程提醒拍照、存成 PDF，並可記下回饋。也可以開一場測試：多人輪流騎 1 到 3 台車，程式排順序，騎完當場打 0 到 10 分。騎士只用代號。可另外加入政府的 20 公尺地形檔核對坡度（選用，只在手機裡處理）：臺中市按一下就存進手機，其他縣市由使用者自己到政府網站下載 zip。手機放口袋時，加減速、過彎傾角、坡度是參考值，左右晃動量不到。存好地形檔就可以不先校正直接騎；出發前會看人在哪個縣市，缺那裡的檔就寫出來並附下載連結，騎完也會列出經過但還缺的縣市。騎乘中手機動到，報告會寫在哪裡動、修了沒有，並標出受影響的數字。報告會附上附近氣象站的風，算出逆風和側風，只當參考；也可以手填現場風速。選固定方式時，會列出哪些數字能信、哪些只能參考。數據只存在手機，不上傳，也不存錄音。
 
-地形資料：內政部 2024年版全臺灣20公尺網格數值地形模型DTM資料，依[政府資料開放授權條款](https://data.gov.tw/license)使用。這裡不附地形檔。
+地形資料：
+
+> 內政部 2024年 2024年版全臺灣20公尺網格數值地形模型DTM資料  
+> 此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。  
+> 政府資料開放授權條款：https://data.gov.tw/license
+
+`dem/` 裡的檔案由上面的官方檔（[data.gov.tw 資料集 169807](https://data.gov.tw/dataset/169807)）轉檔、壓縮而成，高度和座標沒有改。內政部沒有為這個工具背書。
+
+縣市界線：內政部國土測繪中心 2021年「村里界圖(TWD97經緯度)」（[data.gov.tw 資料集 7438](https://data.gov.tw/dataset/7438)），依[政府資料開放授權條款](https://data.gov.tw/license)使用；合併成縣市界並簡化。轉檔取自 [taiwan-atlas](https://github.com/dkaoster/taiwan-atlas)（授權見最後）。在哪個縣市只在手機裡比對，不送出位置。
 
 風的資料：交通部中央氣象署「氣象觀測站-10分鐘綜觀氣象資料」，依[政府資料開放授權條款](https://data.gov.tw/license)使用。網頁下載全臺測站的同一份檔案，在手機上挑測站，不送出位置。
 
 © Aether
+
+<details><summary>taiwan-atlas 授權</summary>
+
+```
+MIT License
+
+Copyright (c) 2020 Daniel Kao
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
