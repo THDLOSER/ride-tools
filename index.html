@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- 實車測試 v0.9.5 © Aether. All Rights Reserved. --><html lang="zh-Hant" class="lk"><head><meta charset="utf-8">
+<!DOCTYPE html><!-- 實車測試 v0.9.6 © Aether. All Rights Reserved. --><html lang="zh-Hant" class="lk"><head><meta charset="utf-8">
 <meta name="viewport" id="vp" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <title>實車測試</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="實車測試"><meta name="robots" content="noindex">
@@ -24,6 +24,10 @@ details{background:var(--card);border:1px solid var(--ln);border-radius:12px;pad
 #rh h2{font-size:20px}#rh div{font-size:13px;color:var(--mut)}#tl{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}#tl .k{font-size:13px;color:var(--mut)}#tl .n{font-size:24px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}#tl .n small{font-size:14px;font-weight:400;margin-left:3px}#tl .no{font-size:18px;color:var(--mut);font-weight:400}#tl .u{font-size:12px;color:var(--mut)}
 .o1{order:-1}#mvb p{margin:0 0 6px;font-size:15px;color:var(--tx)}#mvb p:last-child{margin:0}#mvb .ok{color:var(--ok);font-weight:600}#mvb .ng{color:var(--ng);font-weight:600}#tl .tg{font-style:normal;font-size:12px;font-weight:600;margin-left:6px;padding:1px 6px;border-radius:6px;border:1px solid var(--ac);color:var(--ac);white-space:nowrap;vertical-align:3px}#tl .tg.r{border-color:var(--wn);color:var(--wn)}#sy div{display:flex;gap:12px;padding:6px 0;font-size:15px}#sy div span:first-child{flex:0 0 48px;color:var(--mut)}
 .ch h2{font-size:14px;font-weight:600;margin:0 0 2px}.ch canvas{display:block;width:100%}.ch .s{min-height:20px;font-size:13px}
+/* 起步的線 */
+.gob{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.gol{position:absolute;height:44px;cursor:ns-resize;-webkit-tap-highlight-color:transparent}.gol::before{content:"";position:absolute;left:0;right:7px;top:20px;height:4px;border-radius:2px;background:var(--ac);opacity:0}.gob.on .gol::before{opacity:.45}
+.gok{position:absolute;right:0;top:-4px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font:600 15px -apple-system,sans-serif;font-variant-numeric:tabular-nums;color:var(--card);z-index:0;outline-offset:-4px}html .gob .gok{touch-action:none}.gok::before{content:"";position:absolute;inset:6px 4px;border-radius:12px;background:var(--ac);z-index:-1}.gob.on .gok::before{inset:2px 0}.gok::after{content:"";position:absolute;left:21px;top:10px;width:10px;height:32px;background:var(--card);clip-path:polygon(50% 0,100% 5px,50% 5px,50% 27px,100% 27px,50% 32px,0 27px,50% 27px,50% 5px,0 5px)}
+.gor{display:flex;align-items:center;gap:10px;margin-top:6px}.gor button{flex:0 0 60px;margin:0;min-height:50px;font-size:24px;padding:0}.gor div{flex:1;min-width:0;text-align:center;min-height:46px}.gor b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.gor em{font-style:normal;white-space:nowrap;margin-left:8px}.gor span{display:block;font-size:13px;line-height:1.35;color:var(--mut);text-wrap:balance}@media(max-width:400px){.gor{gap:8px}.gor button{flex-basis:50px}.gor b{font-size:16px}}.goc .tg{font-style:normal;font-size:12px;margin-left:6px;padding:1px 6px;border-radius:6px;border:1px solid var(--wn);color:var(--wn);white-space:nowrap;vertical-align:2px}.ch .gon{margin:8px 0 0;font-size:13px}
 .nt h2{margin-bottom:4px}.nt .r{padding:8px 0;border-top:1px solid var(--ln);font-size:14px}.nt .r b{display:block;font-weight:600}.nt .r span{display:block;color:var(--mut)}.nt ul{margin:0;padding-left:18px;font-size:14px}
 @media(prefers-color-scheme:dark){.lg i{background:linear-gradient(90deg,#1b1f24,#0e3d7e,#338ced,#cce3fd)}}
 .pc{padding:12px 0;border-top:1px solid var(--ln)}.pc:first-child{border-top:0;padding-top:4px}.pc img{display:block;width:auto;height:auto;max-width:100%;max-height:420px;margin:0 auto;border-radius:8px}.pc input{margin-top:8px;font-size:16px}.pc button{width:auto;min-height:44px;margin:8px 0 0 auto;padding:0 16px;font-size:15px}#ph h2 span{font-weight:400;font-size:13px;color:var(--mut);margin-left:8px}#pf2{margin:12px 0}.pw:empty{display:none}.pw{color:var(--ng);margin:8px 0}#pd{border:0;padding:0;margin:10px 0}#pds{min-height:44px;line-height:44px;color:var(--ac)}.cq{display:flex;gap:8px;margin-top:8px}.pc .cq button{flex:1;margin:0;padding:0 4px;font-size:14px}
@@ -647,6 +651,33 @@ function energy(h,m){var g=function(k){return h[k]==null||h[k]===""?null:+h[k]},
 C.Speed=Speed;C.find=find;C.sound=sound;C.vib=vib;C.energy=energy;C.spectra=spectra;C.rate=rate;C.TQ=Q;C.pct=pct;C.isBad=isBad;C.aw=aw;
 C.analyze=function(r,m){var s=sound(r),sp=new Speed(r.G);return{sound:s,vib:vib(r,s?s.lag.L:1,sp.m(r.calEnd||0)),energy:energy(r.h,m)}};
 })(typeof globalThis!="undefined"?globalThis:this);
+/* 起步：從停止一路加速到 K km/h 要幾秒，K 可以自己選。純計算，不碰畫面。© Aether
+   停止＝低於 0.5 m/s；到線的時間由 GPS 每秒一筆的車速內插。中途沒停下就算同一次，所以跟車、收油也算在時間裡 */
+(function(root){
+"use strict";
+var C=root.Core,P={STOP:.5,GAP:3.5,DEF:25,LO:10,HI:100,FEW:3,CHK:1,CHKN:4}; /* DEF 使用者訂；其他自訂 */
+/* 記住的值不能用就回到預設 */
+function fix(k){k=Math.round(+k);return k>=P.LO&&k<=P.HI?k:P.DEF}
+/* g：GPS (t 秒、v m/s、e n 公尺)；T：上路和停好的位置 (report.js 的 trip)。回傳 {max 這趟能看到多高, at(K)} */
+function launch(g,T){var A=[],i,j,m,top=0,max;
+ for(i=T.i;i<T.j;i++)if(g[i].v<P.STOP&&g[i+1].v>=P.STOP){for(j=i+1,m=g[j].v;j<T.j&&g[j].v>=P.STOP&&g[j].t-g[j-1].t<=P.GAP;)m=Math.max(m,g[++j].v);A.push({i:i,top:m});top=Math.max(top,m)}
+ max=Math.min(P.HI,Math.floor(top*3.6+1e-9));while(max>0&&max/3.6>top)max--;
+ function up(i,v){while(i<T.j&&g[i+1].v<v)i++;return i>=T.j?null:g[i].t+(v-g[i].v)/(g[i+1].v-g[i].v)*(g[i+1].t-g[i].t)}
+ /* 核對：從一半車速加到該車速的時間，改用前後兩點 GPS 位置算的車速再算一次 (只比時間差，兩者延遲不同也不影響) */
+ function check(L,V){var z=[];L.forEach(function(q){var u=[],e=q.i,k;for(k=Math.max(q.i,1);k+1<g.length&&g[k].t<q.t+q.s+15;k++){if(g[k-1].e==null||g[k+1].e==null)return;u.push([g[k].t,Math.hypot(g[k+1].e-g[k-1].e,g[k+1].n-g[k-1].n)/(g[k+1].t-g[k-1].t)])}
+   function cr(v){for(var k=1;k<u.length;k++)if(u[k-1][1]<v&&u[k][1]>=v)return u[k-1][0]+(v-u[k-1][1])/(u[k][1]-u[k-1][1])*(u[k][0]-u[k-1][0]);return null}
+   while(g[e+1].v<V/2)e++;var a=cr(V),b=cr(V/2),c=g[e].t+(V/2-g[e].v)/(g[e+1].v-g[e].v)*(g[e+1].t-g[e].t);if(a!=null&&b!=null&&a>b)z.push(a-b-(q.t+q.s-c))});return z.length?{med:C.med(z),n:z.length,ok:Math.abs(C.med(z))<=P.CHK}:null}
+ /* 這趟到不了選的車速：用這趟的上限，want 留著給畫面說明 */
+ function at(want){want=fix(want);var K=max<P.LO?want:Math.min(want,max),V=K/3.6,o={K:K,want:want,max:max,top:top*3.6,L:[]},z,k;
+  if(max<P.LO){o.why="沒有從停止加速到 "+P.LO+" km/h";return o}
+  A.forEach(function(q){if(q.top<V)return;var a=up(q.i,P.STOP),c=[];for(k=q.i;k<g.length;k++){if(g[k].t-a>1&&g[k].v*3.6<2)break;if(g[k].t-a>20&&g[k].t-g[k-1].t>P.GAP)break;c.push([Math.max(0,g[k].t-a),g[k].t<a?P.STOP*3.6:g[k].v*3.6])}o.L.push({t:a,s:up(q.i,V)-a,i:q.i,c:c})});
+  z=o.L.map(function(q){return q.s});o.min=Math.min.apply(null,z);o.med=C.med(z);o.best=z.indexOf(o.min);o.few=o.L.length<P.FEW;o.chk=check(o.L,V);
+  /* 位置算的車速單次就差 1–2 s，4 次以上才拿中位差當門檻 */if(o.chk&&o.chk.n>=P.CHKN&&!o.chk.ok)o.why="兩種算法差 "+Math.abs(o.chk.med).toFixed(1)+" s";return o}
+ return{max:max,at:at}}
+/* 換車速：只動報告裡起步那幾個數字 */
+function goSet(o,want){var q=o.gos.at(want);o.go=q;delete o.why.go;delete o.chk.go;if(q.why)o.why.go=q.why;if(q.chk)o.chk.go=q.chk;return o}
+C.launch=launch;C.goSet=goSet;C.goFix=fix;C.GO=P;
+})(typeof globalThis!="undefined"?globalThis:this);
 /* 一趟的報告：把記錄算成要顯示的數字。不碰畫面。輸入 Ride (含六軸原始值 R) 和 tones.js 的分析結果。
    判斷不了的項目回傳 why (資料不足的原因)，不給數字。公式來源見 驗證/公式來源.md */
 (function(root){
@@ -691,15 +722,8 @@ function report0(r,x){
  /* 手機在同一個位置的時段。中途改放口袋：前面騎得較遠就只用前面 */
  var sg=r.seg(),end=T.b,fix=r.mode=="trunk"&&!(r.pocketT!=null&&(r.calEnd>=r.pocketT||r.pocketT<T.b&&sg.part!=1));if(fix&&r.pocketT!=null&&r.pocketT<T.b){end=r.pocketT;o.cut=true}if(fix&&r.dropT!=null&&r.dropT<end){end=r.dropT;o.drop=true}o.fix=fix;
  var no=!fix?(r.mode=="trunk"?"中途改放口袋":"手機放口袋，方向會變"):"";
- /* ---- 起步 ---- */
- function up(i,v){while(i<T.j&&gv[i+1]<v)i++;return i>=T.j?null:gt[i]+(v-gv[i])/(gv[i+1]-gv[i])*(gt[i+1]-gt[i])}
- [30,20].some(function(K){var V=K/3.6;o.go={K:K,L:[]};for(i=T.i;i<T.j;i++)if(gv[i]<P.STOP&&gv[i+1]>=P.STOP){for(j=i+1;j<T.j&&gv[j]>=P.STOP&&gv[j]<V&&gt[j]-gt[j-1]<=3.5;j++);if(gv[j]>=V){var a=up(i,P.STOP);o.go.L.push({t:a,s:up(i,V)-a,i:i})}}return o.go.L.length});
- if(!o.go.L.length)y.go="沒有從停止加速到 20 km/h";else{var z=o.go.L.map(function(q){return q.s});o.go.min=Math.min.apply(null,z);o.go.med=C.med(z);o.go.best=z.indexOf(o.go.min);
-  o.go.L.forEach(function(q){q.c=[];for(k=q.i;k<g.length&&gt[k]<=q.t+20;k++){if(gt[k]-q.t>1&&gv[k]*3.6<2)break;q.c.push([Math.max(0,gt[k]-q.t),gt[k]<q.t?P.STOP*3.6:gv[k]*3.6])}});
-  /* 核對：從一半車速加到該車速的時間，改用前後兩點 GPS 位置算的車速再算一次 (只比時間差，兩者延遲不同也不影響) */
-  z=[];o.go.L.forEach(function(q){var V=o.go.K/3.6,u=[],e=q.i;for(k=Math.max(q.i,1);k+1<g.length&&gt[k]<q.t+q.s+15;k++){if(g[k-1].e==null||g[k+1].e==null)return;u.push([gt[k],Math.hypot(g[k+1].e-g[k-1].e,g[k+1].n-g[k-1].n)/(gt[k+1]-gt[k-1])])}
-   function cr(v){for(var k=1;k<u.length;k++)if(u[k-1][1]<v&&u[k][1]>=v)return u[k-1][0]+(v-u[k-1][1])/(u[k][1]-u[k-1][1])*(u[k][0]-u[k-1][0]);return null}
-   while(gv[e+1]<V/2)e++;var a=cr(V),b=cr(V/2),c=gt[e]+(V/2-gv[e])/(gv[e+1]-gv[e])*(gt[e+1]-gt[e]);if(a!=null&&b!=null&&a>b)z.push(a-b-(q.t+q.s-c))});if(z.length){o.chk.go={med:C.med(z),n:z.length,ok:Math.abs(C.med(z))<=1};/* 位置算的車速單次就差 1–2 s，4 次以上才拿中位差當門檻 */if(z.length>=4&&!o.chk.go.ok)y.go="兩種算法差 "+Math.abs(o.chk.go.med).toFixed(1)+" s"}}
+ /* ---- 起步：launch.js。先用預設車速，畫面再換成使用者選的 ---- */
+ o.gos=C.launch(g,T);C.goSet(o,C.GO.DEF);
  /* ---- 六軸：對齊到固定 60 筆/s ---- */
  var R=r.R,hz=R&&C.rate(R);o.hz=hz;var six=R&&hz&&R.n>=600&&Math.abs(hz/FS-1)<.03;if(!six)no=!R||!hz||R.n<600?"沒有六軸資料":"六軸每秒 "+hz.toFixed(0)+" 筆，不是 60 筆";
  if(!six){["acc","lean","vib","weave"].forEach(function(k){y[k]=no});o.fix=false;return done()}
@@ -1263,13 +1287,13 @@ function repTiles(o){var y=o.why,L=[],tg=o.move&&o.move.n&&o.move.tag||{},a=func
  a("最高車速",0,f1(o.vmax*3.6,0),"km/h","行進均速 "+f1(o.vmean*3.6,0)+" km/h");
  if(e)a("平均耗電",e.why,e.why||f1(e.per),"Wh/km","用掉 "+(e.why||f1(e.Wh,0))+" Wh");
  if(o.range)a("滿電續航",o.range.why,o.range.why||"約 "+rnd(o.range.km),"km","估計");
- a("起步 0–"+g.K+" km/h",y.go,y.go||f1(g.min),"s",g.L.length>1?"最快；中位 "+f1(g.med||0)+" s":"只有 1 次");
+ a("起步 "+goK(g),y.go,y.go||f1(g.min),"s",g.L.length>1?"最快；中位 "+f1(g.med)+" s":"只有 1 次");if(!y.go&&g.few)L[L.length-1][4]="參考";
  if(o.pkt)pkTiles(o,L);else a("常用加速度上限",y.acc,y.acc||f1(o.amax),"m/s²","折算平地","acc");
  if(o.mass)a("輪上最大功率",y.pow,y.pow||f1(o.pow.W/1000),"kW","估計，"+(y.pow||f1(o.pow.K,0))+" km/h 時","pow");
  var b=y.lean?null:Math.abs(n[0].v)>=Math.abs(n[1].v)?0:1;if(!o.pkt)a("最大過彎傾角",y.lean,y.lean||f1(Math.abs(n[b].v),0)+"°","",o.side?(b?"右彎":"左彎"):"","lean");
  a("直線左右晃動",y.weave,y.weave||f1(o.weave.rms),"°/s","35 km/h 以上","weave");return L}
 function falling(e){/* 等級相關 (Spearman) */var n=e.length;if(n<5)return false;var r=e.map(function(q){return 1+e.filter(function(p){return p[1]<q[1]}).length}),s=0;r.forEach(function(q,i){s+=(q-i-1)*(q-i-1)});return 1-6*s/(n*(n*n-1))<=-.7}
-function repSay(o,pdf){var y=o.why,no=(o.moved?NOK:LESS)+"。",L=[],g=o.go,s=[],w=o.weave,b;if(!y.go)s.push("最快 "+f1(g.min)+" s 到 "+g.K+" km/h"+(g.L.length>1?"，"+g.L.length+" 次的中位是 "+f1(g.med)+" s":""));if(!y.acc&&falling(o.env))s.push("車速越高，用到的加速度越小");if(o.pow&&!y.pow)s.push("輪上最大約 "+f1(o.pow.W/1000)+" kW");if(o.moved)L.push(["固定",o.shift.loose?"手機騎乘中一直在動，標「不能用」的項目不能看。":"手機在 "+o.shift.ev.map(function(e){return f1(e.d,2)}).join("、")+" km 附近移位，標「不能用」的項目不能看。"]);
+function repSay(o,pdf){var y=o.why,no=(o.moved?NOK:LESS)+"。",L=[],g=o.go,s=[],w=o.weave,b;if(!y.go)s.push("最快 "+f1(g.min)+" s 到 "+g.K+" km/h"+(g.L.length>1?"，"+g.L.length+" 次的中位是 "+f1(g.med)+" s":"")+(goLess(g)?"（"+goLess(g)+"）":""));if(!y.acc&&falling(o.env))s.push("車速越高，用到的加速度越小");if(o.pow&&!y.pow)s.push("輪上最大約 "+f1(o.pow.W/1000)+" kW");if(o.moved)L.push(["固定",o.shift.loose?"手機騎乘中一直在動，標「不能用」的項目不能看。":"手機在 "+o.shift.ev.map(function(e){return f1(e.d,2)}).join("、")+" km 附近移位，標「不能用」的項目不能看。"]);
  if(pdf&&!o.moved&&o.move&&(o.move.n||o.move.fall))mvSay(o).slice(0,o.move.n+(o.move.fall?1:0)).forEach(function(v){L.push(["固定",v.t])});
  if(o.pkt)pkGo(o,s);L.push(["動力",s.length?s.join("；")+"。":LESS+"。"]);
  s=[];if(!y.weave)s.push(w.top?"直線行駛在 "+f1(w.top.f)+" Hz 有突出的左右晃動，約 "+f1(w.top.amp)+" °/s":"直線行駛沒看到突出的單一晃動頻率"+(w.s<180?"，直線樣本還少":"")+(o.mode=="trunk"&&steers(o.h)?"；手機跟著把手轉，只能參考":""));if(o.pkt)pkSay(o,L);else L.push(["穩定性",s.length?s[0]+"。":no]);
@@ -1290,7 +1314,7 @@ function terrChart(o){var t=o.terr;return function(g,x,Y,w,h,p,z){var lo=1e9,hi=
 function repNotes(o){var y=o.why,c=o.chk,h=o.h,S=[],R=[],a=function(k,w,s,e,u){R.push(w?[k,s,lk(w)+"："+w,"—"]:[k,s,e,u])},e=o.energy,r=o.range,x=o.x&&o.x.sound,hz=o.hz;
  a("里程、時間",0,"GPS 車速積分（計算）；上路到停好，停好後牽車不算",o.odo?"和里程表差 "+f1(Math.abs(o.m/1000/o.odo-1)*100)+"%（讀到 "+o.odoRes+" km）":"里程約 2%（估計），沒填里程表","可用");
  a("車速",0,"GPS（實測）","約 ±1–2 km/h（估計）","可用");
- a("起步秒數",y.go,"GPS 車速內插（計算）","單次約 ±1 s","參考");
+ a("起步秒數",y.go,"停止到 "+o.go.K+" km/h，GPS 車速內插（計算）","單次約 ±1 s"+(o.go.K>30?"；加速變慢的車速差更多":""),"參考");
  if(o.pkt)pkNote(o,a);else a("加速度",y.acc,"六軸前後分量，折算平地（計算）；常用上限是第 95 百分位","約 ±"+f1(Math.max(.3,c.acc?c.acc.sd:0))+" m/s²","參考");
  if(o.mass)a("輪上功率",y.pow,"總重 × 加速度 × 車速，加上行駛阻力（估計）",y.pow||"約 ±"+f1(o.pow.err/1000)+" kW；其中阻力 "+f1(o.pow.drag/1000)+" kW 是法規公式","參考");
  if(!o.pkt)a("過彎傾角",y.lean,"車速 × 轉向角速度（計算）","約 ±3°，沒算騎士側身","參考");
@@ -1301,7 +1325,7 @@ function repNotes(o){var y=o.why,c=o.chk,h=o.h,S=[],R=[],a=function(k,w,s,e,u){R
  if(x)a("噪音頻率",x.M<40?"可信的資料不到 10 秒":0,"麥克風頻譜（實測）","解析度 "+f1(x.df)+" Hz；大小沒校正","頻率可用");if(x&&x.M>=40&&awV)a("噪音 A 加權",0,"存下的頻譜乘 A 加權曲線，取中位數（計算）","約 ±0.8 dB；沒校正，是相對值","只比同手機、同固定");
  S.push({h:"數字的來源和誤差",cols:["項目","怎麼來","誤差","用途"],w:[.16,.40,.29,.15],rows:R});
  R=["上路在開始記錄後 "+ms(o.a)+"，停好在 "+ms(o.b)+"。"+(o.skip>=5?"中間有 "+f1(o.skip,0)+" s 沒有車速，沒算進里程。":"")];
- if(o.zero&&o.zero.how=="dem")R.push("坡度零點用政府的地形高度定，誤差約 ±"+f1(o.terr.e2,2)+"°（估計）。");else if(o.zero)R.push(o.zero.how=="alt"?"坡度零點用 GPS 高度定，前後半程差 "+f1(o.half,2)+"°"+(o.calz?"；和出發校正差 "+f1(Math.abs(o.zero.z-o.calz.z),2)+"°":"")+"。":"坡度零點用出發校正，"+(o.calz.m?(o.calz.m=="reuse"?"沿用前一次的地面坡度，":"")+"四個方向對不起來 ":"兩輪差 ")+f1(o.calz.d,2)+"°。");q=o.terr;if(q&&q.why)R.push("地形沒有採用："+q.why+(o.zero?"，改用"+zeroN(o.zero.how):"")+"。");if(o.miss&&o.miss.length)R.push("這趟還缺 "+o.miss.length+" 個縣市的地形檔，那幾段沒有"+(o.pkt?"坡度":"拿來核對坡度")+"；是哪裡只在手機上看得到。");if(q&&!q.why)R.push("地形檔涵蓋 "+pc(q.cov)+" 的路"+(q.use<.995?"，其中 "+pc(1-q.use)+" 和路面差太多，例如橋或高架，沒有拿來算":"")+"。"+(q.vs?"GPS 高度算的差 "+f1(Math.abs(q.dAlt),1)+"°，出發校正比較接近地形，所以沒用 GPS 高度。":""));if(o.flip)R.push("沿用校正，但車頭和校正時相反，校正沒有採用。");
+ if(o.go.L.length)R.push("起步看 "+goK(o.go)+"，有 "+o.go.L.length+" 次"+(o.go.few?"，次數少，只能參考":"")+(goLess(o.go)?"；"+goLess(o.go):"")+"。");if(o.zero&&o.zero.how=="dem")R.push("坡度零點用政府的地形高度定，誤差約 ±"+f1(o.terr.e2,2)+"°（估計）。");else if(o.zero)R.push(o.zero.how=="alt"?"坡度零點用 GPS 高度定，前後半程差 "+f1(o.half,2)+"°"+(o.calz?"；和出發校正差 "+f1(Math.abs(o.zero.z-o.calz.z),2)+"°":"")+"。":"坡度零點用出發校正，"+(o.calz.m?(o.calz.m=="reuse"?"沿用前一次的地面坡度，":"")+"四個方向對不起來 ":"兩輪差 ")+f1(o.calz.d,2)+"°。");q=o.terr;if(q&&q.why)R.push("地形沒有採用："+q.why+(o.zero?"，改用"+zeroN(o.zero.how):"")+"。");if(o.miss&&o.miss.length)R.push("這趟還缺 "+o.miss.length+" 個縣市的地形檔，那幾段沒有"+(o.pkt?"坡度":"拿來核對坡度")+"；是哪裡只在手機上看得到。");if(q&&!q.why)R.push("地形檔涵蓋 "+pc(q.cov)+" 的路"+(q.use<.995?"，其中 "+pc(1-q.use)+" 和路面差太多，例如橋或高架，沒有拿來算":"")+"。"+(q.vs?"GPS 高度算的差 "+f1(Math.abs(q.dAlt),1)+"°，出發校正比較接近地形，所以沒用 GPS 高度。":""));if(o.flip)R.push("沿用校正，但車頭和校正時相反，校正沒有採用。");
  if(o.head&&o.head.ok)R.push("車頭方向從起步煞車對出來，±"+f1(o.head.err)+"°；GPS 車速比六軸晚 "+f1(o.lag,2)+" s，已扣掉。");
  if(o.odo&&Math.abs(o.m/1000/o.odo-1)>.05)R.push("GPS 里程和里程表差超過 5%，請確認里程表讀數。");
  q=o.shift;var lim=q&&q.lim,mv=o.move;if(mv&&mv.n&&mv.ok)R.push("手機動到 "+mv.n+" 次，位置和角度在下面。沒有人看著手機，是從陀螺儀、重力和 GPS 方向推出來的，不是量到的真值。動的那幾秒（前後各 3 秒）沒有拿來算。");if(q&&o.mode=="trunk"&&!(mv&&mv.n&&mv.ok))R.push(q.ok==null?"手機有沒有移位，判斷不了："+q.why+"。":(q.ok?"沒有發現手機移位。":q.loose?"手機騎乘中一直在動，沒有固定好。":"手機移位："+q.ev.map(evT).join("；")+"。側風很大時車身會跟著斜，也可能被當成移位。")+"前後傾小於 "+lim.p+"°、側傾小於 "+lim.l+"°"+(lim.y?"、水平轉動小於 "+lim.y+"°":"")+" 看不出來"+(lim.y?"":"；水平轉動沒檢查")+"。");
@@ -1312,7 +1336,7 @@ function repNotes(o){var y=o.why,c=o.chk,h=o.h,S=[],R=[],a=function(k,w,s,e,u){R
  R=mRow(o.mode=="trunk"?mountN(h):"口袋").filter(function(q){return q[1]}).map(function(q){return q[0]+"："+q[1]+"。"});if(o.mode=="trunk"&&steers(h))R.push("裝在龍頭（把手）會跟著轉向：電腦模擬裡，最大過彎傾角最多差 2.6°（固定在車身是 1.8°），左右晃動約是實際的 2 倍，加速度幾乎不受影響。");S.push({h:"固定方式："+(o.mode=="trunk"?mountN(h):"口袋")+"（只看固定方式的影響，誤差看上面的表）",list:R});S=S.concat(wNotes(o));
  R=[];
  if(mv&&mv.sway&&mv.sway.length)R.push(mv.sway.map(function(e){return f1(Math.max(0,e.km))+" km 處左右斜度變了約 "+Math.abs(e.h[0]).toFixed(0)+"°"}).join("、")+"。可能是騎士坐偏，也可能是手機側傾，分不開；前後和水平沒變，數字幾乎不受影響。");if(mv&&mv.done&&mv.hole.length)R.push(mv.hole.map(function(h){return f1(Math.max(0,h[0]))+" km 起 "+Math.round(h[1])+" 秒"}).join("、")+"沒有 GPS，那段的水平轉沒檢查。");if(mv&&mv.done)R.push("側傾約 4.5°、前後傾約 4.5°、水平轉約 15° 以下不當成手機動到；騎士坐偏、單邊掛包看起來和手機側傾一樣，分不開。手機只平移、沒有轉的話看不出來，震動和噪音大小會跟著變。"+(o.terr&&o.terr.z!=null?"前後角度只變 1–5° 的話，要前後各騎 1 km 以上才看得出來。":""));
- R=R.concat(["GPS 每秒一筆，不到 1 秒的車速變化和短煞車看不到。"]);
+ R=R.concat(["GPS 每秒一筆，不到 1 秒的車速變化和短煞車看不到。"]);if(o.go.L.length)R.push("起步從離開停止算到選的車速，中途沒停下就算同一次。跟車、收油的時間也在裡面，車速選得越高越容易混進去；看不同車速的兩趟不能比。");
  if(hz)R.unshift("震動只看得到 2–23 Hz（"+f1(hz,0)+" ÷ 2.56 ＝ "+f1(hz/2.56)+" Hz），馬達、齒輪的高頻看不到。30 Hz 以上可能折回低頻，不能拿去對規格。");
  if(o.terr&&o.terr.z!=null)R.push("地形檔每 20 m 一點，看不出短坡、減速丘、橋面；官方沒有公布精度，誤差範圍是用 1 m 的高度誤差估的。");if(o.pkt)R=R.concat(pkLimit(o));if(!y.acc)R.push("爬升還不準，沒有列。");if(r&&!r.why)R.push("續航假設電量表從頭到尾掉得一樣快，接近沒電時實際可能更快。");if(!x)R.push("這份記錄沒有噪音頻譜，沒有列噪音頻率。",(awV?"沒有頻譜，也算不出 A 加權。":"")+"沒列不代表安靜。");else if(x.M>=40&&awV)R.push("A 加權只算 47 Hz 到 "+(x.hz*.45>=16e3?"16":f1(x.hz*.45/1000))+" kHz，只說聽起來多吵，找來源要看噪音頻率圖；手機自動調過音量也看不出來。");R.push("只有一趟，騎士動作和路面都混在裡面，不代表車的極限。");
  S.push({h:"量測限制",list:R});
@@ -1376,7 +1400,8 @@ function repCharts(o){var y=o.why,s=o.s,D=Math.max.apply(null,[.1].concat(s.d.sl
  L.push({id:"v",t:"車速 (km/h)",wide:1,f:function(g,x,Y,w,h,p,z){var a=box(g,x,Y,w,h,{x0:0,x1:D,y0:0,y1:top10(mx(s.K)*1.02),xl:"里程 (km)"},p,z);line(g,a,s.d,s.K,p.bl,z*.17)},r:function(i){return f1(s.K[i],0)+" km/h"}});
  L.push({id:"l",t:"過彎傾角 (°)"+(o.side&&!y.lean?"　正＝左彎":"")+(sw&&!y.lean?"　參考":""),wide:1,f:function(g,x,Y,w,h,p,z){if(y.lean)return lack(g,x,Y,w,h,y.lean,p,z);var m=Math.max(10,Math.ceil(Math.max(o.lean[0].v,-o.lean[1].v)/10+.15)*10),a=box(g,x,Y,w,h,{x0:0,x1:D,y0:-m,y1:m,yt:[-m,0,m],xl:"里程 (km)"},p,z);line(g,a,s.d,s.lean,p.bl,z*.15);tags(g,a,o.lean.map(function(q,i){return{x:q.d,y:q.v,s:(o.side?(i?"右 ":"左 "):"")+f1(Math.abs(q.v),0)+"°，"+f1(q.K,0)+" km/h"}}),p,z)},r:function(i){return y.lean||s.lean[i]!==s.lean[i]?"":"傾角 "+(o.side?(s.lean[i]>=0?"左 ":"右 "):"")+f1(Math.abs(s.lean[i]),0)+"°"}});
  L.push({id:"b",t:"震動 (m/s²)　標出最大三處",wide:1,f:function(g,x,Y,w,h,p,z){if(y.vib)return lack(g,x,Y,w,h,y.vib,p,z);var a=box(g,x,Y,w,h,{x0:0,x1:D,y0:0,y1:top10(mx(s.vr.filter(function(v){return v===v}))*1.25),xl:"里程 (km)"},p,z);line(g,a,s.d,s.vr,p.bl,z*.13);o.pk.forEach(function(q){dot(g,a.X(q.d),a.Y(q.r),z*.36,p.or,p)});tags(g,a,o.pk.map(function(q){return{x:q.d,y:q.r,s:f1(q.d,2)+" km"}}),p,z)},r:function(i){return y.vib||s.vr[i]!==s.vr[i]?"":"震動 "+f1(s.vr[i])+" m/s²"}});
- L.push({id:"g",t:"起步車速 (km/h)　"+o.go.L.length+" 次",leg:o.go.L.length>1,f:function(g,x,Y,w,h,p,z){if(y.go)return lack(g,x,Y,w,h,y.go,p,z);var m=0,a;o.go.L.forEach(function(q){q.c.forEach(function(c){if(c[0]<=18)m=Math.max(m,c[1])})});a=box(g,x,Y,w,h,{x0:0,x1:18,y0:0,y1:top10(m*1.03),xl:"起步後時間 (s)"},p,z);g.save();g.beginPath();g.rect(a.l,a.t,a.W,a.H);g.clip();[0,1].forEach(function(k){o.go.L.forEach(function(q,i){if((i==o.go.best)==!!k)line(g,a,q.c.map(function(c){return c[0]}),q.c.map(function(c){return c[1]}),k?p.bl:p.g2,k?z*.26:z*.13)})});g.restore();g.setLineDash([z*.5,z*.4]);g.strokeStyle=p.mu;g.lineWidth=z*.08;g.beginPath();g.moveTo(a.l,a.Y(o.go.K));g.lineTo(a.l+a.W,a.Y(o.go.K));g.stroke();g.setLineDash([]);if(o.go.L.length>1)lege(g,a,[[p.bl,"最快 "+f1(o.go.min)+" s"],[p.g2,"其他"]],p,z)}});
+ /* 起步：直軸固定到這趟的最高車速，拖線時不會跟著跳。手機上 (有 ui) 線的車速寫在圓鈕上，PDF 寫在線上 */
+ var G={id:"g",t:goT(o),leg:o.go.L.length>0,go:o.go.L.length>0,f:function(g,x,Y,w,h,p,z){var q=o.go,a,X;if(y.go&&!(G.ui&&q.L.length))return lack(g,x,Y,w,h,y.go,p,z);a=G.box=box(g,x,Y,w,h,{x0:0,x1:goX(q),y0:0,y1:top10(q.top*1.03),xl:"起步後時間 (s)"},p,z);g.save();g.beginPath();g.rect(a.l,a.t,a.W,a.H);g.clip();[0,1].forEach(function(k){q.L.forEach(function(u,i){if((i==q.best)==!!k)line(g,a,u.c.map(function(c){return c[0]}),u.c.map(function(c){return c[1]}),k?p.bl:p.g2,k?z*.26:z*.13)})});g.restore();X=a.Y(q.K);g.setLineDash([z*.5,z*.4]);g.strokeStyle=G.ui?p.ink:p.mu;g.lineWidth=z*(G.ui?.13:.08);g.beginPath();g.moveTo(a.l,X);g.lineTo(a.l+a.W,X);g.stroke();g.setLineDash([]);dot(g,a.X(q.min),X,z*.36,p.bl,p);if(!G.ui)tags(g,a,[{x:goX(q),y:q.K,s:q.K+" km/h"}],p,z);lege(g,a,q.L.length>1?[[p.bl,"最快"+(y.go?"":" "+f1(q.min)+" s")],[p.g2,"其他"]]:[[p.bl,y.go?"最快":f1(q.min)+" s"]],p,z)}};L.push(G);
  L.push({id:"a",t:"各車速用到的加速度 (m/s²)",leg:1,f:function(g,x,Y,w,h,p,z){if(y.acc)return lack(g,x,Y,w,h,y.acc,p,z);var K=Math.ceil(o.vmax*.36+.01)*10,m=top10(Math.max(o.amax*1.25,.5)),a=box(g,x,Y,w,h,{x0:0,x1:K,y0:0,y1:m,xl:"車速 (km/h)"},p,z);g.fillStyle=p.g2;o.dots.forEach(function(q){if(q[1]>m)return;g.beginPath();g.arc(a.X(q[0]),a.Y(q[1]),z*.14,0,7);g.fill()});line(g,a,o.env.map(function(q){return q[0]}),o.env.map(function(q){return q[1]}),p.bl,z*.24);o.env.forEach(function(q){dot(g,a.X(q[0]),a.Y(q[1]),z*.3,p.bl,p)});lege(g,a,[[p.g2,"每 0.5 s",1],[p.bl,"常用上限"]],p,z)}});
  L.push({id:"r",t:"各車速震動 (m/s²)",f:function(g,x,Y,w,h,p,z){if(y.vib)return lack(g,x,Y,w,h,y.vib,p,z);var n=o.vib.length,a=box(g,x,Y,w,h,{x0:0,x1:n,xn:1,y0:0,y1:top10(mx(o.vib.map(function(q){return q.r}))*1.15),xl:"車速 (km/h)"},p,z);o.vib.forEach(function(q,i){var x0=a.X(i+.2),x1=a.X(i+.8),t=a.Y(q.r),r=Math.min(z*.35,(a.b-t)/2);g.fillStyle=p.bl;g.beginPath();g.moveTo(x0,a.b);g.lineTo(x0,t+r);g.quadraticCurveTo(x0,t,x0+r,t);g.lineTo(x1-r,t);g.quadraticCurveTo(x1,t,x1,t+r);g.lineTo(x1,a.b);g.fill();tx(g,f1(q.r),(x0+x1)/2,t-z*.35,z,p.ink,{a:"center"});tx(g,q.n,a.X(i+.5),a.b+z*1.25,z,p.mu,{a:"center",max:a.W/n*.98})})}});
  L.push({id:"w",t:"直線左右晃動頻譜 (°/s/√Hz)"+(sw&&!y.weave?"　參考":""),leg:!y.weave&&o.weave.ref,f:function(g,x,Y,w,h,p,z){if(y.weave)return lack(g,x,Y,w,h,y.weave,p,z);var W=o.weave.w,q=function(u){var a=[[],[]],k;for(k=Math.ceil(.8/u.df);k*u.df<=15;k++){a[0].push(k*u.df);a[1].push(Math.sqrt(u.p[k]))}return a},r=q(W),e=o.weave.ref?q(o.weave.ref):null,hi=Math.pow(10,Math.ceil(Math.log10(mx(r[1])))),all=r[1].concat(e?e[1]:[]),lo=Math.pow(10,Math.max(Math.log10(hi)-4,Math.floor(Math.log10(Math.min.apply(null,all))))),t=[],v;for(v=lo;v<=hi*1.01;v*=10)t.push(v);var a=box(g,x,Y,w,h,{x0:0,x1:15,y0:lo,y1:hi,log:1,yt:t,xl:"頻率 (Hz)"},p,z);if(e)line(g,a,e[0],e[1],p.g2,z*.16);line(g,a,r[0],r[1],p.bl,z*.2);if(o.weave.top){v=Math.sqrt(W.p[Math.round(o.weave.top.f/W.df)]);dot(g,a.X(o.weave.top.f),a.Y(v),z*.36,p.or,p);tags(g,a,[{x:o.weave.top.f,y:v,s:f1(o.weave.top.f)+" Hz"}],p,z)}if(e)lege(g,a,[[p.bl,"騎乘"],[p.g2,"靜置"]],p,z)}});
@@ -1571,22 +1596,23 @@ var FBQ=[["dist","里程"],["time","時間"],["vmax","車速"],["go","起步"],[
 var FBN=[["f_odo_start_km","odo_start_km"],["f_odo_end_km","odo_end_km"],["f_dash_vmax","dash_vmax"],["f_soc_start","soc_start"],["f_soc_end","soc_end"]],fb=null; /* fb：{s 記錄, o 報告, h 目前的值, n 還沒存的, T 計時, re 報告要重算} */
 /* 報告上這一項寫多少 */
 function fbVal(o,k){if(!o||o.none)return"";var T=repTiles(o),g=function(n){var t=T.filter(function(q){return q[0].indexOf(n)==0})[0];return t?t[1]+(t[2]?" "+t[2]:""):""};
- return{dist:g("里程"),time:g("總路程時間"),vmax:g("最高車速"),go:g("起步"),acc:g("常用加速度"),lean:g("最大過彎"),weave:g("直線左右"),energy:g("平均耗電"),vib:o.vib&&o.vib.length&&!o.why.vib?"最大 "+f1(Math.max.apply(null,o.vib.map(function(q){return q.r})))+" m/s²":"",wind:o.wind&&(o.wind.on||o.wind.st)?wSp(o.wind.on||o.wind.st):"",slope:o.zero?"零點用"+zeroN(o.zero.how):"零點定不出來"}[k]||""}
+ return{dist:g("里程"),time:g("總路程時間"),vmax:g("最高車速"),go:"0–"+o.go.K+" km/h "+g("起步"),acc:g("常用加速度"),lean:g("最大過彎"),weave:g("直線左右"),energy:g("平均耗電"),vib:o.vib&&o.vib.length&&!o.why.vib?"最大 "+f1(Math.max.apply(null,o.vib.map(function(q){return q.r})))+" m/s²":"",wind:o.wind&&(o.wind.on||o.wind.st)?wSp(o.wind.on||o.wind.st):"",slope:o.zero?"零點用"+zeroN(o.zero.how):"零點定不出來"}[k]||""}
 function fbOpen(s,o,h){if(fb)clearTimeout(fb.T);fb={s:s,o:o,h:Object.assign({},h),n:{},T:0,re:false};FBN.forEach(function(q){$(q[0]).value=fb.h[q[1]]||""});$("fbt").value=fb.h.fb_note||"";$("fbw").textContent="";var e=$("fbc");e.textContent="";$("fbl").textContent="";
- FBQ.forEach(function(q){var k="fb_"+q[0],b=mk("button","b2",q[1],e),d=mk("div","pc",null,$("fbl")),v=fbVal(o,q[0]),x;mk("b","",q[1]+(v?"　工具寫 "+v:""),d);x=mk("input","",null,d);x.maxLength=60;x.autocomplete="off";x.placeholder=q[0]=="use"?"哪裡不順":"應該是多少，或哪裡怪";x.setAttribute("aria-label",q[1]+" 的回饋");
+ FBQ.forEach(function(q){var k="fb_"+q[0],b=mk("button","b2",q[1],e),d=mk("div","pc",null,$("fbl")),b0,x;b0=mk("b","",fbLab(o,q),d);if(q[0]=="go")fb.go=b0;x=mk("input","",null,d);x.maxLength=60;x.autocomplete="off";x.placeholder=q[0]=="use"?"哪裡不順":"應該是多少，或哪裡怪";x.setAttribute("aria-label",q[1]+" 的回饋");
   function set(on){b.setAttribute("aria-pressed",String(on));d.hidden=!on}x.value=fb.h[k]&&fb.h[k]!="不對"?fb.h[k]:"";set(!!fb.h[k]);b.onclick=function(){var on=b.getAttribute("aria-pressed")!="true";set(on);fbSet(k,on?fbT(x.value)||"不對":"")};x.oninput=function(){fbSet(k,fbT(x.value)||"不對")}});fbCmp()}
+function fbLab(o,q){var v=fbVal(o,q[0]);return q[1]+(v?"　工具寫 "+v:"")}
 function fbT(v){return v.replace(/\s+/g," ").replace(/,/g,"，").trim()}
 /* 儀表和工具差多少 */
 function fbCmp(){var h=fb.h,o=fb.o,L=[],a=+h.odo_start_km,b=+h.odo_end_km,v=+h.dash_vmax,d;if(o&&!o.none){if(h.odo_start_km&&h.odo_end_km&&b>a){d=o.m/1000-(b-a);L.push("里程：儀表 "+f1(b-a,1)+" km，工具 "+f1(o.m/1000,2)+" km，工具"+(d<0?"少 ":"多 ")+f1(Math.abs(d),2)+" km（"+f1(Math.abs(d)/(b-a)*100)+"%）")}if(v>0){d=o.vmax*3.6-v;L.push("最高車速：儀表 "+f1(v,0)+" km/h，工具 "+f1(o.vmax*3.6,0)+" km/h，工具"+(d<0?"低 ":"高 ")+f1(Math.abs(d),0)+" km/h")}}$("fbd").textContent=L.join("\n")}
 function fbBtn(t,d){["fbx","ex"].forEach(function(k){$(k).disabled=d});$("fby").disabled=d;$("fbx").textContent=t}
-function fbSet(k,v){var h=fb.h;if((h[k]||"")===v){delete fb.n[k]}fb.n[k]=v;h[k]=v;if(/^(odo|soc)/.test(k))fb.re=true;fbCmp();fbBtn("存檔中…",true);clearTimeout(fb.T);fb.T=setTimeout(fbSave,600)}
+function fbSet(k,v){var h=fb.h;if((h[k]||"")===v){delete fb.n[k]}fb.n[k]=v;h[k]=v;/* 填的時候看的是 0 到多少 */if(k=="fb_go"&&fb.o&&fb.o.go)fb.n.fb_go_kmh=h.fb_go_kmh=v?String(fb.o.go.K):"";if(/^(odo|soc)/.test(k))fb.re=true;fbCmp();fbBtn("存檔中…",true);clearTimeout(fb.T);fb.T=setTimeout(fbSave,600)}
 /* 打字停一下就存；存好才能匯出，免得匯出舊的 */
 async function fbSave(){if(!fb)return;clearTimeout(fb.T);var q=fb,n=q.n,K=Object.keys(n),x;if(!K.length)return fbReady();q.n={};x=K.map(function(k){return"H,0,"+k+","+n[k]+",,,,"}).join("\n")+"\n";try{await put("c",{id:q.s.id,i:CN,x:x})}catch(e){K.forEach(function(k){if(!(k in q.n))q.n[k]=n[k]});if(fb==q){$("fbw").textContent="沒存成："+full(e)+"。再改一次會重試。";$("fbx").textContent="還沒存好"}return}
  if(fb!=q)return;CN++;FP.push(x);mkFile();$("fbw").textContent="";if(!Object.keys(q.n).length)fbReady()}
 function fbReady(){fbBtn("匯出數據檔，含回饋 ("+(file.size/1e6).toFixed(1)+" MB)",false);$("ex").textContent="匯出數據檔 ("+(file.size/1e6).toFixed(1)+" MB)"}
 /* 複製用的文字：不用傳檔案也看得懂 */
 function fbText(){var q=fb,h=q.h,o=q.o,L=["實車測試回饋　"+(h.start||"").slice(0,16)+"　記錄 v"+(h.version||"?")+"，報告 v"+VER+"　"+(h.mode=="pocket"?"口袋":mountN(h))],c=window.last&&window.last.cal,z=o&&o.zero;if($("fbd").textContent)L.push($("fbd").textContent);if(h.soc_start&&h.soc_end)L.push("電量："+h.soc_start+"% → "+h.soc_end+"%");
- FBQ.forEach(function(k){var v=h["fb_"+k[0]],t=fbVal(o,k[0]);if(v)L.push("不對："+k[1]+(t?"（工具寫 "+t+"）":"")+"："+v)});if(h.fb_note)L.push("其他："+h.fb_note);
+ FBQ.forEach(function(k){var v=h["fb_"+k[0]],t=fbVal(o,k[0]);if(v)L.push("不對："+k[1]+(t?"（工具寫 "+t+"）":"")+"："+v+(k[0]=="go"&&h.fb_go_kmh&&o&&o.go&&h.fb_go_kmh!=o.go.K?"（填的時候看 0–"+h.fb_go_kmh+" km/h）":""))});if(h.fb_note)L.push("其他："+h.fb_note);
  if(c&&c.m)L.push("校正："+({four:"四方向",reuse:"沿用",none:"不做",turn:"掉頭"}[c.m])+(c.g?"，對不起來 "+f1(c.g.e,2)+"°，坡度前後 "+f1(c.g.p,1)+"°、左右 "+f1(Math.abs(c.g.r),1)+"°":"")+(c.n!=null&&c.m?"，坐正 "+c.n+" 次":""));if(z)L.push("坡度零點："+zeroN(z.how).trim()+" "+f1(z.z,2)+"°"+(o.calz&&z.how!="cal"?"，出發校正 "+f1(o.calz.z,2)+"°":"")+(o.altz&&z.how=="dem"?"，GPS 高度 "+f1(o.altz.z,2)+"°":"")+(o.half!=null?"，GPS 前後半程差 "+f1(o.half,2)+"°":""));
  if(o&&!o.none)L.push("里程 "+f1(o.m/1000,2)+" km，最高 "+f1(o.vmax*3.6,0)+" km/h，六軸 "+(o.hz?f1(o.hz,0):"?")+" 筆/s");return L.join("\n")}
 FBN.forEach(function(q){$(q[0]).oninput=function(){var v=$(q[0]).value.trim(),n=num(q[0]);if(v&&!n||/^soc/.test(q[1])&&+n>100){$("fbw").textContent="「"+v+"」不是可用的數字，還沒存";return}$("fbw").textContent="";fbSet(q[1],n)}});
@@ -1786,6 +1812,39 @@ function wForm(o){var z=o.wind,q=z&&(z.on&&z.on.up!=null?z.on:z.st);return q&&q.
 function wRows(o){var z=o&&o.wind,q=z&&z.st,L=[],a=function(k,v){if(v!=null&&v===v)L.push("H,0,wind_"+k+","+String(v).replace(/,/g,"，")+",,,,")};if(!q)return"";a("src","CWA O-A0003-001");a("station",q.nm);a("station_km",q.km);a("obs",q.t.map(wHM).join(" "));a("avg_ms",f1(q.ws,2));if(q.wd!=null)a("dir_deg",f1(q.wd,0));if(q.up!=null){a("head_share",f1(q.up,3));if(q.uv!=null)a("head_ms",f1(q.uv,2));if(q.dv!=null)a("tail_ms",f1(q.dv,2));a("side_ms",f1(q.side,2))}if(q.g)a("gust_ms",f1(q.g.v));return L.join("\n")+"\n"}
 /* 風向選單：停止後和補填共用 */
 ["w2","e_wind_from"].forEach(function(k){$(k).innerHTML='<option value="">不知道</option>'+["北","東北","東","東南","南","西南","西","西北"].map(function(d){return'<option value="'+d+'">'+d+"風</option>"}).join("")});
+/* 起步要看到幾 km/h：圖上的橫線可以拖，或按 −／＋。選了記在手機裡，每趟用同一個。計算在 launch.js。© Aether
+   線上要按住一下才會動 (GOP.HOLD)，滑頁面經過不會改到；右端的圓鈕可以直接拖，一碰就走 (GOP.FLICK 以內) 算滑頁面，還原 */
+var goV=(function(){try{return Core.goFix(localStorage.getItem("ride_go"))}catch(e){return Core.GO.DEF}})(),GOP={HOLD:.25,FLICK:.2,SLOP:8,WAIT:500};
+function goK(g){return"0–"+g.K+" km/h"}
+function goT(o){return"起步車速 (km/h)"+(o.go.L.length?"　到 "+o.go.K+" 有 "+o.go.L.length+" 次":"")}
+/* 時間軸：最快和中位都要看得到。只在這幾格之間換，拖的時候才不會一直跳 */
+function goX(g){var m=Math.max(g.min,g.med)*1.05;return[18,30,45,60,90,120,180,240,300,450,600].filter(function(v){return v>=m})[0]||Math.ceil(m/600)*600}
+/* 這趟到不了選的車速 */
+function goLess(g){return g.L.length&&g.want>g.K?"選的是 "+g.want+" km/h，這趟從停止最高只加速到 "+g.max+(g.K<g.max?"（只能看到 "+g.K+"）":""):""}
+function goUI(d,v,o,c){var B=mk("div","gob",null,d),s=mk("div","gol",null,B),k=mk("div","gok",null,s),r=mk("div","gor",null,d),m=mk("button","b2","−",r),t=mk("div","",null,r),p=mk("button","b2","＋",r),n=mk("p","gon",null,d),h=d.querySelector("h2"),st=null,last=0,LO=Core.GO.LO;
+ B.insertBefore(v,s);d.classList.add("goc");m.setAttribute("aria-label","少 1 km/h");p.setAttribute("aria-label","多 1 km/h");k.tabIndex=0;k.setAttribute("role","slider");k.setAttribute("aria-label","起步看到幾 km/h");k.setAttribute("aria-orientation","vertical");k.setAttribute("aria-valuemin",LO);k.setAttribute("aria-valuemax",o.go.max);
+ c.ui=function(a){s.style.left=a.l+"px";s.style.width=v.clientWidth-a.l+"px";s.style.top=a.Y(o.go.K)-22+"px"};
+ function live(){var g=o.go,w=o.why.go,x;h.textContent=goT(o);t.textContent="";x=mk("b","",goK(g)+" ",t);mk("em","",w?LESS:f1(g.min)+" s",x);if(!w&&g.few)mk("i","tg r","參考",x);mk("span","",(w?w+"，換個車速看看":g.L.length>1?"最快；中位 "+f1(g.med)+" s，共 "+g.L.length+" 次":"只有 1 次").replace(/ s/g,"\u00a0s"),t);m.disabled=g.K<=LO;p.disabled=g.K>=g.max;k.textContent=g.K;k.setAttribute("aria-valuenow",g.K);k.setAttribute("aria-valuetext",goK(g));
+  n.textContent=goLess(g)?goLess(g)+"，先看 "+g.K+"。選的 "+g.want+" 還記著。":"按住橫線上下拖，或按 −／＋。這趟可以看 "+LO+"–"+g.max+" km/h，選了會記住。";drawOne({c:c,v:v});tlRow(o)}
+ function set(K){K=Math.max(LO,Math.min(o.go.max,K));if(K!=o.go.K){Core.goSet(o,K);live()}}
+ function done(){goV=o.go.K;keep("go",goV);goDone(o)}
+ function step(q){var K=o.go.K;set(K+q);if(o.go.K!=K)done()}
+ m.onclick=function(){step(-1)};p.onclick=function(){step(1)};
+ k.onkeydown=function(e){var q={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:5,PageDown:-5}[e.key];if(q){e.preventDefault();step(q)}};
+ /* 拖：從按下去的地方算移動量，不會一碰就跳 */
+ function two(e){if(e.touches.length>1)stop(true)} /* 第二指碰到別的地方也算取消 */
+ function grab(){st.on=true;B.classList.add("on");addEventListener("touchstart",two,{passive:true})}
+ function begin(y,x,kn,mouse){st={y:y,x:x,K:o.go.K,want:o.go.want,t:now(),kn:kn,on:false,T:0};if(kn||mouse)grab();else st.T=setTimeout(function(){if(st)grab()},GOP.HOLD*1000)}
+ function move(y){var q=c.box;set(st.K+Math.round((st.y-y)/(q.Y(0)-q.Y(1))))}
+ function stop(bad){var q=st;if(!q)return;st=null;clearTimeout(q.T);removeEventListener("touchstart",two);B.classList.remove("on");if(!q.on)return;if(bad||o.go.K==q.K){if(o.go.K!=q.K||o.go.want!=q.want){Core.goSet(o,q.want);live()}}else done()}
+ s.addEventListener("touchstart",function(e){last=now();var q=e.touches[0],b;if(e.touches.length!=1)return stop(true);b=(e.target==k?k:s).getBoundingClientRect();/* 有的瀏覽器會把旁邊的手指也算到線上：只認真的碰到的 */if(q.clientY<b.top||q.clientY>b.bottom)return;begin(q.clientY,q.clientX,e.target==k)},{passive:true});
+ s.addEventListener("touchmove",function(e){var q=e.touches[0];if(!st)return;if(e.touches.length!=1)return stop(true);if(!st.on){if(Math.hypot(q.clientX-st.x,q.clientY-st.y)>GOP.SLOP)stop(true);return}if(e.cancelable===false)return stop(true);e.preventDefault();move(q.clientY)},{passive:false});
+ s.addEventListener("touchend",function(){last=now();if(st)stop(st.kn&&now()-st.t<GOP.FLICK)});s.addEventListener("touchcancel",function(){stop(true)});s.addEventListener("contextmenu",function(e){e.preventDefault()});
+ s.addEventListener("mousedown",function(e){if(e.button||now()-last<1)return;e.preventDefault();begin(e.clientY,e.clientX,e.target==k,true);function mv(e){if(st)move(e.clientY)}function up(){removeEventListener("mousemove",mv);removeEventListener("mouseup",up);stop(false)}addEventListener("mousemove",mv);addEventListener("mouseup",up)});
+ live()}
+/* 放手之後：結論、技術備註、回饋一起換，PDF 重做。連按時等停下來才做一次；做好之前不能存，免得存到舊的 */
+var goB=0;
+function goDone(o){says(o);notes(o);if(fb&&fb.o===o&&fb.go)fb.go.textContent=fbLab(o,FBQ.filter(function(q){return q[0]=="go"})[0]);if(!PO||PO.o!==o)return;PO.n=0;PO.R=null;bN++;doc=null;pfb("準備 PDF…",true);clearTimeout(goB);goB=setTimeout(function(){if(PO&&PO.o===o&&PO.my==viewN&&phReady)build()},GOP.WAIT)}
 /* 一場測試的畫面和存檔。計算在 event.js。© Aether
    場次存在另一個資料庫 ridev，不動 ride：退回舊版時記錄照樣打得開。結束就整筆刪掉。
    EV：{id "cur", st "draft" 還在填｜"on" 進行中, ev 場次, me 這支手機跟哪台車 (-1 輪流)}。每趟記錄的 S.ev：{id 場次, pid 名單上哪一筆, car, rider, set 評分組合, sc 分數, note, at 存好的時間, seen 看過數據, late, void 不算} */
@@ -1894,7 +1953,7 @@ function evScore(s){evA=s;var a=s.ev,U=Ev.used(a.set),e=$("sci"),sv,re=!!a.at;ph
 function scoreBox(e,c,s){e.textContent="";e.hidden=!c;if(!c)return;mk("h2","","體感評分",e);c.it.forEach(function(q){var d=mk("div","scb",null,e),b;mk("span","",q.l,d);b=mk("i","",null,mk("div","",null,d));b.style.width=(q.v==null?0:q.v*10)+"%";mk("b","",q.v==null?"沒騎":q.v,d)});if(c.note)mk("p","scnote",c.note,e);if(s&&s.ev)mk("button","b2 last","改分數",e).onclick=function(){return evScore(s)}}
 "use strict";
 /* 實車測試 畫面與流程。© Aether */
-var VER="0.9.5",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
+var VER="0.9.6",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
 var MODE={trunk:"固定在車上",pocket:"口袋",check:"出發前檢查"},HOW={
  pocket:["手機還在手上，先拍出發儀表（可跳過）。","按開始，聽到一長聲就放進口袋，可以出發。","側邊按鍵按到會鎖定，六軸和聲音會停，回來時會記成空檔。","到達後拿出手機停止，再拍到達儀表。","不用校正。加減速、過彎傾角、坡度都是參考值；坡度要手機裡有當地的地形檔。"],
  check:["現在就能做，在家連著網路，約 20 秒。","跳出的詢問都按允許，音量開到最大。","會響一長聲，確認自己聽得到。","全部通過就可以關掉，明天從主畫面圖示打開。"]};
@@ -2124,7 +2183,7 @@ async function view(s,t){if(s.ev&&!s.ev.at&&!s.ev.seen&&!s.ev.void)return evScor
  paint(rows(o)); $("res").textContent=text(o);CN=cn;FP=P;TR="";FN="實車測試-"+(o.h.ev_id?[o.h.ev_id,o.h.rider,o.h.ev_car].join("-").replace(/[\\\/:*?"<>|\s]/g,"_")+"-":"")+(o.h.start||"").replace(/[-:]/g,"").replace(" ","-")+".csv";mkFile();fbOpen(s,null,o.h);fbReady();$("ex").textContent="匯出數據檔 ("+(file.size/1e6).toFixed(1)+" MB)";$("ex").disabled=false;
  /* 頻率分析放在匯出之後：就算算不出來，也不影響匯出 */
  $("wait").hidden=false;await new Promise(function(q){setTimeout(q,60)});try{o.x=Core.analyze(r,(o.odo>0?o.odo*1000:o.dist.m));extra(o)}catch(e){$("wait").textContent="頻率分析失敗："+er(e);o.x=null}if(o.x){$("res").textContent=text(o);$("wait").hidden=true}
- if(my!=viewN)return;var wq=wOn(s,r,ride&&S&&S.id==s.id?org:null);await terrOn(s,r);if(my!=viewN)return;wq=await wq;if(my!=viewN)return;try{o.rep=Core.report(r,o.x);if(r.mode=="pocket"&&!o.rep.none)o.rep.pkt=Core.pocket(r,o.rep);var wz=o.rep.none?null:Core.W.trip(wq,r,s.id,o.rep);if(wz)o.rep.wind=wz;if(r.miss&&r.miss.length)o.rep.miss=r.miss;TR=terrRows(o.rep.terr)+pkRows(o.rep.pkt)+wRows(o.rep);if(TR&&fb&&!Object.keys(fb.n).length){mkFile();fbReady()}if(fb&&fb.s==s&&!Object.keys(fb.n).length)fbOpen(s,o.rep,fb.h);if(o.rep.shift||o.rep.pkt){$("rs").textContent="";paint(rows(o));$("res").textContent=text(o);if(o.rep.moved)$("vnt").textContent=o.rep.moved+"，震動的大小和頻率不能用。"+$("vnt").textContent;else if(o.rep.move&&(o.rep.move.n||o.rep.move.fall))$("vnt").textContent="手機動到過，這裡是整趟混在一起算，只能參考。"+$("vnt").textContent}await paper(o.rep,s,cn,my)}catch(e){$("rw").hidden=false;$("rw").textContent="報告做不出來："+er(e)+"。詳細數據和匯出不受影響。"}}
+ if(my!=viewN)return;var wq=wOn(s,r,ride&&S&&S.id==s.id?org:null);await terrOn(s,r);if(my!=viewN)return;wq=await wq;if(my!=viewN)return;try{o.rep=Core.report(r,o.x);if(!o.rep.none)Core.goSet(o.rep,goV);if(r.mode=="pocket"&&!o.rep.none)o.rep.pkt=Core.pocket(r,o.rep);var wz=o.rep.none?null:Core.W.trip(wq,r,s.id,o.rep);if(wz)o.rep.wind=wz;if(r.miss&&r.miss.length)o.rep.miss=r.miss;TR=terrRows(o.rep.terr)+pkRows(o.rep.pkt)+wRows(o.rep);if(TR&&fb&&!Object.keys(fb.n).length){mkFile();fbReady()}if(fb&&fb.s==s&&!Object.keys(fb.n).length)fbOpen(s,o.rep,fb.h);if(o.rep.shift||o.rep.pkt){$("rs").textContent="";paint(rows(o));$("res").textContent=text(o);if(o.rep.moved)$("vnt").textContent=o.rep.moved+"，震動的大小和頻率不能用。"+$("vnt").textContent;else if(o.rep.move&&(o.rep.move.n||o.rep.move.fall))$("vnt").textContent="手機動到過，這裡是整趟混在一起算，只能參考。"+$("vnt").textContent}await paper(o.rep,s,cn,my)}catch(e){$("rw").hidden=false;$("rw").textContent="報告做不出來："+er(e)+"。詳細數據和匯出不受影響。"}}
 /* ---- 報告 ---- */
 var CN=0,FP=[],FN="",TR="";function mkFile(){file=new File(TR?FP.concat(TR):FP,FN,{type:"text/csv"})} /* TR：地形核對的統計數字，匯出時才接在後面 */
 var doc=null,charts=[],tchart=null;
@@ -2133,19 +2192,22 @@ function tab(n){if(!$("tabs").hidden){if(n!=4&&fb&&fb.re){var s=fb.s;fb.re=false
 function mk(t,c,s,p){var d=document.createElement(t);if(c)d.className=c;if(s!=null)d.textContent=s;if(p)p.appendChild(d);return d}
 var EF=["veh","route","mount","mass_veh_kg","height_rider_cm","mass_rider_kg","odo_start_km","odo_end_km","batt_v","batt_ah","soc_start","soc_end","wind_ms","wind_from"],ETX=["veh","route","mount","wind_from"];
 function windOK(v){return v!==""&&+v<=Core.W.P.MAX}
+function tlRow(o){var e=$("tl");e.textContent="";repTiles(o).forEach(function(t){var d=mk("div","","",e),n;mk("div","k",t[0],d);n=mk("div",t[1]==LESS||t[1]==NOK?"n no":"n",t[1],d);if(t[2])mk("small","",t[2],n);if(t[4])mk("i","tg"+(t[4]=="參考"?" r":""),t[4],n);mk("div","u",t[3],d)});}
+function says(o){var e=$("sy");e.textContent="";mk("h2","","結論",e);repSay(o).forEach(function(v){var d=mk("div","","",e);mk("span","",v[0],d);mk("span","",v[1],d)});}
+function notes(o){var e=$("p2");e.textContent="";mk("p","",repTool(o),e);hPaper(e,o.miss,fb&&fb.s);tchart=null;if(o.terr&&o.terr.g){var tc=mk("section","ch","",e);mk("h2","","手機和地形的高低 (m)",tc);var tv=mk("canvas","","",tc);tv.setAttribute("role","img");tv.setAttribute("aria-label","手機算的高低和地形高低，沿里程比對");mk("div","s","從上路的地方起算。這張圖只在手機上，不進 PDF。",tc);tchart={v:tv,c:{leg:1,f:terrChart(o)}}}repNotes(o).forEach(function(n){var d=mk("section","nt","",e);mk("h2","",n.h,d);if(n.list){var u=mk("ul","","",d);n.list.forEach(function(v){mk("li","",v,u)})}else n.rows.forEach(function(r){var w=mk("div","r","",d);r.forEach(function(v,i){i?mk("span","",n.cols[i]+"："+v,w):mk("b","",v,w)})})});}
 async function paper(o,s,cn,my){EF.forEach(function(k){$("e_"+k).value=(o.h||{})[k]||""});$("e_mount").parentNode.hidden=o.mode!="trunk";if(o.mode=="trunk")$("e_mount").value=mountN(o.h);$("ew").textContent="只改這一趟。用小里程的話，出發填 0。";$("ed").hidden=!!o.none;$("eo").disabled=false;$("eo").onclick=function(){return edit(s,CN,o.h)};
  var sc=Core.Ev.readScore(o.h||{});scoreBox($("sc0"),o.none?sc:null,s);scoreBox($("sc1"),o.none?null:sc,s);if(sc)o.score=sc;if(o.none){$("rw").textContent=o.none+"，沒有報告。詳細數據還是看得到。";return}
  var q=repSub(o),e=$("rh"),miss=[];e.textContent="";mk("h2","","實車測試報告",e);q.forEach(function(v){mk("div","",v,e)});
  if(!(+o.h.mass_veh_kg>0))miss.push("車重");if(!(+o.h.mass_rider_kg>0))miss.push("體重");if(!o.range)miss.push("電量");if(!o.odo)miss.push("里程表");$("eds").textContent="補填或修改資料"+(miss.length?"（"+miss.join("、")+"沒填）":"");
- e=$("tl");e.textContent="";repTiles(o).forEach(function(t){var d=mk("div","","",e),n;mk("div","k",t[0],d);n=mk("div",t[1]==LESS||t[1]==NOK?"n no":"n",t[1],d);if(t[2])mk("small","",t[2],n);if(t[4])mk("i","tg"+(t[4]=="參考"?" r":""),t[4],n);mk("div","u",t[3],d)});
+ tlRow(o);
  e=$("mvb");e.textContent="";var mv=mvSay(o);e.hidden=!mv.length;if(mv.length){mk("h2","","角度校正",e);mv.forEach(function(v){mk("p",v.c,v.t,e)})}
  e=$("wdb");e.textContent="";var ws=wSay(o);e.hidden=!ws;if(ws){mk("h2","","風（只當參考）",e);if(ws.big)mk("p","wg",ws.big,e);ws.L.forEach(function(q){var d=mk("div","kv","",e),v;mk("span","",q[0],d);v=mk("span","",q[1],d);if(q[2])mk("small","",q[2],v)})}
- e=$("sy");e.textContent="";mk("h2","","結論",e);repSay(o).forEach(function(v){var d=mk("div","","",e);mk("span","",v[0],d);mk("span","",v[1],d)});
+ says(o);
  e=$("cs");e.textContent="";charts=repCharts(o).map(function(c){var d=mk("section","ch","",e);mk("h2","",c.t,d);var v=mk("canvas","","",d),t=null;v.setAttribute("role","img");v.setAttribute("aria-label",c.t+"，重點數值見上方");if(c.r){t=mk("div","s","點圖看數值",d);v.onclick=function(z){var b=z.offsetX,w=v.clientWidth,l=30,W=w-l-7,D=o.s.d[o.s.d.length-1],x=(b-l)/W*D,i=0,a=0,h=o.s.d.length-1;if(x<0||x>D)return;while(a<h){i=(a+h)>>1;if(o.s.d[i]<x)a=i+1;else h=i}t.textContent=x.toFixed(2)+" km："+[f1(o.s.K[a],0)+" km/h",c.id=="v"?"":c.r(a)].filter(Boolean).join("，")}}
-  if(c.noise)o.x.sound.T.forEach(function(q,i,T){var r=toneL(q,i,T);mk("div","s",r[0]+"："+r[1],d)});return{c:c,v:v}});
+  if(c.noise)o.x.sound.T.forEach(function(q,i,T){var r=toneL(q,i,T);mk("div","s",r[0]+"："+r[1],d)});if(c.go)goUI(d,v,o,c);return{c:c,v:v}});
  e=$("awb");e.textContent="";var al=awL(o.x&&o.x.sound);e.hidden=!al.length;if(al.length){mk("h2","","各車速聽起來多吵（A 加權，dB）",e);mk("p","","越接近 0 越吵。只和同一支手機、同一種固定方式比。",e);al.forEach(function(b){var d=mk("div","kv","",e);mk("span","",b.n,d);mk("span","",b.v+(b.q&&b.z>0?" *":""),d)});if(al.some(function(b){return b.q&&b.z>0}))mk("p","","* 有爆音，實際更吵",e)}
  $("rw").hidden=true;$("rp").hidden=false;drawRep();
- e=$("p2");e.textContent="";mk("p","",repTool(o),e);hPaper(e,o.miss,s);tchart=null;if(o.terr&&o.terr.g){var tc=mk("section","ch","",e);mk("h2","","手機和地形的高低 (m)",tc);var tv=mk("canvas","","",tc);tv.setAttribute("role","img");tv.setAttribute("aria-label","手機算的高低和地形高低，沿里程比對");mk("div","s","從上路的地方起算。這張圖只在手機上，不進 PDF。",tc);tchart={v:tv,c:{leg:1,f:terrChart(o)}}}repNotes(o).forEach(function(n){var d=mk("section","nt","",e);mk("h2","",n.h,d);if(n.list){var u=mk("ul","","",d);n.list.forEach(function(v){mk("li","",v,u)})}else n.rows.forEach(function(r){var w=mk("div","r","",d);r.forEach(function(v,i){i?mk("span","",n.cols[i]+"："+v,w):mk("b","",v,w)})})});
+ notes(o);
  PO={id:s.id,o:o,my:my,n:0,R:null};try{e=await phAll(s.id);if(my!=viewN)return;PH=phSort(e);phReady=true}catch(z){$("phw").textContent="照片讀不出來："+full(z)}phShow();await build()}
 /* ---- 測試照片和 PDF ---- */
 var PO=null,bN=0;
@@ -2162,7 +2224,7 @@ function phCards(){var e=$("phl");$("pf2").hidden=!PH.length;$("phn").textConten
   b.onclick=async function(){if(!sure){sure=1;b.textContent="確定刪除";return}var my=viewN;b.disabled=true;clearTimeout(T);dirty=false;try{await phDel(p.id,p.i)}catch(z){b.disabled=false;$("phw").textContent="沒刪成："+full(z);return}if(my!=viewN)return;PH=PH.filter(function(q){return q!=p});$("phw").textContent="";phShow();await build()}})}
 function full(e){return e&&e.name=="QuotaExceededError"?"手機空間不夠，先清出一些空間再試":er(e)}
 function drawRep(){if($("p1").hidden)return;charts.forEach(drawOne)}
-function drawOne(q){if(!q)return;var dark=!!(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches),v=q.v,g=v.getContext&&v.getContext("2d"),w=v.clientWidth,h=q.c.noise?220:q.c.wide?150:180,r=window.devicePixelRatio||1,k=q.c.leg?18:0;if(!g||!w)return;v.width=w*r;v.height=h*r;v.style.height=h+"px";g.setTransform(r,0,0,r,0,0);q.c.f(g,0,6+k,w,h-8-k,dark?DARK:LIGHT,11.5)}
+function drawOne(q){if(!q)return;var dark=!!(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches),v=q.v,g=v.getContext&&v.getContext("2d"),w=v.clientWidth,h=q.c.ui?250:q.c.noise?220:q.c.wide?150:180,r=window.devicePixelRatio||1,k=q.c.leg?18:0;if(!g||!w)return;v.width=w*r;v.height=h*r;v.style.height=h+"px";g.setTransform(r,0,0,r,0,0);q.c.f(g,0,6+k,w,h-8-k,dark?DARK:LIGHT,11.5);if(q.c.ui)q.c.ui(q.c.box)}
 async function send(f,b,t){try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click()}}catch(e){if(e.name!="AbortError")$(b).textContent=t+er(e)}}
 ["pf","pf2"].forEach(function(k){$(k).onclick=function(){if(doc)return send(doc,k,"存 PDF 失敗 ")}});
 /* 補填：在這趟記錄後面加幾列，後寫的為準，原來的留著，匯出檔也看得到 */
