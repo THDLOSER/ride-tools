@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- 實車測試 v0.9.13 © Aether. All Rights Reserved. --><html lang="zh-Hant" class="lk"><head><meta charset="utf-8">
+<!DOCTYPE html><!-- 實車測試 v0.9.14 © Aether. All Rights Reserved. --><html lang="zh-Hant" class="lk"><head><meta charset="utf-8">
 <meta name="viewport" id="vp" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <title>實車測試</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="實車測試"><meta name="robots" content="noindex">
@@ -2697,7 +2697,7 @@ function lvIc(k){return'<svg class="lv '+k+'" viewBox="0 0 24 24" aria-hidden="t
 /* 傾角的範圍和對照 */
 function leanW(o){var c=o.chk.lean;return"約 ±"+f1(leanB(o).e,0)+"°（估計）"+(c?"；和 GPS 車速算的差 "+f1(c.sd)+"°"+(c.ok?"":"，對得不夠好"):"")}
 /* 標「參考」的原因 */
-function refW(o,g){var L=[],t=o.move&&o.move.n&&o.move.tag&&o.move.tag[g];if(t&&t[1])L.push(t[1]);if(o.mode=="trunk"&&steers(o.h)&&(g=="lean"||g=="weave"))L.push("手機裝在把手上，會跟著轉向，只和同樣裝法的比");if(o.hdRef)L.push("車頭方向只準到 ±"+f1(o.head.err,0)+"°");if(g=="lean")L.unshift(leanW(o));return L.join("；")}
+function refW(o,g){var L=[],t=o.move&&o.move.n&&o.move.tag&&o.move.tag[g];if(t&&t[1])L.push(t[1]);if(o.mode=="trunk"&&steers(o.h)&&(g=="lean"||g=="weave"))L.push("手機裝在把手上，會跟著轉向，只和同樣裝法的比");if(o.hdRef)L.push("車頭方向只準到 ±"+f1(o.head.err,0)+"°");if(g=="lean"&&!o.pkt)L.unshift(leanW(o)); /* 口袋的傾角是另一套，沒有誤差值 (v0.9.14) */ return L.join("；")}
 /* 能不能信：[{n 名稱, k 燈, v 數值, w 原因}] */
 function trust(o,G){var T=repTiles(o),y=o.why,L=[],S=o.x&&o.x.sound,g=o.go,t=function(n){return T.filter(function(q){return q[0].indexOf(n)==0})[0]},v=function(q){return q?q[1]+(q[2]?(q[2]=="°"?"":" ")+q[2]:""):""},a=function(n,k,v,w){L.push({n:n,k:k,v:v,w:w})},bad=G&&(G.h>20||G.gap>5)||o.skip>=5;
  function one(n,q,ok){if(!q)return;var no=q[1]==LESS||q[1]==NOK,k=no?"no":q[4]&&q[4]!="已修正"?"rf":"ok",g={"過彎傾角":"lean","左右晃動":"weave"}[n];a(n,k,no?"":v(q),no?q[3]:k=="rf"?refW(o,g)||q[3]||"口袋模式只能參考":ok||"")}
@@ -2733,7 +2733,9 @@ function spdVib(o){var r=o.rep;return r&&!r.none&&!r.why.vib?r.vib.filter(functi
 function spdBars(o){var x=o.x,m={},K=[],W=x.sound&&x.sound.wide||[],by=x.sound&&x.sound.clip.by||[];function at(b){var k=b.lo;if(!m[k]){m[k]={lo:b.lo,n:b.lo+(b.hi>900?" 以上":"–"+b.hi)};K.push(m[k])}return m[k]}by.forEach(function(b){at(b).z=b.share});W.forEach(function(b){at(b).db=b.db});spdVib(o).forEach(function(b){at(b).r=b.r});K.sort(function(a,b){return a.lo-b.lo});var e=$("slb"),mx=K.reduce(function(a,q){return Math.max(a,q.r||0)},0);e.textContent="";if(!K.length)return 0;var h=mk("div","spb hd","",e);["km/h","噪音 dBFS","震動 m/s²"].forEach(function(t){mk("span","",t,h)});
  K.forEach(function(q){var d=mk("div","spb","",e),c,b=q.z>=.5;mk("span","",q.n,d);function bar(t,f,cl){c=mk("div",cl||"","",d);mk("i","",null,c).style.width=Math.round(Math.max(0,Math.min(1,f))*100)+"%";mk("b","",t,c)}bar(b?"爆音":q.db==null?"—":f1(q.db,0),b?1:q.db==null?0:(q.db+80)/80,b?"z":"");bar(q.r==null?"—":f1(q.r),q.r==null?0:q.r/mx,"v")});return K.length}
 /* 整頁重畫。o：app.js 的結果 (o.rep 是報告)，還沒算好時先藏起來 */
-function detail(o){var r=o&&o.rep,ok=!!(r&&!r.none),e=$("trl"),L,n;$("sx1").hidden=$("sx2").hidden=!ok;$("sx3").hidden=!o;tripC=null;if(!o)return;e.textContent="";if(o.x){$("ns3").hidden=!spdBars(o);block("sl",speedL(o))}
+/* 這一頁畫不出來時只藏這兩塊，不能擋住報告和匯出 (v0.9.14) */
+function detail(o){try{detail1(o)}catch(e){$("sx1").hidden=$("sx2").hidden=true;tripC=null;$("wait").hidden=false;$("wait").textContent="這一頁的燈號畫不出來："+er(e)+"。報告和匯出不受影響。"}}
+function detail1(o){var r=o&&o.rep,ok=!!(r&&!r.none),e=$("trl"),L,n;$("sx1").hidden=$("sx2").hidden=!ok;$("sx3").hidden=!o;tripC=null;if(!o)return;e.textContent="";if(o.x){$("ns3").hidden=!spdBars(o);block("sl",speedL(o))}
  if(ok){L=trust(r,{h:o.gps.h||0,gap:o.gps.max||0});n=function(k){return L.filter(function(q){return q.k==k}).length};$("sxs").textContent=[["ok","項可以用"],["rf","項參考"],["no","項沒有數字"]].filter(function(q){return n(q[0])}).map(function(q){return n(q[0])+" "+q[1]}).join("、");L.forEach(function(q){trRow(q,e)});
   var c=tripChart(r);tripC={v:$("tcv"),c:{wide:0,f:c.f}};e=$("txl");e.textContent="";["g","l","v"].forEach(function(k){if(!c.M.some(function(q){return q.k==k}))return;var d=mk("span","","",e);d.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 20 20" aria-hidden="true">'+{g:'<path class="tcg" d="M10 2l8 15H2Z"/>',l:'<path class="tcm" d="M10 1l9 9-9 9-9-9Z"/>',v:'<circle class="tcv" cx="10" cy="10" r="8"/>'}[k]+"</svg>");mk("i","",MKN[k],d)});$("tct").textContent="點圖看那裡的車速";
   $("tcv").onclick=function(z){var s=r.s,w=this.clientWidth,x=(z.offsetX-30)/(w-37)*s.d[s.d.length-1],a=0,b=s.d.length-1,i;if(x<0||x>s.d[b])return;while(a<b){i=a+b>>1;if(s.d[i]<x)a=i+1;else b=i}$("tct").textContent=x.toFixed(2)+" km："+f1(s.K[a],0)+" km/h"}}
@@ -2747,7 +2749,7 @@ $("p3").addEventListener("click",function(e){var s=e.target.closest&&e.target.cl
 $("p3").addEventListener("toggle",function(e){var d=e.target,r,u;if(d!=secU||!d.open)return;r=d.getBoundingClientRect();u=Math.min(r.bottom-innerHeight+16,r.top-72);if(u>0)window.scrollBy({top:u,behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})},true);
 "use strict";
 /* 實車測試 畫面與流程。© Aether */
-var VER="0.9.13",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
+var VER="0.9.14",FLUSH=5,CHECK=20,FILES=["./","index.html","manifest.webmanifest","icon.png"];
 var MODE={trunk:"固定在車上",pocket:"口袋",check:"出發前檢查"},HOW={
  pocket:["手機還在手上，先拍出發儀表（可跳過）。","按開始，聽到一長聲就放進口袋，可以出發。","側邊按鍵按到會鎖定，六軸和聲音會停，回來時會記成空檔。","到達後拿出手機停止，再拍到達儀表。","不用校正。加減速、過彎傾角、坡度都是參考值；坡度要手機裡有當地的地形檔。"],
  check:["現在就能做，在家連著網路，約 20 秒。","跳出的詢問都按允許，音量開到最大。","會響一長聲，確認自己聽得到。","全部通過就可以關掉，明天從主畫面圖示打開。"]};
